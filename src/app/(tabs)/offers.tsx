@@ -42,30 +42,23 @@ export default function Offers() {
           不用記代碼，{'\n'}結帳自動最划算。
         </T>
         <View style={styles.wallet}>
-          <View style={styles.walletCell}>
-            <T variant="numL" color={color.onDark}>
-              {coupons.length}
-            </T>
-            <T variant="caption" color={color.onDark2}>
-              張折價券待命
-            </T>
-          </View>
-          <View style={[styles.walletCell, styles.walletRule]}>
-            <T variant="numL" color={color.onDark}>
-              ${state.member ? Math.floor(balance / POINTS_PER_NT) : 0}
-            </T>
-            <T variant="caption" color={color.onDark2}>
-              {state.member ? '寵i 點數可折' : '登入後點數可折'}
-            </T>
-          </View>
-          <View style={[styles.walletCell, styles.walletRule]}>
-            <T variant="numL" color={color.gold}>
-              ${formatNumber(bag.savings + bag.discount)}
-            </T>
-            <T variant="caption" color={color.onDark2}>
-              購物袋已省
-            </T>
-          </View>
+          {(
+            [
+              [String(coupons.length), '張折價券待命', color.onDark],
+              [`$${state.member ? Math.floor(balance / POINTS_PER_NT) : 0}`, state.member ? '寵i 點數可折' : '登入後點數可折', color.onDark],
+              [`$${formatNumber(bag.savings + bag.discount)}`, '購物袋已省', color.gold],
+            ] as [string, string, string][]
+          ).map(([figure, label, tone], i) => (
+            <View key={label} style={[styles.walletCell, i > 0 && styles.walletRule]}>
+              {/* Long amounts step down a size rather than wrap mid-number. */}
+              <T variant="numL" color={tone} numberOfLines={1} style={figure.length > 5 ? { fontSize: 29, lineHeight: 34 } : figure.length > 4 ? { fontSize: 34, lineHeight: 38 } : null}>
+                {figure}
+              </T>
+              <T variant="caption" color={color.onDark2} numberOfLines={1}>
+                {label}
+              </T>
+            </View>
+          ))}
         </View>
       </View>
 
@@ -209,7 +202,7 @@ const styles = StyleSheet.create({
   top: { backgroundColor: color.tealInk, paddingHorizontal: space.gutter, paddingBottom: space.xxl, borderBottomLeftRadius: 56 },
   title: { marginTop: 10, fontSize: 32, lineHeight: 44 },
   wallet: { flexDirection: 'row', marginTop: space.xxl },
-  walletCell: { flex: 1 },
+  walletCell: { flex: 1, minWidth: 0 },
   walletRule: { borderLeftWidth: StyleSheet.hairlineWidth, borderColor: color.lineDark, paddingLeft: 14 },
   head: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: space.gutter, marginTop: space.xxxl, marginBottom: 12 },
   ticket: { width: 262, height: 96, flexDirection: 'row', backgroundColor: color.porcelain, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth, borderColor: color.lineStrong, paddingRight: 12 },

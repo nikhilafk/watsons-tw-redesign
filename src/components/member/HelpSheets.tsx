@@ -14,7 +14,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: '如何成為寵i會員？', a: `在「我的」點選「登入 / 註冊」，輸入姓名與手機號碼即可加入。本示範不會傳送簡訊，加入後獲得入會禮 ${formatNumber(WELCOME_POINTS)} 點（示意）。` },
   { q: '寵i點數怎麼累積？', a: '本示範中每消費 NT$1 累積 1 點，訂單成立後自動入帳，可在「會員點數」查看明細。（示意）' },
   { q: '點數可以折抵多少？', a: `本示範規則為 ${POINTS_PER_NT} 點折抵 NT$1，結帳時可選擇是否使用點數。（示意）` },
-  { q: '優惠券怎麼使用？', a: '在「我的優惠券」領取後點「立即使用」，結帳時會自動帶入。每筆訂單限用一張，需達到該券的滿額門檻。' },
+  { q: '優惠券怎麼使用？', a: '不用領取、也不用輸入代碼。購物袋會自動比較所有門檻與配送方式，直接套用折最多的那一張；每筆訂單限用一張。' },
   { q: '閃電送多久會送到？', a: '由鄰近門市出貨，最快 1 小時送達。部分門市未提供閃電送，可在「查詢門市」查看。' },
   { q: '怎麼升級寵i VIP？', a: `本示範中累積消費滿 NT$${formatNumber(VIP_THRESHOLD)} 即自動升級為寵i VIP。（示意）` },
   { q: '門市取貨要帶什麼？', a: '訂單可取貨後，請出示訂單編號至選擇的門市櫃檯取貨。可在「查詢門市」設定常用取貨門市。' },
@@ -98,7 +98,7 @@ export function AboutSheet({ visible, onClose }: { visible: boolean; onClose: ()
 
 const styles = StyleSheet.create({
   pad: { paddingHorizontal: space.gutter, paddingBottom: space.lg },
-  notice: { flexDirection: 'row', gap: space.md, backgroundColor: color.mint, padding: space.lg, marginTop: space.xs },
-  noticeIcon: { width: 44, height: 44, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
+  notice: { flexDirection: 'row', gap: space.md, backgroundColor: color.porcelain, borderWidth: StyleSheet.hairlineWidth, borderColor: color.line, padding: space.lg, marginTop: space.xs },
+  noticeIcon: { width: 44, height: 44, backgroundColor: color.tealInk, alignItems: 'center', justifyContent: 'center' },
   list: { backgroundColor: color.white, borderWidth: 1, borderColor: color.line, overflow: 'hidden' },
 });

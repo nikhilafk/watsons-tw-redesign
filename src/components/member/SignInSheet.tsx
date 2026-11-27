@@ -10,10 +10,10 @@ import { haptic } from '@/lib/haptics';
 import { WELCOME_POINTS, formatNumber, useStore } from '@/store/store';
 import { color, leaf, space } from '@/theme';
 
-const PERKS: { icon: IconName; label: string; bg: string; fg: string }[] = [
-  { icon: 'coin', label: `入會禮 ${formatNumber(WELCOME_POINTS)} 點`, bg: color.lemonSoft, fg: color.ink },
-  { icon: 'tag', label: '會員價', bg: color.mint, fg: color.tealDeep },
-  { icon: 'gift', label: '生日禮', bg: color.coralSoft, fg: color.redDeep },
+const PERKS: { icon: IconName; label: string }[] = [
+  { icon: 'coin', label: `入會禮 ${formatNumber(WELCOME_POINTS)} 點` },
+  { icon: 'tag', label: '會員價' },
+  { icon: 'gift', label: '生日禮' },
 ];
 
 /** 登入 / 註冊 寵i會員 — demo sign-in (name + mobile), no SMS is sent. */
@@ -64,9 +64,9 @@ export function SignInSheet({ visible, onClose, onSignedIn }: { visible: boolean
       <View style={styles.body}>
         <View style={styles.perks}>
           {PERKS.map((p) => (
-            <View key={p.label} style={[styles.perk, leaf(12, 4), { backgroundColor: p.bg }]}>
-              <Icon name={p.icon} size={15} color={p.fg} strokeWidth={2} />
-              <T variant="tag" color={p.fg}>
+            <View key={p.label} style={[styles.perk, leaf(12, 4), { backgroundColor: color.porcelain }]}>
+              <Icon name={p.icon} size={15} color={color.tealDeep} strokeWidth={2} />
+              <T variant="tag" color={color.tealDeep}>
                 {p.label}
               </T>
             </View>
@@ -111,5 +111,5 @@ const styles = StyleSheet.create({
   body: { paddingHorizontal: space.gutter, paddingBottom: space.lg },
   perks: { flexDirection: 'row', gap: 6, marginBottom: space.lg, marginTop: 2 },
   perk: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 9, paddingVertical: 6 },
-  note: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: color.mintSoft, padding: space.md, marginTop: space.lg },
+  note: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: color.porcelain, borderWidth: StyleSheet.hairlineWidth, borderColor: color.line, padding: space.md, marginTop: space.lg },
 });
