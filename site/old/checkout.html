@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>結帳｜屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/old.css">
+<link rel="stylesheet" href="assets/buy.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-app">
+  <header data-old-header="page" data-title="結帳" data-back="bag.html" data-actions=""></header>
+
+  <main class="o-main b-ground" id="checkout">
+    <!-- nothing to check out -->
+    <div class="o-empty" id="co-empty" hidden>
+      <div class="b-empty__ico" id="co-empty-ico" aria-hidden="true"></div>
+      <p>購物袋內沒有商品，無法結帳</p>
+      <a class="o-btn o-btn--primary" href="index.html">去逛逛</a>
+    </div>
+
+    <form id="co-form" novalidate hidden>
+      <p class="b-strip">學術研究用的模擬結帳，不會實際扣款或出貨。</p>
+
+      <!-- 1 配送方式 -->
+      <section class="o-panel" aria-labelledby="h-delivery">
+        <h2 class="o-panel__title" id="h-delivery">配送方式</h2>
+        <div class="b-radios" id="co-delivery" role="radiogroup" aria-labelledby="h-delivery"></div>
+        <div class="o-field b-sub" id="row-store" hidden>
+          <label class="o-label" for="f-store">取貨門市</label>
+          <select class="o-select" id="f-store" name="store"></select>
+          <span class="o-field__hint" id="store-hint"></span>
+        </div>
+      </section>
+      <div class="o-gap"></div>
+
+      <!-- 2 收件人資料 -->
+      <section class="o-panel" aria-labelledby="h-recipient">
+        <h2 class="o-panel__title" id="h-recipient">收件人資料</h2>
+        <div class="o-field">
+          <label class="o-label" for="f-name">姓名</label>
+          <input class="o-input" id="f-name" name="name" type="text" autocomplete="name" placeholder="王小明" aria-describedby="e-name" required>
+          <span class="o-field__error" id="e-name" role="alert" hidden></span>
+        </div>
+        <div class="o-field">
+          <label class="o-label" for="f-phone">手機號碼</label>
+          <input class="o-input" id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="0912345678" aria-describedby="e-phone" required>
+          <span class="o-field__error" id="e-phone" role="alert" hidden></span>
+        </div>
+        <div class="o-field" id="row-address">
+          <label class="o-label" for="f-address" id="lbl-address">收件地址</label>
+          <input class="o-input" id="f-address" name="address" type="text" autocomplete="street-address" placeholder="台北市信義區松高路 11 號 5 樓" aria-describedby="e-address address-hint" required>
+          <span class="o-field__hint" id="address-hint" hidden>閃電送限門市周邊 5 公里內（示意）</span>
+          <span class="o-field__error" id="e-address" role="alert" hidden></span>
+        </div>
+        <p class="o-field__hint" id="pickup-note" hidden>取貨時請出示訂單編號與手機末 3 碼。</p>
+      </section>
+      <div class="o-gap"></div>
+
+      <!-- 3 付款方式 -->
+      <section class="o-panel" aria-labelledby="h-payment">
+        <h2 class="o-panel__title" id="h-payment">付款方式</h2>
+        <div class="b-radios" id="co-payment" role="radiogroup" aria-labelledby="h-payment"></div>
+        <div class="b-sub" id="row-card" hidden>
+          <div class="o-field">
+            <label class="o-label" for="f-card">信用卡號</label>
+            <input class="o-input" id="f-card" name="cardnumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" aria-describedby="e-card">
+            <span class="o-field__error" id="e-card" role="alert" hidden></span>
+          </div>
+          <div class="b-cols">
+            <div class="o-field">
+              <label class="o-label" for="f-exp">有效期限</label>
+              <input class="o-input" id="f-exp" name="exp" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" aria-describedby="e-exp">
+              <span class="o-field__error" id="e-exp" role="alert" hidden></span>
+            </div>
+            <div class="o-field">
+              <label class="o-label" for="f-cvc">安全碼</label>
+              <input class="o-input" id="f-cvc" name="cvc" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="背面 3 碼" aria-describedby="e-cvc">
+              <span class="o-field__error" id="e-cvc" role="alert" hidden></span>
+            </div>
+          </div>
+          <p class="o-field__hint">卡號只用來示意畫面，不會被儲存或傳送。</p>
+        </div>
+        <p class="o-field__hint b-sub" id="pay-note" hidden></p>
+      </section>
+      <div class="o-gap" data-invoice></div>
+
+      <!-- 4 電子發票 -->
+      <section class="o-panel" data-invoice aria-labelledby="h-invoice">
+        <h2 class="o-panel__title" id="h-invoice">電子發票</h2>
+        <div class="b-radios" id="co-invoice" role="radiogroup" aria-labelledby="h-invoice"></div>
+        <div class="o-field b-sub" id="row-carrier" hidden>
+          <label class="o-label" for="f-carrier">手機條碼載具</label>
+          <input class="o-input" id="f-carrier" name="carrier" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="/AB12C3D" aria-describedby="e-carrier">
+          <span class="o-field__error" id="e-carrier" role="alert" hidden></span>
+        </div>
+        <div class="b-cols b-sub" id="row-company" hidden>
+          <div class="o-field">
+            <label class="o-label" for="f-taxid">統一編號</label>
+            <input class="o-input" id="f-taxid" name="taxid" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 位數字" aria-describedby="e-taxId">
+            <span class="o-field__error" id="e-taxId" role="alert" hidden></span>
+          </div>
+          <div class="o-field">
+            <label class="o-label" for="f-taxtitle">公司抬頭（選填）</label>
+            <input class="o-input" id="f-taxtitle" name="taxtitle" type="text" autocomplete="organization" placeholder="公司名稱">
+          </div>
+        </div>
+        <div class="b-sub" id="row-memberinv" hidden>
+          <p class="o-field__hint" id="memberinv-text"></p>
+          <span class="o-field__error" id="e-member" role="alert" hidden></span>
+        </div>
+      </section>
+      <div class="o-gap"></div>
+
+      <!-- 5 優惠代碼 — typed by hand, as in the current app -->
+      <section class="o-panel" aria-labelledby="h-coupon">
+        <h2 class="o-panel__title" id="h-coupon">優惠代碼</h2>
+        <div id="coupon-entry">
+          <div class="o-inputrow">
+            <input class="o-input" id="f-coupon" name="coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="請輸入優惠代碼" aria-labelledby="h-coupon" aria-describedby="e-coupon">
+            <button type="button" class="o-btn o-btn--primary" id="btn-coupon">套用</button>
+          </div>
+          <span class="o-field__error" id="e-coupon" role="alert" hidden></span>
+        </div>
+        <div id="coupon-applied" aria-live="polite" hidden></div>
+        <p class="b-note">優惠代碼需手動輸入後按「套用」，每筆訂單限用一組。代碼可至<a href="coupons.html">折價神券專區</a>查看。</p>
+      </section>
+      <div class="o-gap"></div>
+
+      <!-- 6 訂單明細 -->
+      <section class="o-panel" aria-labelledby="h-order">
+        <h2 class="o-panel__title" id="h-order">訂單明細</h2>
+        <div id="co-lines"></div>
+        <div class="o-summary b-summary" id="co-summary"></div>
+      </section>
+
+      <footer data-old-footer></footer>
+    </form>
+  </main>
+
+  <div class="o-stickybar" id="co-bar" hidden>
+    <div class="b-sticky__total"><small>應付金額</small><b id="co-total"></b></div>
+    <button type="submit" form="co-form" class="o-btn o-btn--primary b-sticky__btn b-pay" id="btn-pay">確認付款</button>
+  </div>
+
+  <nav data-old-tabbar="none"></nav>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script src="assets/buy.js"></script>
+<script src="assets/checkout.js"></script>
+</body>
+</html>

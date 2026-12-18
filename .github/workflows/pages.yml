@@ -1,4 +1,4 @@
-name: Deploy web preview to GitHub Pages
+name: Deploy project site to GitHub Pages
 on:
   push:
     branches: [main]
@@ -20,9 +20,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx expo export --platform web --output-dir dist
-      - run: cp dist/index.html dist/404.html
-      - run: touch dist/.nojekyll
+      # One website: project site at the root, old prototype at /old/, new prototype at /new/.
+      - run: node site/assets/stats.test.js
+      - run: node tools/build-site.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

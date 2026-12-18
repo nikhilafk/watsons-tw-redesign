@@ -1,0 +1,132 @@
+{
+ "codes": [
+  {
+   "id": "navigation-search",
+   "zh": "導覽與搜尋",
+   "en": "Navigation & search",
+   "def_zh": "評論談到在 App 內找商品或找功能的難易（搜尋結果是否相關、分類與選單、頁面之間的連結、廣告連結是否開到正確頁面）時使用；找訂單、退貨或客服入口歸 account-orders，泛談版面或好不好操作歸 interface-design。",
+   "def_en": "Apply when the review is about how easy it is to find products or functions in the app (search relevance, categories and menus, links between pages, ad links opening the right page); finding orders, returns or the support entry belongs to account-orders, and general remarks on layout or ease of use belong to interface-design.",
+   "scope": "app-ux"
+  },
+  {
+   "id": "product-info",
+   "zh": "商品資訊",
+   "en": "Product information",
+   "def_zh": "評論談到商品頁或商品列表提供的資訊（說明、規格尺寸、成分、產地、圖片）是否完整正確時使用；商品本身的品質或種類歸 product-range-quality，缺少中文等語言問題歸 language。",
+   "def_en": "Apply when the review is about whether the information on a product page or listing (description, specifications and sizes, ingredients, origin, images) is complete and correct; the quality or range of the goods themselves belongs to product-range-quality, and a missing language belongs to language.",
+   "scope": "app-ux"
+  },
+  {
+   "id": "language",
+   "zh": "介面語言",
+   "en": "Interface language",
+   "def_zh": "評論要求或評論 App 介面與內容的語言（例如沒有繁體中文、不支援翻譯、看不懂外文）時使用；看得懂該語言但內容寫得不清楚，歸 product-info 或 interface-design。",
+   "def_en": "Apply when the review asks for or comments on the language of the app's interface and content (no Traditional Chinese, no translation, cannot read the foreign text); content that is unclear in a language the user can read belongs to product-info or interface-design.",
+   "scope": "app-ux"
+  },
+  {
+   "id": "coupon-handling",
+   "zh": "折價券操作",
+   "en": "Coupon & discount handling in the app",
+   "def_zh": "評論談到折價券、折扣碼、點數或買一送一等優惠在 App 內如何領取、選擇、套用與顯示時使用，包含返回或重新結帳後折價券被鎖住、要等一段時間才退回或顯示已使用；優惠的金額、門檻、名額與使用條件歸 price-promo，折價券或點數無故消失、付款失敗後不歸還歸 performance-stability。",
+   "def_en": "Apply when the review is about how coupons, discount codes, points or offers such as buy-one-get-one are claimed, chosen, applied and displayed inside the app, including a coupon that is locked, needs a waiting time or shows as used after the shopper goes back or restarts checkout; the value, thresholds, quotas and usage conditions of offers belong to price-promo, and coupons or points that vanish for no apparent reason or are not returned after a failed payment belong to performance-stability.",
+   "scope": "app-ux"
+  },
+  {
+   "id": "login-checkout-flow",
+   "zh": "登入結帳流程設計",
+   "en": "Sign-in & checkout flow design",
+   "def_zh": "評論談到註冊、登入、重設密碼或結帳（到送出訂單為止）的流程與表單設計時使用：步驟多寡、必填欄位、信用卡與地址輸入、格式規則、提示與錯誤訊息、可選的付款方式；因系統故障而無法登入、收不到驗證碼或付款失敗歸 login-verification 或 performance-stability。",
+   "def_en": "Apply when the review is about how the sign-up, sign-in, password-reset or checkout steps and forms are designed, up to placing the order (number of steps, required fields, entering card or address data, format rules, hints and error messages, which payment methods can be chosen); being unable to sign in, receive a code or pay because the system fails belongs to login-verification or performance-stability.",
+   "scope": "app-ux"
+  },
+  {
+   "id": "account-orders",
+   "zh": "訂單與會員功能",
+   "en": "Orders & member-area functions",
+   "def_zh": "評論談到下單後與會員專區能看到、能做的事以及好不好找時使用：訂單狀態與紀錄、未付款訂單能否繼續付款或修改、點數與消費紀錄、會員卡與條碼、已綁定的卡片、個人資料欄位、發票載具、退貨與客服的入口（包含必須先登入才能使用）；退換貨、退款或客服實際處理得如何歸 cancel-return-refund 或 customer-service，資料因故障而消失歸 performance-stability。",
+   "def_en": "Apply when the review is about what users can see or do after ordering and in the member area, and how easy it is to find (order status and history, resuming or changing an unpaid order, points and purchase records, member card and barcodes, saved cards, profile fields, e-invoice carrier, the entry to returns or customer service, including an entry that only opens after signing in); how returns, refunds or customer service actually perform belongs to cancel-return-refund or customer-service, and data wiped by a malfunction belongs to performance-stability.",
+   "scope": "app-ux"
+  },
+  {
+   "id": "interface-design",
+   "zh": "介面與操作性",
+   "en": "Interface design & ease of use",
+   "def_zh": "評論明確評論介面本身（版面編排、視覺設計、清楚程度、放大與可讀性、不同螢幕尺寸的支援、操作難易）時使用；只說「好用」「難用」「很爛」而沒有提到介面或操作不算，已有對應代碼的具體任務則用該代碼。",
+   "def_en": "Apply when the review explicitly comments on the interface itself (layout, visual design, clarity, zoom and legibility, adaptation to the screen, how easy it is to operate); a bare verdict such as 'good app' or 'bad to use' that names neither the interface nor its operation is not enough, and a specific task covered by another code takes that code.",
+   "scope": "app-ux"
+  },
+  {
+   "id": "performance-stability",
+   "zh": "速度與穩定性",
+   "en": "Speed, stability & bugs",
+   "def_zh": "評論談到 App 跑得快不快、穩不穩時使用：載入速度、卡頓、當機、閃退、打不開、錯誤訊息、一直要求更新，或功能故障（付款或儲值失敗、內容載不出來、資料或購物車內容消失）；登入、註冊、驗證碼相關的問題歸 login-verification。",
+   "def_en": "Apply when the review is about how fast and reliably the app runs: loading speed, lag or freezing, crashes, failing to open, error messages, update loops, or functions that malfunction (failed payment or top-up, content not loading, data or cart items lost); problems with signing in, registering or verification codes belong to login-verification.",
+   "scope": "app-tech"
+  },
+  {
+   "id": "login-verification",
+   "zh": "登入與驗證",
+   "en": "Sign-in & verification reliability",
+   "def_zh": "評論談到登入能不能成功時使用：被強制登出、無法登入、註冊或重設密碼、收不到簡訊或電子郵件驗證碼，或重新登入後帳號或資料不見；嫌流程本身步驟繁瑣或說明不清歸 login-checkout-flow。",
+   "def_en": "Apply when the review is about whether signing in works: being logged out, being unable to sign in, register or reset a password, verification codes (SMS or e-mail) not arriving, or an account or its data missing after signing in again; complaints that the steps themselves are cumbersome or badly explained belong to login-checkout-flow.",
+   "scope": "app-tech"
+  },
+  {
+   "id": "delivery-stock",
+   "zh": "配送與庫存",
+   "en": "Delivery & stock",
+   "def_zh": "評論談到拿到商品的過程時使用：宅配或門市取貨的速度與可靠度、物流司機、出貨包裝、配送方式與時段選擇、有沒有庫存；訂單被業者取消或更改、退換貨歸 cancel-return-refund。",
+   "def_en": "Apply when the review is about getting the goods: delivery or store pick-up speed and reliability, couriers, shipment packing, delivery options and time slots, or whether items are in stock; orders cancelled or changed by the retailer and returns belong to cancel-return-refund.",
+   "scope": "service"
+  },
+  {
+   "id": "cancel-return-refund",
+   "zh": "取消與退換貨",
+   "en": "Cancellation, returns & refunds",
+   "def_zh": "評論談到訂單被業者取消或更改、消費者能否取消訂單、退換貨的規定與處理，或退款的速度與方式時使用；在 App 裡找不到申請退貨的地方歸 account-orders。",
+   "def_en": "Apply when the review is about an order being cancelled or changed by the retailer, the shopper being able or unable to cancel, the rules and handling of returns and exchanges, or the speed and form of refunds; not finding where to apply for a return inside the app belongs to account-orders.",
+   "scope": "service"
+  },
+  {
+   "id": "customer-service",
+   "zh": "客服",
+   "en": "Customer service",
+   "def_zh": "評論談到聯絡客服（電話、線上客服、AI 客服、電子郵件）的經驗時使用：打不打得通、態度、問題處理得如何；實體門市的店員歸 store-experience，App 裡沒有或找不到客服入口歸 account-orders。",
+   "def_en": "Apply when the review is about contacting customer service by phone, chat, AI bot or e-mail (whether an agent can be reached, attitude, how the problem was handled); staff in physical stores belong to store-experience, and a missing or hidden support entry in the app belongs to account-orders.",
+   "scope": "service"
+  },
+  {
+   "id": "store-experience",
+   "zh": "門市與店員",
+   "en": "Physical stores & staff",
+   "def_zh": "評論談到實體門市（店員的態度與服務、動線與陳列、地點與樓層、店內設施）時使用；只說「服務人員」而沒有指明管道時視為門市人員，電話或線上客服歸 customer-service，在門市結帳時出示 App 會員條碼或付款碼的問題歸 account-orders。",
+   "def_en": "Apply when the review is about the physical stores (staff attitude and service, layout and display, location and floors, in-store facilities); 'service staff' praised or blamed without naming a channel count as store staff, while hotline or online agents belong to customer-service, and showing the app's member or payment barcode at the till belongs to account-orders.",
+   "scope": "service"
+  },
+  {
+   "id": "price-promo",
+   "zh": "價格與優惠",
+   "en": "Prices & promotion policy",
+   "def_zh": "評論談到價格與業者給的優惠內容時使用：售價高低、折扣多寡，以及折價券、點數、會員禮的金額、門檻、名額、效期與使用條件；折價券在畫面上怎麼選、怎麼套用歸 coupon-handling。",
+   "def_en": "Apply when the review is about prices and what the retailer offers (price level, size of discounts, and the value, thresholds, quotas, validity and usage conditions of coupons, points and member gifts); how a coupon is picked or applied on screen belongs to coupon-handling.",
+   "scope": "service"
+  },
+  {
+   "id": "product-range-quality",
+   "zh": "商品種類與品質",
+   "en": "Product range & quality",
+   "def_zh": "評論談到商品本身（種類多寡、獨家商品、品質、外觀設計）時使用；商品頁的資訊寫得如何歸 product-info，出貨包裝不良造成的損壞歸 delivery-stock。",
+   "def_en": "Apply when the review is about the goods themselves (assortment, exclusive items, quality, design); what the product page says about them belongs to product-info, and damage caused by poor shipment packing belongs to delivery-stock.",
+   "scope": "service"
+  },
+  {
+   "id": "other",
+   "zh": "其他",
+   "en": "Other",
+   "def_zh": "評論或其中一點談的內容不屬於上述任何代碼時使用（例如只寫「好」或「有待改善」、推播與行銷訊息、商品評價的規定、資安或隱私疑慮、發票開立方式、推薦碼）；文字沒有好壞評價時 valence 記為 mixed。",
+   "def_en": "Apply when the review, or one of its points, is about something none of the codes above covers (for example a bare 'good' or 'needs improvement', notifications and marketing messages, rules for writing product reviews, security or privacy worries, how invoices are issued, referral codes); use the valence 'mixed' when the text carries no judgement.",
+   "scope": "other"
+  }
+ ]
+}

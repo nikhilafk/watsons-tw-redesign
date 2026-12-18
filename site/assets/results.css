@@ -1,0 +1,95 @@
+/* ==========================================================================
+   results.html — the usability testing report
+   Only what assets/site.css does not already provide. Everything else on the
+   page uses the shared classes documented at the top of site.css.
+
+   Added here
+     .rep-localnav      the "on this page" row under the hero
+     .rep-src           the data-source control (screen only)
+     .rep-src-grid      its two columns (control | status)
+     .rep-paste         the paste / upload area
+     .fixture-mark      the repeated SYNTHETIC stamp, printed on every page
+     .rep-banner        the fixture banner, stuck to the top of the viewport
+     .teamtext          one editable team-text block (textarea pair + state line)
+     .teamtext-state    which copy is in effect (this device / shared)
+     .rep-dumbbell      extra SVG marks the shared sheet has no class for
+     .rep-empty         the "no data yet" explanation block
+   ========================================================================== */
+
+/* ── the fixture banner: unmissable on screen, and on every printed page ── */
+.rep-banner { position: sticky; top: 0; z-index: 40; }
+@media (min-width: 821px) { .rep-banner { top: 0; } }
+.rep-banner .wrap { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
+.rep-banner strong { font-weight: 600; }
+.rep-banner .rep-banner-note { color: #E9E2D2; font-size: 0.8125rem; font-weight: 400; }
+
+.fixture-mark { display: none; }
+html[data-fixture="1"] .fixture-mark { display: block; }
+
+/* ── "on this page" ──────────────────────────────────────────────────── */
+.rep-localnav { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.8125rem; }
+.rep-localnav a { color: var(--ink-2); text-decoration: none; padding: 2px 0; }
+.rep-localnav a:hover, .rep-localnav a:focus-visible { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ── data source control ─────────────────────────────────────────────── */
+.rep-src { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 20px; }
+.rep-src-grid { display: grid; gap: 20px 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) { .rep-src-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.rep-src .seg { flex-wrap: wrap; }
+.rep-src-status { font-size: 0.8125rem; line-height: 1.7; color: var(--ink-2); }
+.rep-src-status dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; }
+.rep-src-status dt { color: var(--ink-2); }
+.rep-src-status dd { margin: 0; color: var(--ink); }
+.rep-paste { display: none; }
+.rep-paste.is-on { display: block; }
+.rep-paste .textarea { min-height: 140px; font-family: var(--font-mono); font-size: 0.75rem; }
+
+/* ── empty state explanation ─────────────────────────────────────────── */
+.rep-empty { border-left: 2px solid var(--teal); padding-left: 18px; }
+.rep-empty ol { padding-left: 1.2em; }
+
+/* ── editable team text ──────────────────────────────────────────────── */
+.teamtext { border-top: 1px solid var(--line); padding-top: 16px; }
+.teamtext-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
+.teamtext-out { white-space: pre-wrap; }
+.teamtext-state { font-size: 0.75rem; color: var(--ink-2); }
+.teamtext-edit { display: none; }
+.teamtext-edit.is-on { display: block; }
+.teamtext .textarea { min-height: 110px; }
+
+/* ── buttons inside an ink-green block (site.css styles them for canvas) ── */
+.dark .btn { color: var(--on-dark); border-color: var(--on-dark); }
+.dark .btn:hover { background: var(--on-dark); color: var(--ink-green); border-color: var(--on-dark); }
+.dark .btn--primary { background: var(--gold); color: var(--ink-green); border-color: var(--gold); }
+.dark .btn--primary:hover { background: #D9BA86; border-color: #D9BA86; color: var(--ink-green); }
+.dark .btn--quiet { color: var(--gold); border-color: transparent; }
+.dark .btn--danger { color: #F0B4A8; }
+.dark .btn[disabled] { color: var(--on-dark-2); border-color: var(--line-dark); background: transparent; }
+.dark .teamtext-state, .dark .muted { color: var(--on-dark-2); }
+
+/* ── charts: marks the shared sheet has no class for ─────────────────── */
+.chart svg .rep-dumbbell { stroke: var(--line); stroke-width: 6; stroke-linecap: round; fill: none; }
+.chart svg .rep-band { fill: var(--stage); }
+.chart svg .tick-strong { fill: var(--ink); font-size: 11px; }
+.chart svg .val-old { fill: var(--ink-2); font-size: 11px; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* the table that carries every charted value for screen readers and print */
+.chart-data { margin-top: 12px; }
+.chart-data > summary { font-size: 0.75rem; }
+
+/* ── print ───────────────────────────────────────────────────────────── */
+@media print {
+  .rep-banner { position: static; }
+  /* A fixed element repeats on every printed page in Chrome, so the synthetic
+     stamp cannot be lost by turning a page. */
+  html[data-fixture="1"] .fixture-mark {
+    position: fixed; inset: 0 0 auto 0; z-index: 99;
+    background: var(--ink); color: #fff; border-bottom: 2pt solid var(--logo-red);
+    padding: 3pt 6pt; font-size: 8pt; letter-spacing: 0.04em; text-align: center;
+  }
+  html[data-fixture="1"] body { padding-top: 16pt; }
+  .rep-src, .rep-localnav, .teamtext-edit { display: none !important; }
+  .teamtext { break-inside: avoid; }
+  .chart-data { display: block !important; }
+  .rep-empty { break-inside: avoid; }
+}

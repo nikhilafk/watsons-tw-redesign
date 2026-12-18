@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>會員中心｜屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/old.css">
+<link rel="stylesheet" href="assets/buy.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-app">
+  <main class="o-main" id="member">
+    <!-- green header (docs/reference/05-member-center.png) -->
+    <div class="m-head">
+      <div class="m-top">
+        <span class="m-avatar" aria-hidden="true">w</span>
+        <button type="button" class="m-name" id="m-name">點此註冊</button>
+        <button type="button" class="m-gear" id="m-gear" aria-label="設定"></button>
+      </div>
+      <div class="m-pass">
+        <div class="m-pass__body">
+          <h1 class="m-pass__title" id="m-title">成為寵i會員</h1>
+          <p class="m-pass__sub" id="m-sub">加入會員可享專屬優惠</p>
+        </div>
+        <button type="button" class="m-pass__btn" id="m-btn">登入/註冊</button>
+      </div>
+    </div>
+
+    <div class="m-sheet">
+      <!-- 美肌檔案 -->
+      <button type="button" class="m-profile" data-soon aria-label="美肌檔案：了解您的個人化推薦">
+        <span class="m-profile__in">
+          <svg class="m-profile__art" viewBox="0 0 353 110" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="m-line" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#cdd9e5"/><stop offset=".7" stop-color="#c3d8e4"/><stop offset="1" stop-color="#9fd6dd"/></linearGradient></defs>
+            <g stroke="#fff" stroke-width="1" opacity=".55" fill="none"><path d="M60 58 150 20 230 62 312 34M150 20l28 62 52-20M20 84l40-26M230 62l34 40 62-26"/></g>
+            <g fill="#fff"><circle cx="60" cy="58" r="3"/><circle cx="150" cy="20" r="3.500"/><circle cx="178" cy="82" r="2.500"/><circle cx="230" cy="62" r="3"/><circle cx="312" cy="34" r="3"/><circle cx="20" cy="84" r="2.500"/><circle cx="264" cy="102" r="2.500"/><circle cx="326" cy="76" r="3.500"/></g>
+            <circle cx="158" cy="76" r="26" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+            <circle cx="158" cy="76" r="18" fill="none" stroke="#fff" stroke-width="1" opacity=".7"/>
+            <path d="M40 112Q190 62 290-8" fill="none" stroke="url(#m-line)" stroke-width="3.800" stroke-linecap="round"/>
+            <g fill="#cfdbe6"><circle cx="92" cy="93.600" r="9"/><circle cx="145" cy="73" r="7"/><circle cx="200" cy="48.700" r="7"/></g>
+            <circle cx="248" cy="20" r="7" fill="#bcd6e1"/>
+          </svg>
+          <span class="m-profile__title">美肌檔案</span>
+          <span class="m-profile__sub">了解您的個人化推薦</span>
+          <span class="m-profile__tag" style="left:34.6%;top:93px">智美肌</span>
+          <span class="m-profile__tag" style="left:49%;top:70px">智能粉專</span>
+          <span class="m-profile__tag" style="left:63.5%;top:46px">#妝可愛美妝相機</span>
+          <span class="m-profile__tag" style="left:79%;top:15px">色彩研究室</span>
+        </span>
+      </button>
+
+      <!-- 我的訂單: only once there is something to show (signed in, or an order exists) -->
+      <section class="m-card m-card--orders" id="m-orders" aria-labelledby="h-orders" hidden>
+        <h2 class="m-card__title"><span id="h-orders">我的訂單</span><button type="button" class="m-card__more" id="m-orders-more" hidden></button></h2>
+        <div class="m-orders" id="m-orders-list"></div>
+      </section>
+
+      <section class="m-card m-card--wallet" aria-labelledby="h-wallet">
+        <h2 class="m-card__title" id="h-wallet">我的電子錢包</h2>
+        <div class="m-grid" id="m-wallet"></div>
+      </section>
+
+      <section class="m-card m-card--tools" aria-labelledby="h-tools">
+        <h2 class="m-card__title" id="h-tools">工具</h2>
+        <div class="m-grid" id="m-tools"></div>
+      </section>
+
+      <section class="m-card m-card--more" aria-labelledby="h-more">
+        <h2 class="m-card__title" id="h-more">更多</h2>
+        <div class="m-grid" id="m-more"></div>
+      </section>
+      <div class="m-footer-gap"></div>
+    </div>
+
+    <footer data-old-footer></footer>
+  </main>
+
+  <nav data-old-tabbar="member"></nav>
+</div>
+
+<!-- 登入 / 註冊 (demo sign-in; opened by the buttons above or by ?login=1) -->
+<div class="m-login" id="m-login" role="dialog" aria-modal="true" aria-labelledby="m-login-title">
+  <div class="m-login__in">
+    <div class="o-pagehead">
+      <button type="button" class="o-iconbtn" id="m-login-back" data-close aria-label="返回"></button>
+      <h2 class="o-pagehead__title" id="m-login-title">登入 / 註冊</h2>
+    </div>
+    <form class="m-login__body" id="m-login-form" novalidate>
+      <img class="m-login__logo" src="img/watsons-logotype.svg" alt="Watsons" width="148" height="33">
+      <p class="m-login__h">寵i會員 登入 / 註冊</p>
+      <p class="m-login__lead">輸入姓名與手機號碼即可登入。<br>示範登入，不需要密碼，也不會傳送簡訊。</p>
+      <div class="o-field">
+        <label class="o-label" for="l-name">姓名</label>
+        <input class="o-input" id="l-name" name="name" type="text" autocomplete="name" maxlength="20" placeholder="王小美" aria-describedby="le-name" required>
+        <span class="o-field__error" id="le-name" role="alert" hidden></span>
+      </div>
+      <div class="o-field">
+        <label class="o-label" for="l-phone">手機號碼</label>
+        <input class="o-input" id="l-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="0912345678" aria-describedby="le-phone" required>
+        <span class="o-field__error" id="le-phone" role="alert" hidden></span>
+      </div>
+      <button type="submit" class="o-btn o-btn--primary o-btn--block" id="l-submit">登入 / 註冊</button>
+      <p class="m-login__fine">此為學術專題的示範登入：資料只儲存在這台裝置的瀏覽器，不會傳送到任何伺服器；會員權益皆為示意。</p>
+    </form>
+  </div>
+</div>
+
+<!-- generic bottom sheet: 設定 / 常見問題 / 會員權益 -->
+<div class="o-sheet" id="m-sheet" role="dialog" aria-modal="true" aria-labelledby="m-sheet-title">
+  <div class="o-sheet__panel">
+    <div class="o-sheet__head"><span id="m-sheet-title"></span><button type="button" class="o-iconbtn" id="m-sheet-close" data-close aria-label="關閉"></button></div>
+    <div class="o-sheet__body" id="m-sheet-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script src="assets/buy.js"></script>
+<script src="assets/member.js"></script>
+</body>
+</html>

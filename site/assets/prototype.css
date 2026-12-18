@@ -1,0 +1,167 @@
+/* ==========================================================================
+   prototype.html — both prototypes, live, in one view.
+   Page-specific styles only; everything shared lives in site.css.
+
+   THE STAGE (.pstage, ink-green) has three layouts, chosen by the same two
+   media queries that prototype.js reads with matchMedia:
+     single  (default)                         one prototype at a time, filling the
+                                               screen under a bar with a 舊版 / 新版 switch
+     pair    (min-width 760 and min-height 560) both phones side by side, captions under them
+     rails   (min-width 1120 and min-height 560) the stage is exactly one window tall:
+                                               text rail · old phone · new phone · text rail
+   In pair and rails the phone is a real 393 × 852 box (so each prototype lays out
+   as on a phone) drawn smaller with transform: scale(var(--s)). prototype.js
+   computes --s from the window; the CSS never guesses it.
+   ========================================================================== */
+
+/* Shared header: the small secondary link after the five page links.
+   (Candidate for site.css — repeated in sheets-page.css.) */
+.site-nav .site-nav-aux { padding-left: clamp(12px, 1.8vw, 22px); font-size: 0.75rem; font-weight: 400; }
+.site-nav .site-nav-aux::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 14px; margin-top: -7px; background: var(--line); }
+.site-nav .site-nav-aux[aria-current="page"]::after { left: clamp(12px, 1.8vw, 22px); }
+
+/* ── stage: ground, type, controls on the dark ground ─────────────────── */
+.pstage {
+  --s: 0.7;            /* phone scale, set by prototype.js */
+  --bezel: 10px;       /* phone body around the screen, in unscaled px */
+  --gap-d: clamp(28px, 3.6vw, 60px);   /* between the two phones */
+  --gap-r: clamp(24px, 2.6vw, 44px);   /* between a text rail and its phone */
+  --bar-h: 52px;
+  --peek-h: 44px;
+  background: var(--ink-green);
+  color: var(--on-dark);
+  border-bottom-right-radius: var(--r-hero);
+}
+.pstage a { color: var(--on-dark); }
+.pstage .eyebrow { color: var(--gold); }
+.pstage-title { font-size: clamp(1.625rem, 2.4vw, 2.375rem); line-height: 1.24; margin-top: 0.9rem; }
+.pstage-lede { margin-top: 0.9rem; max-width: 24rem; font-size: 0.875rem; line-height: 1.75; color: var(--on-dark-2); }
+.pstage-only-pair { display: none; }
+
+.pstage .btn { color: var(--on-dark); border-color: rgba(244, 241, 234, 0.42); }
+.pstage .btn:hover { background: var(--on-dark); color: var(--ink-green); border-color: var(--on-dark); }
+.pstage .btn--quiet { border-color: transparent; background: transparent; color: var(--on-dark); padding-inline: 0; min-height: 30px; }
+.pstage .btn--quiet:hover { background: transparent; border-color: transparent; color: var(--gold); }
+.pstage .seg { background: transparent; border-color: rgba(244, 241, 234, 0.42); }
+.pstage .seg > button { color: var(--on-dark-2); min-height: 34px; padding-block: 7px; }
+.pstage .seg > button:hover { color: var(--on-dark); }
+.pstage .seg > button[aria-pressed="true"] { background: var(--on-dark); color: var(--ink-green); }
+
+/* ── single: one prototype fills the screen ───────────────────────────── */
+.pstage-inner { display: flex; flex-direction: column; }
+.pstage-bar { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: var(--bar-h); padding: 8px 12px; }
+.pstage-bar-space { flex: 1 1 auto; }
+.pstage-devices {
+  order: 2; position: relative;
+  height: calc(100vh - var(--stage-top, 96px) - var(--bar-h) - var(--peek-h));
+  height: calc(100dvh - var(--stage-top, 96px) - var(--bar-h) - var(--peek-h));
+  min-height: 420px;
+}
+.pdev { position: absolute; inset: 0; width: 100%; max-width: 430px; margin-inline: auto; }
+.pdev.is-inactive { visibility: hidden; pointer-events: none; }
+.pdev-body, .pdev-screen { width: 100%; height: 100%; }
+.pdev-screen { position: relative; overflow: hidden; background: #0A1F1D; }
+.pdev-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--canvas); }
+.pdev-veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 32px; background: #0A1F1D; color: var(--on-dark-2); font-size: 0.8125rem; line-height: 1.7; text-align: center; }
+.pdev-veil.is-notice { color: var(--on-dark); font-size: 0.9375rem; }
+.pstage a.pstage-peek { order: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--peek-h); padding-inline: var(--gutter); border-top: 1px solid var(--line-dark); color: var(--on-dark-2); font-size: 0.8125rem; text-decoration: none; }
+.pstage-peek::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.pstage-intro { order: 4; padding: 28px var(--gutter) 0; }
+.pstage-task { display: none; }
+.pstage-caps { order: 5; padding: 24px var(--gutter) 44px; }
+
+/* ── caption: label, controls and phone address of one prototype ──────── */
+.pcap { position: relative; padding-top: 16px; border-top: 1px solid var(--line-dark); }
+.pcap.is-inactive { display: none; }
+.pcap-title { font-size: 1.0625rem; line-height: 1.45; }
+.pcap-actions { display: none; margin-top: 12px; gap: 8px; }
+.pcap-status { min-height: 1.3rem; margin-top: 6px; font-size: 0.75rem; line-height: 1.6; color: var(--gold); }
+.pcap-addr { margin-top: 4px; }
+.pcap-addr .eyebrow { color: var(--on-dark-2); }
+.pcap-url { margin-top: 4px; font-size: 0.75rem; line-height: 1.6; color: var(--on-dark); overflow-wrap: anywhere; user-select: all; }
+.pcap-local { margin-top: 6px; font-size: 0.75rem; line-height: 1.6; color: var(--on-dark-2); }
+
+/* ── pair: both phones, scaled to the window height ───────────────────── */
+@media (min-width: 760px) and (min-height: 560px) {
+  .pstage-only-pair { display: block; }
+  .pstage-only-single, .pstage-bar, .pstage a.pstage-peek { display: none; }
+  .pstage-inner { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "devices" "caps"; row-gap: 20px; padding: 24px var(--gutter) 40px; }
+  .pstage-intro { grid-area: intro; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+  .pstage-title { margin-top: 0; font-size: 1.625rem; }
+  .pstage-lede { display: none; }
+  .pstage-devices { grid-area: devices; display: flex; justify-content: center; align-items: center; gap: var(--gap-d); height: auto; min-height: 0; }
+  .pdev, .pdev.is-inactive { position: relative; inset: auto; flex: none; max-width: none; margin: 0; visibility: visible; pointer-events: auto;
+    width: calc((393px + 2 * var(--bezel)) * var(--s)); height: calc((852px + 2 * var(--bezel)) * var(--s)); }
+  .pdev-body { position: absolute; left: 0; top: 0; width: calc(393px + 2 * var(--bezel)); height: calc(852px + 2 * var(--bezel)); padding: var(--bezel);
+    transform: scale(var(--s)); transform-origin: 0 0; background: #173834; border-radius: 50px; box-shadow: 0 0 0 calc(1px / var(--s)) var(--line-dark); }
+  .pdev-screen { width: 393px; height: 852px; border-radius: 40px; }
+  .pdev-frame { width: 393px; height: 852px; }
+  .pstage-caps { grid-area: caps; display: flex; justify-content: center; gap: var(--gap-d); padding: 0; }
+  .pcap, .pcap.is-inactive { display: block; flex: none; width: calc((393px + 2 * var(--bezel)) * var(--s)); }
+  .pcap-actions { display: flex; }
+}
+
+/* ── rails: one window, text on both sides of the phones ──────────────── */
+@media (min-width: 1120px) and (min-height: 560px) {
+  .pstage-inner {
+    height: clamp(600px, calc(100vh - var(--stage-top, var(--header-h))), 1040px);
+    height: clamp(600px, calc(100dvh - var(--stage-top, var(--header-h))), 1040px);
+    grid-template-columns: minmax(200px, 300px) auto minmax(200px, 300px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "intro devices task" "capold devices capnew";
+    justify-content: center; column-gap: var(--gap-r); row-gap: 24px;
+    padding-block: clamp(20px, 3.6vh, 36px);
+  }
+  .pstage-intro { display: block; align-self: start; min-height: 0; max-height: 100%; overflow: hidden; }
+  .pstage-title { font-size: clamp(1.625rem, 2.4vw, 2.375rem); margin-top: 0.9rem; }
+  .pstage-lede.pstage-only-pair { display: block; }
+  .pstage-task { display: block; grid-area: task; align-self: start; min-height: 0; max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+  .pstage-task::-webkit-scrollbar { display: none; }
+  .pstage-caps { display: contents; }
+  .pcap, .pcap.is-inactive { width: auto; }
+  .pcap[data-version="old"] { grid-area: capold; }
+  .pcap[data-version="new"] { grid-area: capnew; }
+  /* the caption's rule runs on to its phone, like the leader line of a museum label */
+  .pcap { border-top: 0; }
+  .pcap::before { content: ""; position: absolute; top: 0; height: 1px; background: var(--line-dark); }
+  .pcap[data-version="old"]::before { left: 0; right: calc(-1 * var(--gap-r)); }
+  .pcap[data-version="new"]::before { right: 0; left: calc(-1 * var(--gap-r)); }
+}
+@media (min-width: 1120px) and (min-height: 560px) and (max-height: 700px) {
+  .pstage-lede.pstage-only-pair { display: none; }
+}
+
+/* ── the task prompt in the right rail ────────────────────────────────── */
+.ptask-pager { display: flex; gap: 2px; margin: 10px 0 0 -8px; }
+.ptask-pager button { appearance: none; position: relative; min-width: 40px; min-height: 40px; padding: 6px 8px; border: 0; background: transparent; color: var(--on-dark-2); font-family: var(--font-num); font-weight: 300; font-size: 1.25rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; cursor: pointer; }
+.ptask-pager button:hover { color: var(--on-dark); }
+.ptask-pager button[aria-pressed="true"] { color: var(--on-dark); }
+.ptask-pager button[aria-pressed="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2px; background: var(--teal); }
+.ptask-title { margin-top: 12px; font-size: 1.3125rem; line-height: 1.4; }
+.ptask-scenario { margin-top: 8px; font-size: 0.875rem; line-height: 1.75; color: var(--on-dark-2); }
+html[data-lang="en"] .ptask-scenario { line-height: 1.65; }
+
+/* ── below the stage ──────────────────────────────────────────────────── */
+.pabout-side > * + * { margin-top: 0.7rem; }
+.pabout-shared > * + * { margin-top: 1rem; }
+.ptasks-list h3 { font-family: var(--font-serif); }
+@media (max-width: 640px) {
+  .pabout .compare { grid-template-columns: minmax(0, 1fr); }
+  .pabout .compare-side { padding-inline: 0; }
+  .pabout .compare-side + .compare-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+}
+
+/* ── print: the live frames cannot be printed, so only the labels and addresses stay ── */
+@media print {
+  .pstage { border-radius: 0 0 56px 0; }
+  .pstage-inner { display: block; height: auto; padding: 20pt 24pt; }
+  .pstage-devices, .pstage-bar, .pstage a.pstage-peek, .pstage-task, .pcap-status, .pcap-local { display: none !important; }
+  .pstage-only-single { display: none; }
+  .pstage-intro { display: block; padding: 0; }
+  .pstage-title { font-size: 20pt; margin-top: 8pt; }
+  .pstage-caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16pt; padding: 0; margin-top: 14pt; }
+  .pcap, .pcap.is-inactive { display: block; width: auto; border-top: 1px solid var(--line-dark); }
+  .pcap::before { display: none; }
+  .pcap-actions { display: block; margin-top: 6pt; }
+  .pstage a.btn { color: var(--on-dark) !important; }
+}

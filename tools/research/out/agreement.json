@@ -1,0 +1,132 @@
+{
+ "reviews": 147,
+ "codes": 16,
+ "presence": {
+  "n": 2352,
+  "percentAgreement": 0.9906,
+  "kappa": 0.9493,
+  "aYes": 233,
+  "bYes": 251
+ },
+ "valenceWhenBothApplied": {
+  "n": 231,
+  "same": 225,
+  "percentAgreement": 0.974
+ },
+ "reviewsWithIdenticalCoding": 123,
+ "reviewsWithAnyDifference": 24,
+ "perCode": {
+  "navigation-search": {
+   "n": 147,
+   "percentAgreement": 1,
+   "kappa": 1,
+   "aYes": 6,
+   "bYes": 6
+  },
+  "product-info": {
+   "n": 147,
+   "percentAgreement": 1,
+   "kappa": 1,
+   "aYes": 5,
+   "bYes": 5
+  },
+  "language": {
+   "n": 147,
+   "percentAgreement": 1,
+   "kappa": 1,
+   "aYes": 7,
+   "bYes": 7
+  },
+  "coupon-handling": {
+   "n": 147,
+   "percentAgreement": 0.9728,
+   "kappa": 0.7366,
+   "aYes": 6,
+   "bYes": 10
+  },
+  "login-checkout-flow": {
+   "n": 147,
+   "percentAgreement": 0.9796,
+   "kappa": 0.8127,
+   "aYes": 8,
+   "bYes": 9
+  },
+  "account-orders": {
+   "n": 147,
+   "percentAgreement": 1,
+   "kappa": 1,
+   "aYes": 13,
+   "bYes": 13
+  },
+  "interface-design": {
+   "n": 147,
+   "percentAgreement": 0.9932,
+   "kappa": 0.9528,
+   "aYes": 11,
+   "bYes": 12
+  },
+  "performance-stability": {
+   "n": 147,
+   "percentAgreement": 0.9796,
+   "kappa": 0.9394,
+   "aYes": 31,
+   "bYes": 32
+  },
+  "login-verification": {
+   "n": 147,
+   "percentAgreement": 0.9932,
+   "kappa": 0.9782,
+   "aYes": 28,
+   "bYes": 29
+  },
+  "delivery-stock": {
+   "n": 147,
+   "percentAgreement": 0.9796,
+   "kappa": 0.9183,
+   "aYes": 20,
+   "bYes": 23
+  },
+  "cancel-return-refund": {
+   "n": 147,
+   "percentAgreement": 0.9864,
+   "kappa": 0.9093,
+   "aYes": 11,
+   "bYes": 13
+  },
+  "customer-service": {
+   "n": 147,
+   "percentAgreement": 1,
+   "kappa": 1,
+   "aYes": 19,
+   "bYes": 19
+  },
+  "store-experience": {
+   "n": 147,
+   "percentAgreement": 0.9932,
+   "kappa": 0.9487,
+   "aYes": 10,
+   "bYes": 11
+  },
+  "price-promo": {
+   "n": 147,
+   "percentAgreement": 0.9932,
+   "kappa": 0.9776,
+   "aYes": 27,
+   "bYes": 28
+  },
+  "product-range-quality": {
+   "n": 147,
+   "percentAgreement": 1,
+   "kappa": 1,
+   "aYes": 14,
+   "bYes": 14
+  },
+  "other": {
+   "n": 147,
+   "percentAgreement": 0.9796,
+   "kappa": 0.9073,
+   "aYes": 17,
+   "bYes": 20
+  }
+ }
+}

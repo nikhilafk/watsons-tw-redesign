@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>分類｜屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/old.css">
+<link rel="stylesheet" href="assets/browse.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-app br-catapp">
+  <header class="br-cathead">
+    <form class="o-searchbar" id="cat-search" action="search.html" method="get" role="search">
+      <span id="cat-search-ico" aria-hidden="true"></span>
+      <input class="o-searchbar__input" type="search" name="q" aria-label="搜尋商品" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="60">
+      <button type="button" class="br-camera" id="cat-camera" aria-label="以圖搜尋" data-soon></button>
+    </form>
+    <div class="br-cattabs" role="tablist" aria-label="分類或品牌">
+      <a class="br-cattab is-active" id="tab-cat" role="tab" aria-selected="true" href="categories.html">分類</a>
+      <a class="br-cattab" id="tab-brand" role="tab" aria-selected="false" href="categories.html?tab=brand">品牌</a>
+    </div>
+  </header>
+
+  <main class="o-main br-catmain is-cat" id="catmain">
+    <div class="br-catbody" id="view-cat">
+      <nav class="br-side" id="side" aria-label="商品分類"></nav>
+      <div class="br-pane" id="pane"></div>
+    </div>
+    <div class="br-brands" id="view-brand" hidden></div>
+    <nav class="br-az" id="az" aria-label="品牌字母索引" hidden></nav>
+  </main>
+
+  <nav data-old-tabbar="cat"></nav>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script src="assets/browse.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = Old.data, esc = Old.esc, B = window.Browse;
+  var $ = function (id) { return document.getElementById(id); };
+  var side = $('side'), pane = $('pane'), brandView = $('view-brand'), az = $('az'), main = $('catmain');
+
+  // ——— search field (types here, results open in search.html) ———
+  $('cat-search-ico').innerHTML = Old.icon('search');
+  $('cat-camera').innerHTML = Old.icon('camera');
+  $('cat-search').addEventListener('submit', function (e) {
+    if (!this.elements.q.value.trim()) e.preventDefault();
+  });
+
+  // ——— left sidebar ———
+  var SIDE = [{ id: 'only', label: '屈臣氏獨家' }].concat(D.categories.map(function (c) { return { id: c.id, label: c.name }; }));
+  var SIDE_ICON = { skincare: 'tube', makeup: 'lipstick', body: 'bottle', hair: 'comb', oral: 'tooth', men: 'razor' };
+  side.innerHTML = SIDE.map(function (s) {
+    var ico = s.id === 'only'
+      ? '<span class="br-side__ico br-side__ico--only" aria-hidden="true"><span>屈臣氏<br>獨家</span></span>'
+      : '<span class="br-side__ico" aria-hidden="true">' + (B.icon(SIDE_ICON[s.id]) || B.icon('bottle')) + '</span>';
+    return '<button type="button" class="br-side__item" data-side="' + esc(s.id) + '">' + ico + '<span class="br-side__label">' + esc(s.label) + '</span></button>';
+  }).join('') + '<div class="br-side__fill"></div>';
+
+  // ——— right pane ———
+  var current = null, brandOffset = {};
+  function img(src) { return src ? '<img src="' + esc(src) + '" alt="">' : ''; }
+  function brandsFor(id) {
+    if (id === 'only') return D.brands.slice();
+    return D.brands.filter(function (b) { return D.products.some(function (p) { return p.brandId === b.id && p.category === id; }); });
+  }
+  function brandTile(b) {
+    return '<a class="br-brandtile" href="' + B.listUrl({ brand: b.id }) + '" aria-label="' + esc(b.name) + '">' +
+      (b.logo ? '<img src="' + esc(b.logo) + '" alt="">' : esc(b.nameEn)) + '</a>';
+  }
+  function hotBrands(id) {
+    var list = brandsFor(id), n = list.length, out = [];
+    var off = n ? (brandOffset[id] || 0) % n : 0;
+    for (var i = 0; i < Math.min(4, n); i++) out.push(list[(off + i) % n]);
+    return out;
+  }
+  function banner(id) {
+    var c = id === 'only' ? null : Old.category(id);
+    var pics = (c ? Old.products({ cat: id }) : Old.products({ promo: 'online' })).map(function (p) { return p.image; });
+    return '<a class="br-catbanner" href="' + (c ? B.listUrl({ cat: id }) : B.listUrl({ promo: 'online' })) + '" aria-label="' + (c ? esc(c.name) : 'Only at W 屈臣氏獨家') + '">' +
+      '<span class="br-catbanner__img br-catbanner__img--l">' + img(pics[0]) + img(pics[1]) + '</span>' +
+      (c ? '<span class="br-catbanner__txt br-catbanner__txt--zh">' + esc(c.name) + '<small>' + esc(c.blurb) + '</small></span>'
+         : '<span class="br-catbanner__txt">ONLY AT <b>W</b></span>') +
+      '<span class="br-catbanner__img br-catbanner__img--r">' + img(pics[2]) + img(pics[3]) + '</span></a>';
+  }
+  function card(c) {
+    return '<section class="br-catcard" aria-label="' + esc(c.name) + '">' +
+      '<div class="br-catcard__head"><h3>' + esc(c.name) + '</h3>' +
+      '<a class="br-catcard__all" href="' + B.listUrl({ cat: c.id }) + '">查看所有搜尋結果' + Old.icon('chevron') + '</a></div>' +
+      '<div class="br-catcard__grid">' + c.subcategories.map(function (sub) {
+        var first = Old.products({ cat: c.id, sub: sub })[0];
+        return '<a class="br-subcat" href="' + B.listUrl({ cat: c.id, sub: sub }) + '">' +
+          '<span class="br-subcat__img">' + (first ? '<img src="' + esc(first.image) + '" alt="" loading="lazy">' : '') + '</span>' +
+          '<span class="br-subcat__label">' + esc(sub) + '</span></a>';
+      }).join('') + '</div></section>';
+  }
+  function renderPane(id) {
+    var label = SIDE.filter(function (s) { return s.id === id; })[0].label;
+    var cards = id === 'only' ? D.categories : [Old.category(id)];
+    pane.innerHTML = banner(id) +
+      '<div class="br-panehead"><h2>熱門品牌</h2><button type="button" class="br-refresh" id="refresh">' + B.icon('refresh') + '重新整理</button></div>' +
+      '<div class="br-brandgrid" id="brandgrid">' + hotBrands(id).map(brandTile).join('') + '</div>' +
+      '<a class="br-gobtn" href="' + (id === 'only' ? B.listUrl({ promo: 'online' }) : B.listUrl({ cat: id })) + '"><span>前往 ' + esc(label) + ' 頁面</span>' + B.icon('arrow') + '</a>' +
+      cards.map(card).join('') +
+      '<footer class="o-footer">' + esc(Old.DISCLAIMER) + '</footer>';
+  }
+  function select(id, keepUrl) {
+    if (!SIDE.some(function (s) { return s.id === id; })) id = 'only';
+    current = id;
+    var kids = side.children, at = -1, i;
+    for (i = 0; i < kids.length; i++) if (kids[i].getAttribute('data-side') === id) at = i;
+    for (i = 0; i < kids.length; i++) {
+      kids[i].classList.toggle('is-active', i === at);
+      kids[i].classList.toggle('is-before', i === at - 1);
+      kids[i].classList.toggle('is-after', i === at + 1);
+      if (kids[i].hasAttribute('data-side')) kids[i].setAttribute('aria-pressed', String(i === at));
+    }
+    renderPane(id);
+    pane.scrollTop = 0;
+    if (!keepUrl) B.replaceUrl(location.pathname + location.search + (id === 'only' ? '' : '#' + id));
+  }
+  // Coming back from a list returns to the same place, as the app does: the scroll offsets of the
+  // inner scrollers are kept in the history entry (the browser only restores the page scroll).
+  var memoTimer = null;
+  function remember() {
+    clearTimeout(memoTimer);
+    memoTimer = setTimeout(function () {
+      try { history.replaceState({ side: current, pane: pane.scrollTop, sideTop: side.scrollTop, brands: brandView.scrollTop }, ''); } catch (e) { /* ignore */ }
+    }, 120);
+  }
+  [pane, side, brandView].forEach(function (el) { el.addEventListener('scroll', remember, { passive: true }); });
+  side.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-side]');
+    if (b) select(b.getAttribute('data-side'));
+  });
+  pane.addEventListener('click', function (e) {
+    if (!e.target.closest('#refresh')) return;
+    brandOffset[current] = (brandOffset[current] || 0) + 4;
+    $('brandgrid').innerHTML = hotBrands(current).map(brandTile).join('');
+  });
+
+  // ——— 品牌 tab: A–Z list ———
+  function plain(b) {
+    var s = b.nameEn || b.name;
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+  function initial(b) { return plain(b).charAt(0) || '#'; }
+  (function renderBrands() {
+    var groups = {};
+    D.brands.forEach(function (b) { var k = initial(b); (groups[k] = groups[k] || []).push(b); });
+    var letters = Object.keys(groups).sort();
+    letters.forEach(function (l) { groups[l].sort(function (a, b) { return plain(a) < plain(b) ? -1 : 1; }); });
+    brandView.innerHTML =
+      '<h2 class="br-brands__head">熱門品牌</h2>' +
+      '<div class="br-brands__hot">' + D.brands.filter(function (b) { return b.logo; }).slice(0, 6).map(brandTile).join('') + '</div>' +
+      '<h2 class="br-brands__head">所有品牌</h2>' +
+      letters.map(function (l) {
+        return '<div class="br-letter" id="az-' + l + '">' + l + '</div>' + groups[l].map(function (b) {
+          var n = Old.products({ brand: b.id }).length;
+          return '<a class="br-brandrow" href="' + B.listUrl({ brand: b.id }) + '">' +
+            '<span class="br-brandrow__logo">' + (b.logo ? '<img src="' + esc(b.logo) + '" alt="" loading="lazy">' : esc(b.nameEn)) + '</span>' +
+            '<span class="br-brandrow__name">' + esc(b.name) + '<small>' + n + ' 項商品</small></span>' + Old.icon('chevron') + '</a>';
+        }).join('');
+      }).join('') +
+      '<footer class="o-footer">' + esc(Old.DISCLAIMER) + '</footer>';
+    az.innerHTML = letters.map(function (l) { return '<button type="button" data-az="' + l + '" aria-label="跳到 ' + l + '">' + l + '</button>'; }).join('');
+  })();
+  az.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-az]');
+    var t = b && $('az-' + b.getAttribute('data-az'));
+    if (t) brandView.scrollTop = t.offsetTop;
+  });
+
+  // ——— 分類 | 品牌 tabs ———
+  function showTab(tab, keepUrl) {
+    var brand = tab === 'brand';
+    $('view-cat').hidden = brand;
+    brandView.hidden = !brand;
+    az.hidden = !brand;
+    main.classList.toggle('is-cat', !brand);
+    main.classList.toggle('is-brand', brand);
+    [['tab-cat', !brand], ['tab-brand', brand]].forEach(function (t) {
+      $(t[0]).classList.toggle('is-active', t[1]);
+      $(t[0]).setAttribute('aria-selected', String(t[1]));
+    });
+    if (!keepUrl) B.replaceUrl(location.pathname + (brand ? '?tab=brand' : '') + (!brand && current !== 'only' ? '#' + current : ''));
+  }
+  $('tab-cat').addEventListener('click', function (e) { e.preventDefault(); showTab('cat'); });
+  $('tab-brand').addEventListener('click', function (e) { e.preventDefault(); showTab('brand'); });
+
+  var memo = null;
+  try { memo = history.state; } catch (e) { /* ignore */ }
+  select((location.hash || '').slice(1) || 'only', true);
+  showTab(Old.qs('tab') === 'brand' ? 'brand' : 'cat', true);
+  if (memo && memo.side === current) {
+    pane.scrollTop = memo.pane || 0;
+    side.scrollTop = memo.sideTop || 0;
+    brandView.scrollTop = memo.brands || 0;
+  }
+})();
+</script>
+</body>
+</html>

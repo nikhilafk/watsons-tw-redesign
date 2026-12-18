@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>購物袋｜屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/old.css">
+<link rel="stylesheet" href="assets/buy.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-app">
+  <header data-old-header="page" data-title="購物袋" data-back="index.html" data-actions="search"></header>
+
+  <main class="o-main b-ground" id="bag">
+    <!-- empty bag -->
+    <div class="o-empty" id="bag-empty" hidden>
+      <div class="b-empty__ico" id="bag-empty-ico" aria-hidden="true"></div>
+      <p>購物袋內沒有商品</p>
+      <a class="o-btn o-btn--primary" href="index.html">去逛逛</a>
+    </div>
+
+    <!-- lines + summary -->
+    <div id="bag-full" hidden>
+      <div class="b-count"><span id="bag-count"></span></div>
+      <div class="o-list" id="bag-lines"></div>
+      <div class="o-gap"></div>
+      <section class="o-panel" aria-labelledby="h-sum">
+        <h2 class="o-panel__title" id="h-sum">訂單摘要</h2>
+        <div class="o-summary" id="bag-summary"></div>
+        <p class="b-note">運費依配送方式於結帳時計算。優惠代碼請於結帳頁輸入，此處金額尚未折抵。</p>
+      </section>
+    </div>
+    <footer data-old-footer></footer>
+  </main>
+
+  <div class="o-stickybar" id="bag-bar" hidden>
+    <div class="b-sticky__total"><small>小計（未含運費）</small><b id="bag-total"></b></div>
+    <a class="o-btn o-btn--primary b-sticky__btn" href="checkout.html">前往結帳</a>
+  </div>
+
+  <nav data-old-tabbar="bag"></nav>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script src="assets/buy.js"></script>
+<script src="assets/bag.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<!--
+  PROTOTYPES — the old version and the new version, live, in one view.
+  Labels, addresses, storage keys and the task wording all come from assets/config.js (UX_CONFIG);
+  nothing from that file is repeated here. Layout and behaviour: assets/prototype.css, assets/prototype.js.
+-->
+<html lang="zh-Hant-TW" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="原型｜屈臣氏之窗 設計報告" data-en="Prototypes | Watsons Window design report">原型｜屈臣氏之窗 設計報告</title>
+  <meta name="description" content="台灣屈臣氏 App 重新設計：舊版與新版互動原型並排操作（非官方學術專題）。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/watsons-logotype.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/prototype.css">
+  <script src="assets/site.js"></script>
+  <script src="assets/config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳到主要內容" data-en="Skip to content">跳到主要內容</a>
+
+  <!-- ═══ HEADER (identical on every page) ═══ -->
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+        <span class="brand-note">非官方學術專題<br>Unofficial academic project</span>
+      </a>
+      <nav class="site-nav" aria-label="網站頁面" data-zh-aria-label="網站頁面" data-en-aria-label="Site pages">
+        <a href="index.html" data-zh="流程" data-en="Process">流程</a>
+        <a href="prototype.html" data-zh="原型" data-en="Prototypes">原型</a>
+        <a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a>
+        <a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a>
+        <a href="submit.html" data-zh="繳交" data-en="Submission">繳交</a>
+        <a class="site-nav-aux" href="sheets.html" data-zh="資料收集設定" data-en="Data collection">資料收集設定</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="語言 Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ═══ THE STAGE: both prototypes ═══ -->
+    <section class="pstage" id="stage" aria-labelledby="stage-title">
+      <div class="pstage-inner">
+
+        <div class="pstage-intro">
+          <p class="eyebrow" data-zh="階段 04 · 原型" data-en="Stage 04 · Prototype">階段 04 · 原型</p>
+          <h1 class="pstage-title" id="stage-title" data-zh="同一個任務，兩個版本。" data-en="The same task, on two versions.">同一個任務，兩個版本。</h1>
+          <p class="pstage-lede pstage-only-pair no-print" data-zh="左邊是現行 App 的介面重現，右邊是小組的重新設計。兩邊都能實際操作：用滑鼠點按、捲動，就像在手機上使用。" data-en="On the left, the current app, recreated. On the right, the team’s redesign. Both are live: click and scroll them as you would on a phone.">左邊是現行 App 的介面重現，右邊是小組的重新設計。兩邊都能實際操作：用滑鼠點按、捲動，就像在手機上使用。</p>
+          <p class="pstage-lede pstage-only-single" data-zh="用上方的按鈕在兩個版本之間切換：一個是現行 App 的介面重現，一個是小組的重新設計。兩邊都能實際操作。" data-en="Switch between the two versions with the buttons above: the current app, recreated, and the team’s redesign. Both are live.">用上方的按鈕在兩個版本之間切換：一個是現行 App 的介面重現，一個是小組的重新設計。兩邊都能實際操作。</p>
+          <p class="pstage-lede print-only" data-zh="互動原型無法列印，請用下面的網址開啟。" data-en="The live prototypes cannot be printed. Open them at the addresses below.">互動原型無法列印，請用下面的網址開啟。</p>
+          <noscript><p class="pstage-lede">這一頁需要 JavaScript 才能並排顯示兩個原型；也可以直接開啟<a href="old/index.html">舊版</a>或<a href="new/">新版</a>。 This page needs JavaScript to show the two prototypes side by side; you can also open the <a href="old/index.html">old version</a> or the <a href="new/">new version</a> directly.</p></noscript>
+        </div>
+
+        <!-- narrow screens: one prototype at a time -->
+        <div class="pstage-bar">
+          <div class="seg" role="group" aria-label="版本" data-zh-aria-label="版本" data-en-aria-label="Version">
+            <button type="button" data-show="old" aria-pressed="true" data-zh="舊版" data-en="Old">舊版</button>
+            <button type="button" data-show="new" aria-pressed="false" data-zh="新版" data-en="New">新版</button>
+          </div>
+          <span class="pstage-bar-space"></span>
+          <button class="btn btn--small" type="button" data-restart="active" data-zh="重新開始" data-en="Restart">重新開始</button>
+          <a class="btn btn--small" data-open="active" href="old/index.html" target="_blank" rel="noopener" data-zh="全螢幕開啟" data-en="Full screen">全螢幕開啟</a>
+        </div>
+
+        <div class="pstage-devices">
+          <div class="pdev" data-version="old">
+            <div class="pdev-body">
+              <div class="pdev-screen" data-screen="old">
+                <p class="pdev-veil" data-zh="載入舊版…" data-en="Loading the old version…">載入舊版…</p>
+              </div>
+            </div>
+          </div>
+          <div class="pdev is-inactive" data-version="new">
+            <div class="pdev-body">
+              <div class="pdev-screen" data-screen="new">
+                <p class="pdev-veil" data-zh="載入新版…" data-en="Loading the new version…">載入新版…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="pstage-peek" href="#about" data-zh="往下看：兩個版本的說明與任務" data-en="Below: about the two versions, and the tasks">往下看：兩個版本的說明與任務</a>
+
+        <!-- wide screens: the task to try, beside the phones -->
+        <aside class="pstage-task" aria-labelledby="ptask-label">
+          <p class="eyebrow" id="ptask-label" data-zh="在兩邊試同一個任務" data-en="Try the same task on both">在兩邊試同一個任務</p>
+          <div class="ptask-pager" id="ptask-pager" role="group" aria-labelledby="ptask-label"></div>
+          <div aria-live="polite">
+            <h2 class="ptask-title" id="ptask-title"></h2>
+            <p class="ptask-scenario" id="ptask-scenario"></p>
+          </div>
+        </aside>
+
+        <div class="pstage-caps">
+          <div class="pcap" data-version="old">
+            <h2 class="pcap-title" data-label="old"></h2>
+            <div class="btn-row pcap-actions">
+              <button class="btn btn--small" type="button" data-restart="old" data-zh="重新開始" data-en="Restart" data-zh-title="清除這個版本存在瀏覽器裡的購物袋、訂單與登入狀態，從頭開始" data-en-title="Clears this version’s saved bag, orders and sign-in from the browser and starts over">重新開始</button>
+              <a class="btn btn--small" data-open="old" href="old/index.html" target="_blank" rel="noopener" data-zh="全螢幕開啟" data-en="Open full screen" data-zh-title="在新分頁開啟原型本身" data-en-title="Opens the prototype itself in a new tab">全螢幕開啟</a>
+            </div>
+            <p class="pcap-status" data-status="old" role="status"></p>
+            <div class="pcap-addr">
+              <p class="eyebrow" data-zh="用手機開啟" data-en="Open on a phone">用手機開啟</p>
+              <p class="pcap-url mono" data-url="old"></p>
+              <button class="btn btn--quiet btn--small" type="button" data-copy="old" data-zh="複製網址" data-en="Copy address">複製網址</button>
+              <p class="pcap-local" data-local hidden data-zh="目前是本機預覽，這個位址只有這台電腦開得了；網站發佈後，這裡會顯示公開網址。" data-en="This is a local preview, so the address only works on this computer. Once the site is published, the public address appears here.">目前是本機預覽，這個位址只有這台電腦開得了；網站發佈後，這裡會顯示公開網址。</p>
+            </div>
+          </div>
+          <div class="pcap is-inactive" data-version="new">
+            <h2 class="pcap-title" data-label="new"></h2>
+            <div class="btn-row pcap-actions">
+              <button class="btn btn--small" type="button" data-restart="new" data-zh="重新開始" data-en="Restart" data-zh-title="清除這個版本存在瀏覽器裡的購物袋、訂單與登入狀態，從頭開始" data-en-title="Clears this version’s saved bag, orders and sign-in from the browser and starts over">重新開始</button>
+              <a class="btn btn--small" data-open="new" href="new/" target="_blank" rel="noopener" data-zh="全螢幕開啟" data-en="Open full screen" data-zh-title="在新分頁開啟原型本身" data-en-title="Opens the prototype itself in a new tab">全螢幕開啟</a>
+            </div>
+            <p class="pcap-status" data-status="new" role="status"></p>
+            <div class="pcap-addr">
+              <p class="eyebrow" data-zh="用手機開啟" data-en="Open on a phone">用手機開啟</p>
+              <p class="pcap-url mono" data-url="new"></p>
+              <button class="btn btn--quiet btn--small" type="button" data-copy="new" data-zh="複製網址" data-en="Copy address">複製網址</button>
+              <p class="pcap-local" data-local hidden data-zh="目前是本機預覽，這個位址只有這台電腦開得了；網站發佈後，這裡會顯示公開網址。" data-en="This is a local preview, so the address only works on this computer. Once the site is published, the public address appears here.">目前是本機預覽，這個位址只有這台電腦開得了；網站發佈後，這裡會顯示公開網址。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ═══ WHAT EACH VERSION IS ═══ -->
+      <section class="section pabout" id="about" aria-labelledby="about-title">
+        <div class="split">
+          <div class="pabout-shared">
+            <p class="eyebrow" data-zh="關於這兩個原型" data-en="About the two prototypes">關於這兩個原型</p>
+            <h2 id="about-title" data-zh="兩個版本，各是什麼" data-en="What the two versions are">兩個版本，各是什麼</h2>
+            <p data-zh="兩個版本用的是同一份商品、價格、折價券與門市資料，所以同一個任務在兩邊只有一個正確答案。購物、付款與會員功能都是模擬的，不會真的送出訂單。" data-en="Both versions carry the same products, prices, coupons and stores, so a task has one right answer whichever side you try it on. Shopping, payment and membership are simulated: no order is ever placed.">兩個版本用的是同一份商品、價格、折價券與門市資料，所以同一個任務在兩邊只有一個正確答案。購物、付款與會員功能都是模擬的，不會真的送出訂單。</p>
+            <p class="muted l-zh">哪一個版本比較好用，現在還不知道：這正是易用性測試要回答的問題，結果會整理在<a href="results.html">測試報告</a>。</p>
+            <p class="muted l-en">Which version is easier to use is not known yet. That is the question the usability test is there to answer, and the results will be written up in the <a href="results.html">report</a>.</p>
+          </div>
+          <div class="compare">
+            <div class="compare-side pabout-side">
+              <p><span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span></p>
+              <h3 data-zh="現行 App 的介面重現" data-en="The current app, recreated">現行 App 的介面重現</h3>
+              <p data-zh="依照現行台灣屈臣氏 App 的截圖，重新製作成可以點按的原型，是這次實驗的比較基準。" data-en="Rebuilt from screenshots of the current Watsons Taiwan app as a clickable prototype. It is the baseline the experiment compares against.">依照現行台灣屈臣氏 App 的截圖，重新製作成可以點按的原型，是這次實驗的比較基準。</p>
+              <p class="muted small" data-zh="手邊的七張截圖涵蓋啟動畫面、首頁、分類、發現與會員中心；截圖沒有拍到的畫面（搜尋、商品頁、購物袋、結帳、門市）依同樣的樣式補上，和現行 App 的實際畫面可能不同。" data-en="The seven screenshots to hand cover the splash screen, home, categories, discover and the member centre. Screens they do not show (search, product page, bag, checkout, stores) were filled in with the same styling and may differ from the real app.">手邊的七張截圖涵蓋啟動畫面、首頁、分類、發現與會員中心；截圖沒有拍到的畫面（搜尋、商品頁、購物袋、結帳、門市）依同樣的樣式補上，和現行 App 的實際畫面可能不同。</p>
+            </div>
+            <div class="compare-side pabout-side">
+              <p><span class="tag tag--new" data-zh="新版" data-en="New">新版</span></p>
+              <h3 data-zh="小組的重新設計" data-en="The team’s redesign">小組的重新設計</h3>
+              <p data-zh="「屈臣氏之窗」：底部一條浮動的 dock（今日、課題、優惠，加上搜尋），商品以面板開啟、可以左右滑動比較，折價券在購物袋裡自動套用。" data-en="“Watsons Window”: a floating dock (Today, Concerns, Offers, plus search), products that open as a sheet you can swipe sideways to compare, and coupons applied automatically in the bag.">「屈臣氏之窗」：底部一條浮動的 dock（今日、課題、優惠，加上搜尋），商品以面板開啟、可以左右滑動比較，折價券在購物袋裡自動套用。</p>
+              <p class="muted small" data-zh="以上是設計內容的說明，不是測試結果。" data-en="This describes what was designed. It is not a test result.">以上是設計內容的說明，不是測試結果。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule">
+
+      <!-- ═══ THE SAME TASK ON BOTH ═══ -->
+      <section class="section ptasks" id="tasks" aria-labelledby="tasks-title">
+        <div class="split">
+          <div class="stack">
+            <p class="eyebrow" data-zh="動手試試" data-en="Try it yourself">動手試試</p>
+            <h2 id="tasks-title" data-zh="在兩個版本上試同一個任務" data-en="Try the same task on both">在兩個版本上試同一個任務</h2>
+            <p data-zh="下面就是易用性測試用的任務。正式測試時，每位受測者先在舊版做完，再到新版做一次。" data-en="These are the tasks used in the usability test. In a session, each participant completes them on the old version first, then on the new one.">下面就是易用性測試用的任務。正式測試時，每位受測者先在舊版做完，再到新版做一次。</p>
+            <p class="muted small" data-zh="這一頁只供展示與試用，不會計時，也不會留下任何紀錄。正式測試的計時、問卷與紀錄都在測試工具裡。" data-en="This page is for showing and trying the prototypes. It does not time anything or keep any record. Timing, the questionnaire and the records for real sessions are in the testing kit.">這一頁只供展示與試用，不會計時，也不會留下任何紀錄。正式測試的計時、問卷與紀錄都在測試工具裡。</p>
+            <div class="btn-row">
+              <a class="btn" href="test.html" data-zh="前往測試工具" data-en="Go to the testing kit">前往測試工具</a>
+              <a class="btn btn--quiet no-print" href="#stage" data-zh="回到兩個原型" data-en="Back to the prototypes">回到兩個原型</a>
+            </div>
+          </div>
+          <div class="stack--lg">
+            <ol class="steps ptasks-list" id="task-list"></ol>
+            <div class="callout" id="persona" hidden>
+              <h3 class="h4" data-zh="結帳時請用這組虛構資料" data-en="At checkout, use these made-up details">結帳時請用這組虛構資料</h3>
+              <p class="small muted" data-zh="請不要在原型裡輸入真實的個人資料。" data-en="Please do not type real personal data into the prototypes.">請不要在原型裡輸入真實的個人資料。</p>
+              <dl class="kv" id="persona-list"></dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ═══ FOOTER (identical on every page) ═══ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+          <p class="footer-title" data-zh="「屈臣氏之窗」設計報告" data-en="“Watsons Window” design report">「屈臣氏之窗」設計報告</p>
+          <p>非官方學術專題 · Unofficial academic project</p>
+          <p class="l-zh">使用者經驗設計（B）課程專題。與屈臣氏無任何關聯；商標屬於其所有人，購物、付款與會員功能皆為模擬。</p>
+          <p class="l-en">Course project for User Experience Design (B). Not affiliated with Watsons; trademarks belong to their owner, and shopping, payment and membership are simulated.</p>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="網站" data-en="Site">網站</p>
+          <ul class="footer-links">
+            <li><a href="index.html" data-zh="設計流程 00–05" data-en="Process 00–05">設計流程 00–05</a></li>
+            <li><a href="prototype.html" data-zh="舊版與新版原型" data-en="Old and new prototypes">舊版與新版原型</a></li>
+            <li><a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a></li>
+            <li><a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a></li>
+            <li><a href="submit.html" data-zh="繳交清單" data-en="Submission checklist">繳交清單</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="原型與資料" data-en="Prototypes and data">原型與資料</p>
+          <ul class="footer-links">
+            <li><a href="old/index.html" data-zh="開啟舊版原型" data-en="Open the old prototype">開啟舊版原型</a></li>
+            <li><a href="new/" data-zh="開啟新版原型" data-en="Open the new prototype">開啟新版原型</a></li>
+            <li><a href="sheets.html" data-zh="資料收集設定" data-en="Data collection setup">資料收集設定</a></li>
+            <li><a href="data-template.csv" download data-zh="下載資料範本 CSV" data-en="Download the data template (CSV)">下載資料範本 CSV</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note l-zh">本網站只呈現小組實際取得的資料；尚未取得的內容一律標示為「待填入」，不以虛構內容替代。</p>
+      <p class="footer-note l-en">This site shows only material the team actually has; anything not yet collected is marked “To be filled in” and is never replaced with invented content.</p>
+    </div>
+  </footer>
+
+  <script src="assets/prototype.js"></script>
+</body>
+</html>

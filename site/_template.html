@@ -1,0 +1,142 @@
+<!doctype html>
+<!--
+  PAGE SKELETON — copy this file, rename it (index.html / test.html / results.html / submit.html)
+  and replace everything between "PAGE CONTENT START" and "PAGE CONTENT END".
+
+  Rules
+  · Relative links only (the site runs at /watsons-tw-redesign/report/ and from file://).
+    The prototype is one level up: href="../".
+  · Keep the header, nav, language toggle and footer exactly as they are here.
+    site.js marks the current nav link by file name — do not hard-code aria-current.
+  · Bilingual text: short strings use data-zh / data-en on the element (the markup holds
+    the Chinese); rich content uses paired .l-zh / .l-en elements. See assets/site.js.
+  · Missing real content (research, participants, quotes, numbers) is NEVER invented:
+    use the .slot component and say what belongs there and how to add it.
+  · Every class is documented at the top of assets/site.css; _components.html renders them all.
+  · Scripts: site.js in <head> (no defer). Add assets/stats.js only on pages that compute:
+      <script src="assets/stats.js"></script>   → window.UXStats (API documented at the top of the file)
+  · Images: no loading="lazy" (lazy images can be missing from the printed PDF). Give every <img>
+    width, height and a bilingual alt (alt + data-zh-alt / data-en-alt).
+  · Data: the CSV header is in data-template.csv (= UXStats.HEADER). Synthetic rows for testing
+    charts live in tools/report-fixture.csv (never deployed, ids start with "FIXTURE-"); a page that
+    shows them must show the .banner--fixture notice (UXStats.parseCSV(...).hasFixture).
+
+  IMAGES ALREADY IN img/  (copied from docs/ and tools/shots/, JPEG, ≤ 1600px wide)
+    watsons-logotype.svg                       official logo, unmodified
+    old-01-splash … old-07-home-lower.jpg      the seven screenshots of the CURRENT app (630×1400):
+        01-splash, 02-home-top, 03-categories, 04-discover, 05-member-center, 06-home-mid, 07-home-lower
+    concept-a1/a2, -b1/b2, -c1/c2.jpg          the three concept directions, two frames each (786×1704)
+    concept-all.jpg                            all six concept frames side by side (1600×578)
+    new-*.jpg single screens of the NEW prototype (393×852):
+        today, needs, offers, bag, pass                     (from z-final)
+        order, product-sheet, offers-top                    (from x-2)
+        search, category, brands, brand                     (from w-A)
+        coupons, wishlist, stores, beauty-profile           (from w-B)
+        points, checkout, orders, promotion, story          (from w-C)
+    new-z-final, new-x-2, new-w-A, new-w-B, new-w-C.jpg     the same screens as side-by-side strips
+-->
+<html lang="zh-Hant-TW" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="頁面標題｜屈臣氏之窗 設計報告" data-en="Page title | Watsons Window design report">頁面標題｜屈臣氏之窗 設計報告</title>
+  <meta name="description" content="台灣屈臣氏 App 重新設計：使用者經驗設計課程專題報告（非官方學術專題）。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/watsons-logotype.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳到主要內容" data-en="Skip to content">跳到主要內容</a>
+
+  <!-- ═══ HEADER (identical on every page) ═══ -->
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+        <span class="brand-note">非官方學術專題<br>Unofficial academic project</span>
+      </a>
+      <nav class="site-nav" aria-label="報告頁面" data-zh-aria-label="報告頁面" data-en-aria-label="Report pages">
+        <a href="index.html" data-zh="流程" data-en="Process">流程</a>
+        <a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a>
+        <a href="results.html" data-zh="結果" data-en="Results">結果</a>
+        <a href="submit.html" data-zh="繳交" data-en="Submission">繳交</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="語言 Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ═══ PAGE CONTENT START ═══ -->
+
+    <!-- Opening block. Use class="hero" (ink-green) on index.html, "hero hero--plain" on inner pages. -->
+    <section class="hero hero--plain">
+      <div class="wrap">
+        <p class="eyebrow" data-zh="使用者經驗設計（B）" data-en="User Experience Design (B)">使用者經驗設計（B）</p>
+        <h1 class="display" data-zh="頁面標題" data-en="Page title">頁面標題</h1>
+        <p class="lede l-zh">這一頁的一句話說明。內容較長或含有<strong>行內標記</strong>時，用成對的 <code>.l-zh</code> / <code>.l-en</code>。</p>
+        <p class="lede l-en">One sentence about this page. For longer content or <strong>inline markup</strong>, use paired <code>.l-zh</code> / <code>.l-en</code> elements.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- One design-thinking stage. The numeral is 00–05. -->
+      <section class="stage" id="stage-00">
+        <div class="stage-num" aria-hidden="true">00</div>
+        <div class="stage-main">
+          <p class="stage-en">Research &amp; Analysis</p>
+          <h2 class="stage-title" data-zh="研究與分析" data-en="Research and analysis">研究與分析</h2>
+          <p class="stage-req" data-zh="課程要求：比較 3–5 個同類 App，並說明選擇原因。" data-en="Course requirement: compare 3–5 similar apps and explain why they were chosen.">課程要求：比較 3–5 個同類 App，並說明選擇原因。</p>
+
+          <!-- Empty slot: real content the team has not supplied yet. -->
+          <div class="slot">
+            <p class="slot-tag" data-zh="待填入 · 由小組填寫" data-en="To be filled in by the team">待填入 · 由小組填寫</p>
+            <h3 class="slot-title" data-zh="這裡應該放什麼" data-en="What belongs here">這裡應該放什麼</h3>
+            <p class="slot-what" data-zh="具體說明需要的內容與格式。" data-en="Say exactly which content is expected and in what form.">具體說明需要的內容與格式。</p>
+            <p class="slot-how l-zh">如何加入：編輯 <code>site/本頁.html</code>，把這個 <code>.slot</code> 區塊換成實際內容。</p>
+            <p class="slot-how l-en">How to add it: edit <code>site/this-page.html</code> and replace this <code>.slot</code> block with the real content.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══ PAGE CONTENT END ═══ -->
+  </main>
+
+  <!-- ═══ FOOTER (identical on every page) ═══ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+          <p class="footer-title" data-zh="「屈臣氏之窗」設計報告" data-en="“Watsons Window” design report">「屈臣氏之窗」設計報告</p>
+          <p>非官方學術專題 · Unofficial academic project</p>
+          <p class="l-zh">使用者經驗設計（B）課程專題。與屈臣氏無任何關聯；商標屬於其所有人，購物、付款與會員功能皆為模擬。</p>
+          <p class="l-en">Course project for User Experience Design (B). Not affiliated with Watsons; trademarks belong to their owner, and shopping, payment and membership are simulated.</p>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="報告" data-en="Report">報告</p>
+          <ul class="footer-links">
+            <li><a href="index.html" data-zh="設計流程 00–05" data-en="Process 00–05">設計流程 00–05</a></li>
+            <li><a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a></li>
+            <li><a href="results.html" data-zh="測試結果" data-en="Results">測試結果</a></li>
+            <li><a href="submit.html" data-zh="繳交清單" data-en="Submission checklist">繳交清單</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="原型" data-en="Prototype">原型</p>
+          <ul class="footer-links">
+            <li><a href="../" data-zh="開啟新版互動原型" data-en="Open the new interactive prototype">開啟新版互動原型</a></li>
+            <li><a href="data-template.csv" download data-zh="下載資料範本 CSV" data-en="Download the data template (CSV)">下載資料範本 CSV</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note l-zh">本報告只呈現小組實際取得的資料；尚未取得的內容一律標示為「待填入」，不以虛構內容替代。</p>
+      <p class="footer-note l-en">This report shows only material the team actually has; anything not yet collected is marked “To be filled in” and is never replaced with invented content.</p>
+    </div>
+  </footer>
+</body>
+</html>

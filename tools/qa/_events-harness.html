@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>event harness</title>
+<body style="margin:0"><iframe id="f" style="width:393px;height:852px;border:0"></iframe>
+<script>
+window.events = [];
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data && (e.data.type === 'ux-event' || e.data.type === 'ux-task-done')) window.events.push(e.data); });
+document.getElementById('f').src = new URLSearchParams(location.search).get('src');
+</script>

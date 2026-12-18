@@ -1,0 +1,352 @@
+<!doctype html>
+<!-- COMPONENT REFERENCE — every class in assets/site.css rendered once. Not linked from the nav.
+     Nothing on this page is a finding: values are either "—" or explicitly marked as style samples. -->
+<html lang="zh-Hant-TW" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="元件參考｜屈臣氏之窗 設計報告" data-en="Component reference | Watsons Window design report">元件參考｜屈臣氏之窗 設計報告</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/watsons-logotype.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳到主要內容" data-en="Skip to content">跳到主要內容</a>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+        <span class="brand-note">非官方學術專題<br>Unofficial academic project</span>
+      </a>
+      <nav class="site-nav" aria-label="報告頁面" data-zh-aria-label="報告頁面" data-en-aria-label="Report pages">
+        <a href="index.html" data-zh="流程" data-en="Process">流程</a>
+        <a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a>
+        <a href="results.html" data-zh="結果" data-en="Results">結果</a>
+        <a href="submit.html" data-zh="繳交" data-en="Submission">繳交</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="語言 Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow" data-zh="元件參考 · 僅供開發" data-en="Component reference · for the build team">元件參考 · 僅供開發</p>
+        <h1 class="display" data-zh="同一套版面語言，四個頁面共用。" data-en="One visual language, shared by four pages.">同一套版面語言，四個頁面共用。</h1>
+        <p class="lede" data-zh="這一頁把 site.css 的每個元件各呈現一次。頁面上沒有任何研究發現：數值不是「—」，就是標明為樣式示意。" data-en="Every component in site.css, rendered once. Nothing here is a finding: values are either “—” or marked as style samples.">這一頁把 site.css 的每個元件各呈現一次。頁面上沒有任何研究發現：數值不是「—」，就是標明為樣式示意。</p>
+        <dl class="hero-meta">
+          <div><dt>.hero-meta</dt><dd data-zh="標題下的小資訊列" data-en="Small facts under the headline">標題下的小資訊列</dd></div>
+          <div><dt data-zh="樣式表" data-en="Stylesheet">樣式表</dt><dd>assets/site.css</dd></div>
+          <div><dt data-zh="骨架" data-en="Skeleton">骨架</dt><dd>_template.html</dd></div>
+        </dl>
+        <div class="btn-row mt-3">
+          <a class="btn btn--primary" href="../" data-zh="開啟原型" data-en="Open the prototype">開啟原型</a>
+          <button class="btn" type="button" data-print data-zh="列印 / 存成 PDF" data-en="Print / save as PDF">列印 / 存成 PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="stage" id="c-stage">
+        <div class="stage-num" aria-hidden="true">00</div>
+        <div class="stage-main">
+          <p class="stage-en">.stage · .stage-num · .stage-main</p>
+          <h2 class="stage-title" data-zh="階段區塊與空白欄位" data-en="Stage section and empty slots">階段區塊與空白欄位</h2>
+          <p class="stage-req" data-zh=".stage-req：課程對這個階段的要求寫在這裡。" data-en=".stage-req: what the course requires for this stage goes here.">.stage-req：課程對這個階段的要求寫在這裡。</p>
+
+          <div class="slot">
+            <p class="slot-tag" data-zh="待填入 · 由小組填寫" data-en="To be filled in by the team">待填入 · 由小組填寫</p>
+            <h3 class="slot-title" data-zh=".slot-title：這裡應該放什麼" data-en=".slot-title: what belongs here">.slot-title：這裡應該放什麼</h3>
+            <p class="slot-what" data-zh=".slot-what：具體說明需要的內容與格式。" data-en=".slot-what: the expected content and its form.">.slot-what：具體說明需要的內容與格式。</p>
+            <p class="slot-how" data-zh=".slot-how：如何加入（檔案、位置、步驟）。" data-en=".slot-how: how to add it (file, place, steps).">.slot-how：如何加入（檔案、位置、步驟）。</p>
+          </div>
+          <p><span class="slot slot--inline" data-zh="待填入" data-en="To be filled in">待填入</span> <span class="tag">.tag</span> <span class="tag tag--teal">.tag--teal</span> <span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span> <span class="tag tag--new" data-zh="新版" data-en="New">新版</span> <span class="tag tag--observed" data-zh="觀察，非使用者研究" data-en="Observation, not user research">觀察，非使用者研究</span> <span class="tag tag--warn">.tag--warn</span></p>
+
+          <h3 data-zh="階段索引 .stage-index 與狀態 .status" data-en="Stage index and status markers">階段索引 .stage-index 與狀態 .status</h3>
+          <ol class="stage-index">
+            <li><a href="#c-stage"><span class="stage-index-num">00</span><span class="stage-index-title"><span data-zh="研究與分析" data-en="Research and analysis">研究與分析</span><span class="stage-index-sub">.stage-index-sub</span></span><span class="status status--todo" data-zh="待填入" data-en="To do">待填入</span></a></li>
+            <li><a href="#c-figures"><span class="stage-index-num">03</span><span class="stage-index-title"><span data-zh="發想" data-en="Ideate">發想</span><span class="stage-index-sub">.status--partial</span></span><span class="status status--partial" data-zh="部分完成" data-en="Partly done">部分完成</span></a></li>
+            <li><a href="#c-figures"><span class="stage-index-num">04</span><span class="stage-index-title"><span data-zh="原型" data-en="Prototype">原型</span><span class="stage-index-sub">.status--done</span></span><span class="status status--done" data-zh="已有內容" data-en="Has content">已有內容</span></a></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="stage" id="c-figures">
+        <div class="stage-num" aria-hidden="true">01</div>
+        <div class="stage-main">
+          <p class="stage-en">.figure · .phone · .phone-row · .compare · .window</p>
+          <h2 class="stage-title" data-zh="圖片與手機畫面" data-en="Figures and phone frames">圖片與手機畫面</h2>
+
+          <div class="phone-row">
+            <figure class="phone">
+              <p class="phone-label"><span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span></p>
+              <img src="img/old-02-home-top.jpg" width="630" height="1400" alt="現行屈臣氏 App 首頁截圖" data-zh-alt="現行屈臣氏 App 首頁截圖" data-en-alt="Screenshot of the current Watsons app home screen">
+              <figcaption class="figure-cap" data-zh="現行 App 首頁" data-en="Current app, home">現行 App 首頁</figcaption>
+            </figure>
+            <figure class="phone">
+              <p class="phone-label"><span class="tag tag--new" data-zh="新版" data-en="New">新版</span></p>
+              <img src="img/new-today.jpg" width="393" height="852" alt="新版原型「今日」頁" data-zh-alt="新版原型「今日」頁" data-en-alt="New prototype, Today screen">
+              <figcaption class="figure-cap" data-zh="新版原型「今日」" data-en="New prototype, Today">新版原型「今日」</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <p class="phone-label">.phone--sm</p>
+              <img src="img/new-needs.jpg" width="393" height="852" alt="新版原型「課題」頁" data-zh-alt="新版原型「課題」頁" data-en-alt="New prototype, Concerns screen">
+            </figure>
+            <figure class="phone phone--lg">
+              <p class="phone-label">.phone--lg</p>
+              <img src="img/new-product-sheet.jpg" width="393" height="852" alt="新版原型商品面板" data-zh-alt="新版原型商品面板" data-en-alt="New prototype, product sheet">
+            </figure>
+          </div>
+
+          <h3>.compare</h3>
+          <div class="compare">
+            <div class="compare-side">
+              <p><span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span></p>
+              <figure class="phone"><img src="img/old-05-member-center.jpg" width="630" height="1400" alt="現行 App 會員中心截圖" data-zh-alt="現行 App 會員中心截圖" data-en-alt="Current app, member centre"></figure>
+            </div>
+            <div class="compare-side">
+              <p><span class="tag tag--new" data-zh="新版" data-en="New">新版</span></p>
+              <figure class="phone"><img src="img/new-pass.jpg" width="393" height="852" alt="新版原型會員 pass" data-zh-alt="新版原型會員 pass" data-en-alt="New prototype, member pass"></figure>
+            </div>
+          </div>
+
+          <h3>.figure--wide</h3>
+          <figure class="figure figure--wide">
+            <img src="img/concept-all.jpg" width="1600" height="578" alt="三個概念方向的畫面總覽" data-zh-alt="三個概念方向的畫面總覽" data-en-alt="Overview of the three concept directions">
+            <figcaption class="figure-cap"><span data-zh="三個概念方向（A 今日儀式、B 隨手屈臣氏、C 靈感牆）。" data-en="The three concept directions (A, B, C).">三個概念方向（A 今日儀式、B 隨手屈臣氏、C 靈感牆）。</span><span class="figure-src" data-zh=".figure-src：來源 docs/concepts/all.png" data-en=".figure-src: source docs/concepts/all.png">.figure-src：來源 docs/concepts/all.png</span></figcaption>
+          </figure>
+
+          <h3>.window</h3>
+          <div class="cols-3">
+            <figure class="figure"><div class="window window--top"><img src="img/new-today.jpg" width="393" height="852" alt="新版原型「今日」頁上半部" data-zh-alt="新版原型「今日」頁上半部" data-en-alt="Top of the new prototype's Today screen"></div><figcaption class="figure-cap">.window .window--top (4:5)</figcaption></figure>
+            <figure class="figure"><div class="window window--square window--top"><img src="img/new-needs.jpg" width="393" height="852" alt="新版原型「課題」頁上半部" data-zh-alt="新版原型「課題」頁上半部" data-en-alt="Top of the new prototype's Concerns screen"></div><figcaption class="figure-cap">.window--square</figcaption></figure>
+            <figure class="figure"><div class="window window--wide"><img src="img/concept-all.jpg" width="1600" height="578" alt="三個概念方向的畫面總覽" data-zh-alt="三個概念方向的畫面總覽" data-en-alt="Overview of the three concept directions"></div><figcaption class="figure-cap">.window--wide (3:2)</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" id="c-lists">
+        <div class="stage-num" aria-hidden="true">02</div>
+        <div class="stage-main">
+          <p class="stage-en">.ruled · .steps · .kv · .checklist · .table</p>
+          <h2 class="stage-title" data-zh="清單與表格" data-en="Lists and tables">清單與表格</h2>
+          <div class="split split--even">
+            <ol class="steps">
+              <li><h4 data-zh=".steps 第一步" data-en=".steps first step">.steps 第一步</h4><p class="muted small" data-zh="大號細字數字的編號序列。" data-en="A numbered sequence with large light numerals.">大號細字數字的編號序列。</p></li>
+              <li><h4 data-zh="第二步" data-en="Second step">第二步</h4><p class="muted small" data-zh="以細線分隔，不用卡片。" data-en="Separated by hairlines, not cards.">以細線分隔，不用卡片。</p></li>
+            </ol>
+            <dl class="kv">
+              <div><dt>.kv dt</dt><dd>.kv dd</dd></div>
+              <div><dt data-zh="舊版 Figma" data-en="Old Figma">舊版 Figma</dt><dd><span class="slot slot--inline" data-zh="待填入連結" data-en="Link to be filled in">待填入連結</span></dd></div>
+            </dl>
+          </div>
+          <ul class="checklist">
+            <li class="is-done"><div><h4 data-zh=".checklist li.is-done" data-en=".checklist li.is-done">.checklist li.is-done</h4><p class="muted small" data-zh="已具備的項目。" data-en="An item that exists.">已具備的項目。</p></div><span class="status status--done" data-zh="已有" data-en="Present">已有</span></li>
+            <li class="is-missing"><div><h4>.checklist li.is-missing</h4><p class="muted small" data-zh="尚未提供的項目。" data-en="An item not yet provided.">尚未提供的項目。</p></div><span class="status status--todo" data-zh="待填入" data-en="To do">待填入</span></li>
+          </ul>
+          <div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th data-zh="受測者" data-en="Participant">受測者</th><th class="num" data-zh="舊版 SUS" data-en="SUS old">舊版 SUS</th><th class="num" data-zh="新版 SUS" data-en="SUS new">新版 SUS</th><th data-zh="訪談" data-en="Interview">訪談</th></tr></thead>
+                <tbody>
+                  <tr><th data-zh="（列樣式）" data-en="(row style)">（列樣式）</th><td class="num">—</td><td class="num">—</td><td class="muted">—</td></tr>
+                  <tr class="is-flag-invite"><th>tr.is-flag-invite</th><td class="num">—</td><td class="num">—</td><td data-zh="邀請訪談（SUS &lt; 70）" data-en="Invite to interview (SUS &lt; 70)">邀請訪談（SUS &lt; 70）</td></tr>
+                  <tr class="is-flag-mandatory"><th>tr.is-flag-mandatory</th><td class="num">—</td><td class="num">—</td><td data-zh="必須訪談（SUS &lt; 50）" data-en="Interview required (SUS &lt; 50)">必須訪談（SUS &lt; 50）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note" data-zh=".table-note：表格樣式示意，沒有資料。" data-en=".table-note: table style sample, no data.">.table-note：表格樣式示意，沒有資料。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" id="c-forms">
+        <div class="stage-num" aria-hidden="true">03</div>
+        <div class="stage-main">
+          <p class="stage-en">.form-grid · .field · .likert · .btn · .timer · .dropzone</p>
+          <h2 class="stage-title" data-zh="表單、按鈕與計時" data-en="Forms, buttons and timer">表單、按鈕與計時</h2>
+          <div class="form-grid">
+            <label class="field"><span class="field-label" data-zh="受測者編號" data-en="Participant ID">受測者編號</span><input class="input" type="text" placeholder="P01" autocomplete="off"><span class="field-hint" data-zh=".field-hint：每位受測者只測一次。" data-en=".field-hint: each participant is tested once.">.field-hint：每位受測者只測一次。</span></label>
+            <label class="field"><span class="field-label" data-zh="使用頻率" data-en="Usage frequency">使用頻率</span><select class="select"><option data-zh="請選擇" data-en="Choose">請選擇</option><option data-zh="每週" data-en="Weekly">每週</option></select></label>
+            <label class="field"><span class="field-label" data-zh="秒數" data-en="Seconds">秒數</span><input class="input num" type="number" inputmode="decimal" aria-invalid="true" value="-3"><span class="field-error" data-zh=".field-error：必須大於 0。" data-en=".field-error: must be greater than 0.">.field-error：必須大於 0。</span></label>
+            <label class="field field--wide"><span class="field-label" data-zh="備註" data-en="Notes">備註</span><textarea class="textarea" data-zh-placeholder="觀察到的行為…" data-en-placeholder="Observed behaviour…" placeholder="觀察到的行為…"></textarea></label>
+          </div>
+          <div>
+            <p class="field-label">.likert <span class="muted" data-zh="（SUS 1–5）" data-en="(SUS 1–5)">（SUS 1–5）</span></p>
+            <div class="likert mt-1" role="radiogroup" aria-label="1–5">
+              <label class="likert-opt"><input type="radio" name="demo" value="1"><span>1</span></label>
+              <label class="likert-opt"><input type="radio" name="demo" value="2"><span>2</span></label>
+              <label class="likert-opt"><input type="radio" name="demo" value="3"><span>3</span></label>
+              <label class="likert-opt"><input type="radio" name="demo" value="4" checked><span>4</span></label>
+              <label class="likert-opt"><input type="radio" name="demo" value="5"><span>5</span></label>
+            </div>
+            <div class="likert-ends"><span data-zh="非常不同意" data-en="Strongly disagree">非常不同意</span><span data-zh="非常同意" data-en="Strongly agree">非常同意</span></div>
+          </div>
+          <label class="check"><input type="checkbox" checked><span data-zh=".check：任務完成" data-en=".check: task completed">.check：任務完成</span></label>
+          <div class="split split--even">
+            <div>
+              <p class="eyebrow">.timer</p>
+              <p class="timer">00:00.0</p>
+            </div>
+            <div class="dropzone">
+              <p class="h4" data-zh=".dropzone：把 CSV 拖到這裡" data-en=".dropzone: drop the CSV here">.dropzone：把 CSV 拖到這裡</p>
+              <button class="btn btn--small" type="button" data-zh="選擇檔案" data-en="Choose file">選擇檔案</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="button">.btn--primary</button>
+            <button class="btn" type="button">.btn</button>
+            <button class="btn btn--small" type="button">.btn--small</button>
+            <button class="btn btn--danger btn--small" type="button">.btn--danger</button>
+            <button class="btn btn--quiet" type="button">.btn--quiet</button>
+            <button class="btn" type="button" disabled>disabled</button>
+            <a class="btn" href="../" data-zh="a.btn（列印時變成連結）" data-en="a.btn (prints as a link)">a.btn（列印時變成連結）</a>
+          </div>
+          <div class="row">
+            <div class="seg" role="group" aria-label=".seg">
+              <button type="button" aria-pressed="true" data-zh="舊版" data-en="Old">舊版</button>
+              <button type="button" aria-pressed="false" data-zh="新版" data-en="New">新版</button>
+            </div>
+            <div class="seg" role="radiogroup" aria-label=".seg radio">
+              <label><input type="radio" name="segdemo" checked><span data-zh="任務 1" data-en="Task 1">任務 1</span></label>
+              <label><input type="radio" name="segdemo"><span data-zh="任務 2" data-en="Task 2">任務 2</span></label>
+              <label><input type="radio" name="segdemo"><span data-zh="任務 3" data-en="Task 3">任務 3</span></label>
+            </div>
+          </div>
+          <div>
+            <p class="eyebrow">.progress</p>
+            <div class="progress mt-1"><span style="width:40%"></span></div>
+            <div class="progress is-over mt-2"><span style="width:100%"></span></div>
+          </div>
+          <div>
+            <details class="disclosure" open>
+              <summary data-zh=".disclosure：可展開的段落" data-en=".disclosure: an expandable passage">.disclosure：可展開的段落</summary>
+              <p class="muted small" data-zh="放訪談逐字稿、計算方法等較長的補充內容；列印時一律展開。" data-en="For transcripts, method notes and other long supporting material; always open in print.">放訪談逐字稿、計算方法等較長的補充內容；列印時一律展開。</p>
+            </details>
+            <details class="disclosure">
+              <summary data-zh="收合狀態" data-en="Collapsed state">收合狀態</summary>
+              <p class="muted small">…</p>
+            </details>
+          </div>
+          <blockquote class="quote">
+            <p data-zh="（.quote 引言樣式示意。這裡只能放受測者的原話，不可自行撰寫。）" data-en="(.quote style sample. Only a participant’s own words go here — never written by the team.)">（.quote 引言樣式示意。這裡只能放受測者的原話，不可自行撰寫。）</p>
+            <footer class="quote-by" data-zh=".quote-by：受測者編號 · 題目" data-en=".quote-by: participant ID · question">.quote-by：受測者編號 · 題目</footer>
+          </blockquote>
+          <div class="dock">
+            <div class="dock-main"><p class="eyebrow" data-zh=".dock · 任務 1 · 舊版" data-en=".dock · Task 1 · old version">.dock · 任務 1 · 舊版</p><p class="timer">00:00.0</p></div>
+            <button class="btn btn--small" type="button" data-zh="放棄" data-en="Give up">放棄</button>
+            <button class="btn btn--primary btn--small" type="button" data-zh="完成" data-en="Done">完成</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" id="c-numbers">
+        <div class="stage-num" aria-hidden="true">04</div>
+        <div class="stage-main">
+          <p class="stage-en">.stats · .stat · .chart · .result · .callout · .issue-list</p>
+          <h2 class="stage-title" data-zh="數字、圖表與提示" data-en="Numbers, charts and notices">數字、圖表與提示</h2>
+          <div class="stats">
+            <div class="stat"><p class="stat-num is-empty">—</p><p class="stat-label" data-zh=".stat-num.is-empty" data-en=".stat-num.is-empty">.stat-num.is-empty</p><p class="stat-note" data-zh="尚無資料時的狀態" data-en="State before data exists">尚無資料時的狀態</p></div>
+            <div class="stat"><p class="stat-num">68</p><p class="stat-label" data-zh="SUS 跨研究平均" data-en="Cross-study mean SUS">SUS 跨研究平均</p><p class="stat-note" data-zh="文獻基準（Sauro &amp; Lewis, 2016），不是本專題的結果" data-en="Literature benchmark (Sauro &amp; Lewis, 2016), not a result of this project">文獻基準（Sauro &amp; Lewis, 2016），不是本專題的結果</p></div>
+            <div class="stat"><p class="stat-num">70<span class="stat-unit" data-zh="分" data-en="pts">分</span></p><p class="stat-label" data-zh="低於此分數邀請訪談" data-en="Below this: invite to interview">低於此分數邀請訪談</p><p class="stat-note" data-zh="課程規定" data-en="Course rule">課程規定</p></div>
+            <div class="stat stat--plain"><p class="stat-num">50</p><p class="stat-label" data-zh="低於此分數必須訪談" data-en="Below this: interview required">低於此分數必須訪談</p><p class="stat-note">.stat--plain</p></div>
+          </div>
+
+          <figure class="chart">
+            <div class="chart-head">
+              <p class="chart-title" data-zh=".chart-title：圖表標題" data-en=".chart-title: chart title">.chart-title：圖表標題</p>
+              <div class="chart-legend"><span class="key" data-zh="舊版" data-en="Old">舊版</span><span class="key key--new" data-zh="新版" data-en="New">新版</span><span class="key key--accent">.key--accent</span></div>
+            </div>
+            <div class="chart-body">
+              <svg viewBox="0 0 640 200" role="img" aria-label="樣式示意，非資料">
+                <line class="grid" x1="40" y1="40" x2="630" y2="40"/><line class="grid" x1="40" y1="100" x2="630" y2="100"/>
+                <line class="ref" x1="40" y1="70" x2="630" y2="70"/>
+                <rect class="bar-old" x="80" y="60" width="44" height="100"/><rect class="bar-new" x="128" y="96" width="44" height="64"/>
+                <rect class="bar-old" x="260" y="84" width="44" height="76"/><rect class="bar-new" x="308" y="110" width="44" height="50"/>
+                <rect class="bar-accent" x="440" y="120" width="44" height="40"/>
+                <line class="axis" x1="40" y1="160" x2="630" y2="160"/>
+                <text class="tick" x="126" y="180" text-anchor="middle">.tick</text><text class="val" x="102" y="52" text-anchor="middle">.val</text>
+              </svg>
+            </div>
+            <figcaption class="chart-note" data-zh=".chart-note：以上為樣式示意，長條高度沒有任何意義，不是資料。" data-en=".chart-note: a style sample only — the bar heights mean nothing and are not data.">.chart-note：以上為樣式示意，長條高度沒有任何意義，不是資料。</figcaption>
+          </figure>
+
+          <div class="result">
+            <div class="result-head"><h3 data-zh=".result：一項統計結果" data-en=".result: one statistical result">.result：一項統計結果</h3><span class="tag tag--teal">.result-head</span></div>
+            <div class="result-body">
+              <p class="result-apa" data-zh=".result-apa：可直接貼進報告的結果句（有資料後由 stats.js 產生）。" data-en=".result-apa: the sentence to paste into the report (generated by stats.js once data exists).">.result-apa：可直接貼進報告的結果句（有資料後由 stats.js 產生）。</p>
+            </div>
+          </div>
+
+          <div class="callout"><h4>.callout</h4><p class="small muted" data-zh="補充說明，左側有一道青色細線。" data-en="A supporting note with a thin teal mark.">補充說明，左側有一道青色細線。</p></div>
+          <div class="callout callout--warn"><h4>.callout--warn</h4><p class="small muted" data-zh="需要留意的事項。" data-en="Something that needs attention.">需要留意的事項。</p></div>
+          <div class="banner banner--fixture"><div class="wrap" data-zh=".banner--fixture：模擬資料，僅供測試圖表與統計，不是研究結果。" data-en=".banner--fixture: SYNTHETIC data for testing charts and statistics — not research results.">.banner--fixture：模擬資料，僅供測試圖表與統計，不是研究結果。</div></div>
+          <ul class="issue-list">
+            <li class="is-error" data-zh="li.is-error：第 5 列 · 秒數必須是大於 0 的數字。" data-en="li.is-error: line 5 · time must be a number greater than 0.">li.is-error：第 5 列 · 秒數必須是大於 0 的數字。</li>
+            <li class="is-warning" data-zh="li.is-warning：第 7 列 · 新版 SUS 問卷尚未填寫。" data-en="li.is-warning: line 7 · SUS for the new version has not been filled in.">li.is-warning：第 7 列 · 新版 SUS 問卷尚未填寫。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="c-dark">
+        <div class="dark stack--lg">
+          <div class="split">
+            <div class="stack">
+              <p class="eyebrow">.dark</p>
+              <h2 data-zh="墨綠區塊：需要沉浸感的段落。" data-en="The ink-green block, for immersive passages.">墨綠區塊：需要沉浸感的段落。</h2>
+              <p class="muted" data-zh="內部的文字、細線、表格、按鈕、空白欄位都會自動換成深色底的配色。" data-en="Text, rules, tables, buttons and slots inside switch to the on-dark palette automatically.">內部的文字、細線、表格、按鈕、空白欄位都會自動換成深色底的配色。</p>
+              <div class="btn-row"><a class="btn btn--primary" href="../" data-zh="開啟原型" data-en="Open the prototype">開啟原型</a><a class="btn" href="#main">.btn</a></div>
+            </div>
+            <div class="stack">
+              <div class="stats">
+                <div class="stat stat--gold"><p class="stat-num is-empty">—</p><p class="stat-label">.stat--gold</p></div>
+                <div class="stat"><p class="stat-num is-empty">—</p><p class="stat-label">.stat</p></div>
+              </div>
+              <div class="slot">
+                <p class="slot-tag" data-zh="待填入 · 由小組填寫" data-en="To be filled in by the team">待填入 · 由小組填寫</p>
+                <p class="slot-what" data-zh="深色底上的空白欄位。" data-en="An empty slot on the dark ground.">深色底上的空白欄位。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+          <p class="footer-title" data-zh="「屈臣氏之窗」設計報告" data-en="“Watsons Window” design report">「屈臣氏之窗」設計報告</p>
+          <p>非官方學術專題 · Unofficial academic project</p>
+          <p class="l-zh">使用者經驗設計（B）課程專題。與屈臣氏無任何關聯；商標屬於其所有人，購物、付款與會員功能皆為模擬。</p>
+          <p class="l-en">Course project for User Experience Design (B). Not affiliated with Watsons; trademarks belong to their owner, and shopping, payment and membership are simulated.</p>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="報告" data-en="Report">報告</p>
+          <ul class="footer-links">
+            <li><a href="index.html" data-zh="設計流程 00–05" data-en="Process 00–05">設計流程 00–05</a></li>
+            <li><a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a></li>
+            <li><a href="results.html" data-zh="測試結果" data-en="Results">測試結果</a></li>
+            <li><a href="submit.html" data-zh="繳交清單" data-en="Submission checklist">繳交清單</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="原型" data-en="Prototype">原型</p>
+          <ul class="footer-links">
+            <li><a href="../" data-zh="開啟新版互動原型" data-en="Open the new interactive prototype">開啟新版互動原型</a></li>
+            <li><a href="data-template.csv" download data-zh="下載資料範本 CSV" data-en="Download the data template (CSV)">下載資料範本 CSV</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note l-zh">本報告只呈現小組實際取得的資料；尚未取得的內容一律標示為「待填入」，不以虛構內容替代。</p>
+      <p class="footer-note l-en">This report shows only material the team actually has; anything not yet collected is marked “To be filled in” and is never replaced with invented content.</p>
+    </div>
+  </footer>
+</body>
+</html>

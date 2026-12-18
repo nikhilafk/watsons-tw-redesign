@@ -58,3 +58,18 @@ tools/z*.png
 tools/*.png
 tools/package-lock.json
 dist/
+
+# desk research: raw store pages and full review texts stay local (only coded excerpts are published)
+tools/research/raw/
+tools/research/stores.json
+tools/research/reviews.json
+
+# site assembly
+dist-app/
+tools/expo-export.log
+tools/*.bak
+tools/qa/shots/
+
+# scratch output from the research and Sheets tooling
+tools/research/out/_verify_tmp/
+tools/google-sheets/.build/

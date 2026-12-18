@@ -1,0 +1,53 @@
+// Walks the purchase task (T3) through the OLD prototype inside an iframe and prints what the
+// testing kit would receive. Usage: node tools/qa/old-t3.mjs
+import puppeteer from 'puppeteer-core';
+const BASE = process.env.APP_URL ?? 'http://localhost:4173/watsons-tw-redesign';
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
+const page = await browser.newPage();
+await page.setViewport({ width: 420, height: 900 });
+const errors = [];
+page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+page.on('dialog', async (d) => { console.log('DIALOG:', d.message()); await d.accept(); });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const frame = () => page.frames().find((f) => f.url().includes('/old/'));
+const waitNav = async (frag) => { for (let i = 0; i < 50; i++) { if (frame()?.url().includes(frag)) { await sleep(500); return; } await sleep(100); } throw new Error('did not reach ' + frag + ', at ' + frame()?.url()); };
+
+await page.goto(`${BASE}/_events-harness.html?src=${encodeURIComponent('old/product.html?id=cerave-moisturizing-cream&reset=1')}`, { waitUntil: 'networkidle2' });
+await sleep(800);
+await frame().click('#q-plus');
+console.log('qty', await frame().$eval('#q-n', (e) => e.textContent || e.value));
+await frame().click('#add');
+await sleep(600);
+await frame().goto(`${BASE}/old/bag.html`, { waitUntil: 'networkidle2' });
+console.log('bag total:', await frame().$eval('#bag-total', (e) => e.innerText.replace(/\s+/g, ' ')));
+await frame().goto(`${BASE}/old/checkout.html`, { waitUntil: 'networkidle2' });
+await sleep(300);
+// choose pickup
+const deliv = await frame().$$eval('#co-delivery input[type=radio], #co-delivery [role=radio], #co-delivery label', (els) => els.map((e) => (e.value || '') + '|' + e.innerText.replace(/\s+/g, ' ').slice(0, 40)));
+console.log('delivery options:', deliv.join(' // '));
+await frame().evaluate(() => { const el = [...document.querySelectorAll('#co-delivery label')].find((l) => l.innerText.includes('門市取貨')); el.click(); });
+await sleep(300);
+await frame().type('#f-name', '王小美');
+await frame().type('#f-phone', '0912345678');
+const pay = await frame().$$eval('#co-payment label', (els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').slice(0, 30)));
+console.log('payment options:', pay.join(' // '));
+await frame().evaluate(() => { const el = [...document.querySelectorAll('#co-payment label')].find((l) => /取貨付款|貨到付款/.test(l.innerText)); if (el) el.click(); });
+await sleep(200);
+await frame().evaluate(() => { const el = [...document.querySelectorAll('#co-invoice label')].find((l) => l.innerText.includes('手機條碼')); if (el) el.click(); });
+await sleep(200);
+await frame().type('#f-carrier', '/AB12C3D');
+console.log('total before coupon:', await frame().$eval('#co-total', (e) => e.innerText.replace(/\s+/g, ' ')));
+await frame().type('#f-coupon', 'JCDD');
+await frame().click('#btn-coupon');
+await sleep(400);
+console.log('coupon msg:', await frame().$eval('#coupon-applied', (e) => e.innerText.replace(/\s+/g, ' ')).catch(() => '(none)'), '| err:', await frame().$eval('#e-coupon', (e) => e.innerText).catch(() => ''));
+console.log('total after coupon:', await frame().$eval('#co-total', (e) => e.innerText.replace(/\s+/g, ' ')));
+await frame().click('#btn-pay');
+await sleep(1500);
+console.log('now at:', frame()?.url());
+const errs = await frame().$$eval('[id^="e-"]', (els) => els.filter((e) => e.innerText.trim()).map((e) => e.id + ':' + e.innerText.trim())).catch(() => []);
+if (errs.length) console.log('form errors:', errs.join(' | '));
+const ev = await page.evaluate(() => window.events);
+console.log('events:', ev.map((e) => (e.type === 'ux-task-done' ? 'LEGACY task ' + e.task : e.event + (e.path ? ':' + e.path : '') + (e.productId ? ':' + e.productId : '') + (e.event === 'order-placed' ? ' ' + JSON.stringify({ total: e.total, coupon: e.coupon, delivery: e.delivery, productIds: e.productIds, itemCount: e.itemCount }) : ''))).join('\n  '));
+console.log('errors:', errors.length ? errors.join(' ; ') : 'none');
+await browser.close();

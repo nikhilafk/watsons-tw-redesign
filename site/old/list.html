@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>商品列表｜屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/old.css">
+<link rel="stylesheet" href="assets/browse.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-app br-fill">
+  <header data-old-header="page" data-title="商品列表" data-actions="search bag"></header>
+  <main class="o-main" id="list"></main>
+  <footer data-old-footer></footer>
+  <nav data-old-tabbar=""></nav>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script src="assets/browse.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = Old.data, esc = Old.esc, B = window.Browse;
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('list');
+  var f = { cat: Old.qs('cat') || '', sub: Old.qs('sub') || '', promo: Old.qs('promo') || '', brand: Old.qs('brand') || '' };
+  var sort = B.sortMode(Old.qs('sort'));
+  var cat = f.cat ? Old.category(f.cat) : null;
+  var brand = f.brand ? Old.brand(f.brand) : null;
+  var promoLabel = f.promo ? D.promoLabel[f.promo] : null;
+  var campaign = f.promo ? B.campaignFor(f.promo) : null;
+
+  // ——— title (the header is rendered by old.js after this script has run) ———
+  var names = [];
+  if (brand) names.push(brand.name);
+  if (cat) names.push(cat.name);
+  if (promoLabel) names.push(promoLabel);
+  var title = names.length ? names.join('・') : (f.cat || f.brand || f.promo ? '商品列表' : '全部商品');
+  document.querySelector('[data-old-header]').setAttribute('data-title', title);
+  document.title = title + '｜屈臣氏 — 舊版介面重現（非官方學術專題）';
+
+  var found = Old.products({ cat: f.cat, sub: f.sub, promo: f.promo, brand: f.brand });
+
+  function url(over) {
+    var n = { cat: f.cat, sub: f.sub, promo: f.promo, brand: f.brand, sort: sort };
+    Object.keys(over || {}).forEach(function (k) { n[k] = over[k]; });
+    return B.listUrl(n);
+  }
+
+  // ——— blocks above the grid ———
+  function brandBlock() {
+    if (!brand) return '';
+    return '<section class="br-listinfo br-listinfo--brand" aria-label="品牌介紹">' +
+      '<span class="br-listinfo__logo">' + (brand.logo ? '<img src="' + esc(brand.logo) + '" alt="">' : esc(brand.nameEn)) + '</span>' +
+      '<div><h2>' + esc(brand.name) + '</h2><p>' + esc(brand.tagline) + '</p></div></section>';
+  }
+  function campaignBlock() {
+    if (!campaign) return '';
+    return '<section class="br-listinfo" aria-label="活動說明">' +
+      '<h2>' + esc(campaign.title) + '｜' + esc(campaign.headline) + '</h2>' +
+      '<div class="br-listinfo__period">活動期間：' + esc(campaign.period) + '</div>' +
+      '<p>' + esc(campaign.description) + '</p>' +
+      '<ul>' + campaign.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+      (campaign.code ? '<a class="br-listinfo__code" href="coupons.html">優惠代碼 ' + esc(campaign.code) + '（結帳時輸入）</a>' : '') +
+      '</section>';
+  }
+  function subChips() {
+    if (!cat) return '';
+    var subs = cat.subcategories;
+    return '<nav class="o-hscroll br-subchips" aria-label="' + esc(cat.name) + ' 子分類">' +
+      '<a class="o-chip' + (f.sub ? '' : ' is-active') + '" href="' + url({ sub: '' }) + '"' + (f.sub ? '' : ' aria-current="page"') + '>全部</a>' +
+      subs.map(function (s) {
+        var on = s === f.sub;
+        return '<a class="o-chip' + (on ? ' is-active' : '') + '" href="' + url({ sub: s }) + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(s) + '</a>';
+      }).join('') + '<span style="width:7px"></span></nav>';
+  }
+
+  function renderGrid() {
+    $('grid').innerHTML = Old.grid(B.sortProducts(found, sort));
+  }
+
+  if (!found.length) {
+    root.innerHTML = brandBlock() + campaignBlock() + subChips() +
+      '<div class="o-empty"><p>目前沒有符合條件的商品</p><a class="o-btn o-btn--outline" href="list.html">查看全部商品</a></div>';
+  } else {
+    root.innerHTML = brandBlock() + campaignBlock() + subChips() +
+      '<div class="br-listbar"><span>共 ' + found.length + ' 項商品</span>' + B.sortSelect(sort) + '</div>' +
+      '<div id="grid"></div>';
+    renderGrid();
+    $('sort').addEventListener('change', function () {
+      sort = B.sortMode(this.value);
+      renderGrid();
+      B.replaceUrl(location.pathname + url().replace(/^list\.html/, ''));
+    });
+  }
+})();
+</script>
+</body>
+</html>

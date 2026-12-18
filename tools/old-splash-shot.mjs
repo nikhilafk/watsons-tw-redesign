@@ -1,0 +1,20 @@
+// One-off: capture the splash moment and the home right after a tile add (badge + toast).
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
+const p = await b.newPage();
+await p.setViewport({ width: 393, height: 852, deviceScaleFactor: 1 });
+const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await p.goto('file:///C:/Users/baswa/Videos/app/site/old/index.html?reset=1', { waitUntil: 'domcontentloaded' });
+await new Promise((r) => setTimeout(r, 300));
+await p.screenshot({ path: 'tools/shots/old-splash.png' });
+await new Promise((r) => setTimeout(r, 1800));
+console.log('splash removed:', await p.evaluate(() => !document.getElementById('splash')));
+await p.evaluate(() => { document.querySelector('#miss-list [data-add]').scrollIntoView({ block: 'center' }); });
+await p.evaluate(() => document.querySelector('#miss-list [data-add]').click());
+await p.evaluate(() => document.querySelector('[data-claim="W12"]').click());
+await new Promise((r) => setTimeout(r, 300));
+console.log('bag', await p.evaluate(() => Old.bagCount()), 'claimed', await p.evaluate(() => Old.state.claimedCoupons.join()), 'url', p.url().split('/').pop());
+await p.screenshot({ path: 'tools/shots/old-added.png' });
+await p.evaluate(() => Old.reset());
+console.log(errs.length ? errs.join('\n') : 'no errors');
+await b.close();

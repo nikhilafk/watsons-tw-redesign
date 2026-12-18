@@ -1,9 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react';
 
 import { couponByCode, coupons, deliveryOptions } from '@/data/catalog';
 import { productById } from '@/data/products';
 import type { Concern, DeliveryMethod, Product, SizeOption, SkinType } from '@/data/types';
+import { reportAction } from '@/lib/uxEvents';
 
 // ——— Types ———————————————————————————————————————————————————————————
 
@@ -317,8 +318,13 @@ type Ctx = { state: State; dispatch: React.Dispatch<Action> };
 const StoreContext = createContext<Ctx | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, baseDispatch] = useReducer(reducer, initialState);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Every action also goes to the usability-test hook (a no-op unless embedded in the testing kit).
+  const dispatch = useCallback((action: Action) => {
+    baseDispatch(action);
+    reportAction(action);
+  }, []);
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
@@ -335,7 +341,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }, 250);
   }, [state]);
 
-  const value = useMemo(() => ({ state, dispatch }), [state]);
+  const value = useMemo(() => ({ state, dispatch }), [state, dispatch]);
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 

@@ -1,0 +1,365 @@
+<!doctype html>
+<!--
+  TEST REPORT — the usability testing report the course asks for: questionnaire
+  statistics and interview findings, built only from the team's own data.
+
+  Nothing on this page is invented. Every number is computed by assets/stats.js
+  (window.UXStats) from one of four sources the visitor chooses:
+    1. this device   — the dataset the testing kit saved in localStorage
+    2. the Sheet     — UXSheets.rows('responses') / rows('interviews')
+    3. paste/upload  — CSV or tab-separated text copied out of Google Sheets
+    4. the snapshot  — UXSheets.published(), read-only, for visitors with no key
+  With no data every figure stays in its empty state (.stat-num.is-empty) and the
+  page explains how to get data in. The synthetic fixture (tools/report-fixture.csv)
+  loads only on an explicit click and is then marked on screen and in print.
+
+  Section order (fixed, matches the course's report structure):
+    01 實驗設計 · 02 受測者 · 03 任務完成時間 · 04 SUS · 05 訪談 · 06 討論 · 07 結論
+
+  Logic: assets/results.js · page styles: assets/results.css
+  Shared: assets/site.js, assets/config.js, assets/stats.js, assets/team-content.js
+          and (optional) assets/sheets-client.js
+-->
+<html lang="zh-Hant-TW" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="測試報告｜屈臣氏之窗 設計報告" data-en="Test report | Watsons Window design report">測試報告｜屈臣氏之窗 設計報告</title>
+  <meta name="description" content="台灣屈臣氏 App 重新設計：易用性測試報告，問卷統計分析與訪談發現（非官方學術專題）。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/watsons-logotype.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/results.css">
+  <script src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳到主要內容" data-en="Skip to content">跳到主要內容</a>
+
+  <!-- Repeated on every printed page while the synthetic fixture is loaded. -->
+  <p class="fixture-mark" aria-hidden="true">合成測試資料，非實驗結果 · Synthetic fixture, not study results</p>
+
+  <!-- The fixture banner. Hidden until the fixture is loaded by an explicit click. -->
+  <div class="banner banner--fixture rep-banner" id="fixture-banner" hidden>
+    <div class="wrap">
+      <strong data-zh="合成測試資料，非實驗結果 · Synthetic fixture, not study results" data-en="合成測試資料，非實驗結果 · Synthetic fixture, not study results">合成測試資料，非實驗結果 · Synthetic fixture, not study results</strong>
+      <span class="rep-banner-note" data-zh="這些數字由 tools/report-fixture.csv 產生，只用來檢查計算與圖表。" data-en="These numbers come from tools/report-fixture.csv and only check the maths and the charts.">這些數字由 tools/report-fixture.csv 產生，只用來檢查計算與圖表。</span>
+    </div>
+  </div>
+
+  <!-- ═══ HEADER (identical on every page) ═══ -->
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+        <span class="brand-note">非官方學術專題<br>Unofficial academic project</span>
+      </a>
+      <nav class="site-nav" aria-label="網站頁面" data-zh-aria-label="網站頁面" data-en-aria-label="Site pages">
+        <a href="index.html" data-zh="流程" data-en="Process">流程</a>
+        <a href="prototype.html" data-zh="原型" data-en="Prototypes">原型</a>
+        <a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a>
+        <a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a>
+        <a href="submit.html" data-zh="繳交" data-en="Submission">繳交</a>
+        <a class="site-nav-aux" href="sheets.html" data-zh="資料收集設定" data-en="Data collection">資料收集設定</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="語言 Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ═══ PAGE CONTENT START ═══ -->
+
+    <section class="hero hero--plain" id="report-hero">
+      <div class="wrap">
+        <p class="eyebrow" data-zh="05 Test · 易用性測試報告" data-en="05 Test · Usability testing report">05 Test · 易用性測試報告</p>
+        <h1 class="display" data-zh="測試報告" data-en="Test report">測試報告</h1>
+        <p class="lede l-zh">同一位受測者，先在舊版做完四個任務，再到新版做一次，兩次各填一份 SUS 問卷。這一頁把小組自己收到的資料算成問卷統計與訪談發現；<strong>沒有資料時，每個數字都留在空值狀態</strong>，不以任何範例數字替代。</p>
+        <p class="lede l-en">Each participant does the four tasks on the old version first, then on the new one, and fills in a SUS questionnaire after each. This page turns the team’s own data into questionnaire statistics and interview findings. <strong>With no data every figure stays empty</strong> — never filled with a sample number.</p>
+        <nav class="rep-localnav" aria-label="本頁內容" data-zh-aria-label="本頁內容" data-en-aria-label="On this page">
+          <a href="#design" data-zh="01 實驗設計" data-en="01 Design">01 實驗設計</a>
+          <a href="#participants" data-zh="02 受測者" data-en="02 Participants">02 受測者</a>
+          <a href="#time" data-zh="03 完成時間" data-en="03 Task time">03 完成時間</a>
+          <a href="#sus" data-zh="04 SUS" data-en="04 SUS">04 SUS</a>
+          <a href="#interviews" data-zh="05 訪談" data-en="05 Interviews">05 訪談</a>
+          <a href="#discussion" data-zh="06 討論" data-en="06 Discussion">06 討論</a>
+          <a href="#conclusion" data-zh="07 結論" data-en="07 Conclusion">07 結論</a>
+          <a href="#export" data-zh="匯出與發布" data-en="Export and publish">匯出與發布</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ═══ DATA SOURCE (screen only) ═══ -->
+    <section class="rep-src no-print" id="source" aria-labelledby="source-title">
+      <div class="wrap">
+        <noscript>
+          <div class="callout callout--warn">
+            <p>這一頁需要 JavaScript 才能讀取資料並計算統計。<br>This page needs JavaScript to read the data and compute the statistics.</p>
+          </div>
+        </noscript>
+        <div class="rep-src-grid">
+          <div class="stack">
+            <h2 class="eyebrow" id="source-title" data-zh="資料來源" data-en="Data source">資料來源</h2>
+            <div class="seg" role="group" aria-label="資料來源" data-zh-aria-label="資料來源" data-en-aria-label="Data source" id="source-seg"></div>
+            <div id="source-actions" class="btn-row"></div>
+            <div class="rep-paste" id="source-paste">
+              <label class="field field--wide">
+                <span class="field-label" data-zh="貼上從試算表複製的資料" data-en="Paste data copied from the spreadsheet">貼上從試算表複製的資料</span>
+                <textarea class="textarea" id="paste-text" spellcheck="false" data-zh-placeholder="連同標題列一起貼上（逗號或 Tab 分隔都可以）" data-en-placeholder="Paste with the header row (comma or tab separated)" placeholder="連同標題列一起貼上（逗號或 Tab 分隔都可以）"></textarea>
+                <span class="field-hint l-zh">欄位必須與 <a href="data-template.csv" download>資料範本</a> 相同。資料只留在這台裝置，不會送到任何地方。</span>
+                <span class="field-hint l-en">The columns must match the <a href="data-template.csv" download>data template</a>. The text stays on this device and is sent nowhere.</span>
+              </label>
+              <div class="btn-row">
+                <button class="btn btn--primary btn--small" type="button" id="paste-use" data-zh="讀取這份資料" data-en="Read this data">讀取這份資料</button>
+                <button class="btn btn--small" type="button" id="paste-file" data-zh="改用檔案…" data-en="Use a file instead…">改用檔案…</button>
+                <button class="btn btn--quiet btn--small" type="button" id="paste-clear" data-zh="清空" data-en="Clear">清空</button>
+              </div>
+              <input type="file" id="paste-input" accept=".csv,.tsv,.txt,text/csv,text/plain" class="sr-only" tabindex="-1" aria-hidden="true">
+            </div>
+          </div>
+          <div class="rep-src-status" id="source-status" aria-live="polite"></div>
+        </div>
+        <div id="source-issues"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <!-- ═══ 01 EXPERIMENTAL DESIGN ═══ -->
+      <section class="stage" id="design">
+        <div class="stage-num" aria-hidden="true">01</div>
+        <div class="stage-main">
+          <p class="stage-en">Experimental design</p>
+          <h2 class="stage-title" data-zh="實驗設計" data-en="Experimental design">實驗設計</h2>
+          <p class="stage-req" data-zh="課程要求：10–30 位受測者，每人先做舊版再做新版，以秒為單位記錄任務完成時間，兩個版本各填一次 SUS，單場不超過 30 分鐘，每人只參加一次。" data-en="Course requirement: 10–30 participants; each does the old version first and then the new one; task completion time is recorded in seconds; SUS once per version; a session lasts at most 30 minutes; each person takes part only once.">課程要求：10–30 位受測者，每人先做舊版再做新版，以秒為單位記錄任務完成時間，兩個版本各填一次 SUS，單場不超過 30 分鐘，每人只參加一次。</p>
+
+          <div class="stack--lg">
+            <div>
+              <h3 class="h3" data-zh="目的" data-en="Objectives">目的</h3>
+              <ul class="ruled" id="design-objectives"></ul>
+            </div>
+
+            <div>
+              <h3 class="h3" data-zh="固定的實驗流程" data-en="The fixed protocol">固定的實驗流程</h3>
+              <ol class="steps" id="design-protocol"></ol>
+            </div>
+
+            <div>
+              <h3 class="h3" data-zh="四個任務與成功標準" data-en="The four tasks and their success criteria">四個任務與成功標準</h3>
+              <p class="muted small l-zh">任務內容與成功標準來自 <code>assets/config.js</code>，與測試工具、兩個原型使用同一份設定。</p>
+              <p class="muted small l-en">The wording and the success criteria come from <code>assets/config.js</code> — the same single definition the testing kit and both prototypes use.</p>
+              <div class="table-wrap">
+                <table class="table table--compact" id="design-tasks">
+                  <thead>
+                    <tr>
+                      <th data-zh="任務" data-en="Task">任務</th>
+                      <th data-zh="情境" data-en="Scenario">情境</th>
+                      <th data-zh="成功標準" data-en="Success criterion">成功標準</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="callout callout--warn" id="order-effect">
+              <h4 data-zh="順序效應：方法上的限制，不是發現" data-en="Order effect: a limitation of the method, not a finding">順序效應：方法上的限制，不是發現</h4>
+              <p class="small l-zh">課程規定每位受測者都<strong>先做舊版、再做新版</strong>，兩個版本的先後完全相同，沒有對抗平衡（counterbalancing）。因此第二次操作時，受測者已經熟悉任務內容、商品名稱與正確答案，<strong>練習效應會偏向後做的新版</strong>。本報告中所有「舊版 vs 新版」的時間比較都含有這個偏誤，不能單獨當成介面改善的證據。這是本實驗設計的已知限制。</p>
+              <p class="small l-en">The course requires every participant to do the <strong>old version first and the new one second</strong>, in that fixed order, with no counterbalancing. By the second run the participant already knows the task, the product names and the right answer, so <strong>practice favours whichever version comes second — here, the new one</strong>. Every old-vs-new time comparison in this report carries that bias and cannot on its own be read as evidence that the interface improved. It is a known limitation of this design.</p>
+            </div>
+
+            <div class="teamtext" id="text-design"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 02 PARTICIPANTS ═══ -->
+      <section class="stage" id="participants">
+        <div class="stage-num" aria-hidden="true">02</div>
+        <div class="stage-main">
+          <p class="stage-en">Participant demographics</p>
+          <h2 class="stage-title" data-zh="受測者" data-en="Participants">受測者</h2>
+          <p class="stage-req" data-zh="課程要求：記錄性別、年齡、系所、職業與 App 使用頻率。" data-en="Course requirement: record gender, age, department, occupation and app usage frequency.">課程要求：記錄性別、年齡、系所、職業與 App 使用頻率。</p>
+
+          <div class="stack--lg">
+            <div class="stats" id="demo-stats"></div>
+            <div id="demo-chart"></div>
+            <div id="demo-tables"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 03 TASK COMPLETION TIME ═══ -->
+      <section class="stage" id="time">
+        <div class="stage-num" aria-hidden="true">03</div>
+        <div class="stage-main">
+          <p class="stage-en">Task completion time, old vs new</p>
+          <h2 class="stage-title" data-zh="任務完成時間（舊版 vs 新版）" data-en="Task completion time (old vs new)">任務完成時間（舊版 vs 新版）</h2>
+          <p class="stage-req" data-zh="課程要求：以秒為單位記錄每個任務的完成時間，並比較兩個版本。" data-en="Course requirement: record each task's completion time in seconds and compare the two versions.">課程要求：以秒為單位記錄每個任務的完成時間，並比較兩個版本。</p>
+
+          <div class="stack--lg">
+            <div class="stats" id="time-stats"></div>
+            <div id="time-chart"></div>
+            <div class="callout no-print" id="time-order-note">
+              <h4 data-zh="讀這張比較時請記得" data-en="When reading this comparison">讀這張比較時請記得</h4>
+              <p class="small l-zh">每個人都是先舊版、後新版（課程規定的順序）。後做的版本享有練習的好處，所以這裡的差距同時包含介面差異與<strong>順序效應</strong>。詳見<a href="#order-effect">實驗設計的限制</a>。</p>
+              <p class="small l-en">Everyone did the old version first and the new one second, as the course requires. The version that comes second benefits from practice, so this difference contains both the interface change and an <strong>order effect</strong>. See <a href="#order-effect">the limitation in the experimental design</a>.</p>
+            </div>
+            <div id="time-table"></div>
+            <div id="time-results"></div>
+            <div id="time-normality"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 04 SUS ═══ -->
+      <section class="stage" id="sus">
+        <div class="stage-num" aria-hidden="true">04</div>
+        <div class="stage-main">
+          <p class="stage-en">System Usability Scale</p>
+          <h2 class="stage-title" data-zh="SUS 分析" data-en="SUS analysis">SUS 分析</h2>
+          <p class="stage-req" data-zh="課程要求：兩個版本各填一次 SUS 問卷（10 題，1–5 分）。" data-en="Course requirement: the SUS questionnaire once per version (10 items, 1–5).">課程要求：兩個版本各填一次 SUS 問卷（10 題，1–5 分）。</p>
+
+          <div class="stack--lg">
+            <div class="stats" id="sus-stats"></div>
+            <div id="sus-chart"></div>
+            <div id="sus-table"></div>
+            <div id="sus-results"></div>
+            <div id="sus-normality"></div>
+            <div class="callout">
+              <h4 data-zh="68 分這條線是什麼" data-en="What the line at 68 is">68 分這條線是什麼</h4>
+              <p class="small l-zh">圖上的紅色虛線是 <strong>SUS 跨研究平均 68 分</strong>，出自 Sauro, J. &amp; Lewis, J. R. (2016). <em>Quantifying the User Experience</em> (2nd ed.) 整理的大量 SUS 研究。它是<strong>文獻基準，不是本專題的結果</strong>，也不是及格線；放在圖上只是讓分數有個外部對照。課程另外規定的 70 分（邀請訪談）與 50 分（必須訪談）是訪談門檻，與這條線無關。</p>
+              <p class="small l-en">The dashed red line marks the <strong>cross-study mean SUS of 68</strong>, from the large collection of SUS studies summarised in Sauro, J. &amp; Lewis, J. R. (2016). <em>Quantifying the User Experience</em> (2nd ed.). It is a <strong>literature benchmark, not a result of this project</strong>, and not a pass mark; it is drawn only to give the scores an outside reference. The course’s own 70 (invite to interview) and 50 (interview required) are interview thresholds and have nothing to do with this line.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 05 INTERVIEWS ═══ -->
+      <section class="stage" id="interviews">
+        <div class="stage-num" aria-hidden="true">05</div>
+        <div class="stage-main">
+          <p class="stage-en">Interviews</p>
+          <h2 class="stage-title" data-zh="訪談" data-en="Interviews">訪談</h2>
+          <p class="stage-req" data-zh="課程要求：SUS 低於 70 分邀請訪談，低於 50 分必須訪談；訪談 3–5 題，涵蓋易用性、效率、視覺設計與使用體驗，錄音並轉成逐字稿。" data-en="Course requirement: invite anyone whose SUS is under 70 to an interview, and interview anyone under 50; 3–5 questions covering usability, efficiency, visual design and user experience, recorded and transcribed.">課程要求：SUS 低於 70 分邀請訪談，低於 50 分必須訪談；訪談 3–5 題，涵蓋易用性、效率、視覺設計與使用體驗，錄音並轉成逐字稿。</p>
+
+          <div class="stack--lg">
+            <div class="callout" id="interview-rule">
+              <h4 data-zh="門檻套用在兩次 SUS 中「較低」的那一次" data-en="The threshold is applied to the lower of the two SUS scores">門檻套用在兩次 SUS 中「較低」的那一次</h4>
+              <p class="small l-zh">每位受測者會填兩份 SUS（舊版一份、新版一份）。課程只說「SUS 低於 70 邀請訪談、低於 50 必須訪談」，沒有指定算哪一份；<strong>這份報告一律取兩次中較低的分數</strong>，也就是只要任一版本低於門檻就列入名單——這是比較保守、比較不會漏掉受挫受測者的做法。下表同時列出兩個分數，方便改用其他判準時核對。</p>
+              <p class="small l-en">Each participant fills in two SUS forms, one per version. The course says only “under 70 invite, under 50 mandatory” and does not say which form counts; <strong>this report takes the lower of the two scores</strong>, so a participant is listed whenever either version falls below the threshold. That is the conservative reading and the one least likely to miss a frustrated participant. The table shows both scores so another rule can be checked against it.</p>
+            </div>
+            <div id="interview-list"></div>
+            <div id="interview-answers"></div>
+
+            <div>
+              <h3 class="h3" data-zh="訪談發現" data-en="Interview findings">訪談發現</h3>
+              <p class="muted small l-zh">由小組根據逐字稿整理，依課程要求的四個主題分開寫。沒有寫之前這四塊都是空的——不預先填入任何結論。</p>
+              <p class="muted small l-en">Written by the team from the transcripts, under the four topics the course requires. All four stay empty until the team writes them — no conclusion is filled in ahead of the data.</p>
+              <div class="stack--lg mt-3">
+                <div class="teamtext" id="text-findings-usability"></div>
+                <div class="teamtext" id="text-findings-efficiency"></div>
+                <div class="teamtext" id="text-findings-visual"></div>
+                <div class="teamtext" id="text-findings-experience"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 06 DISCUSSION ═══ -->
+      <section class="stage" id="discussion">
+        <div class="stage-num" aria-hidden="true">06</div>
+        <div class="stage-main">
+          <p class="stage-en">Discussion</p>
+          <h2 class="stage-title" data-zh="討論" data-en="Discussion">討論</h2>
+          <div class="stack--lg">
+            <div id="discussion-facts"></div>
+            <div class="teamtext" id="text-discussion"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 07 CONCLUSION ═══ -->
+      <section class="stage" id="conclusion">
+        <div class="stage-num" aria-hidden="true">07</div>
+        <div class="stage-main">
+          <p class="stage-en">Conclusion</p>
+          <h2 class="stage-title" data-zh="結論" data-en="Conclusion">結論</h2>
+          <div class="stack--lg">
+            <div id="conclusion-facts"></div>
+            <div class="teamtext" id="text-conclusion"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ EXPORT AND PUBLISH ═══ -->
+      <section class="section" id="export" aria-labelledby="export-title">
+        <div class="dark stack--lg">
+          <div class="split">
+            <div class="stack">
+              <p class="eyebrow" data-zh="交出去" data-en="Hand it in">交出去</p>
+              <h2 id="export-title" data-zh="匯出與發布" data-en="Export and publish">匯出與發布</h2>
+              <p class="l-zh">「匯出報告」會用這一頁的列印樣式產生乾淨的多頁 PDF，也就是繳交清單上的<strong>期末報告 PDF</strong>。列印時請開啟「背景圖形」，並且<strong>一次只會印出目前的語言</strong>；另一種語言請切換後再印一次。</p>
+              <p class="l-en">“Export the report” uses this page’s print stylesheet to produce a clean multi-page PDF — the <strong>final report PDF</strong> on the submission checklist. Turn “Background graphics” on when printing. <strong>Only the language on screen is printed</strong>; switch the language and print again for the other one.</p>
+            </div>
+            <div class="stack">
+              <div class="btn-row">
+                <button class="btn btn--primary" type="button" data-print data-zh="匯出報告（列印成 PDF）" data-en="Export the report (print to PDF)">匯出報告（列印成 PDF）</button>
+                <button class="btn" type="button" id="export-csv" data-zh="下載統計摘要 CSV" data-en="Download the statistics summary (CSV)">下載統計摘要 CSV</button>
+              </div>
+              <div id="publish-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ═══ PAGE CONTENT END ═══ -->
+  </main>
+
+  <!-- ═══ FOOTER (identical on every page) ═══ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+          <p class="footer-title" data-zh="「屈臣氏之窗」設計報告" data-en="“Watsons Window” design report">「屈臣氏之窗」設計報告</p>
+          <p>非官方學術專題 · Unofficial academic project</p>
+          <p class="l-zh">使用者經驗設計（B）課程專題。與屈臣氏無任何關聯；商標屬於其所有人，購物、付款與會員功能皆為模擬。</p>
+          <p class="l-en">Course project for User Experience Design (B). Not affiliated with Watsons; trademarks belong to their owner, and shopping, payment and membership are simulated.</p>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="網站" data-en="Site">網站</p>
+          <ul class="footer-links">
+            <li><a href="index.html" data-zh="設計流程 00–05" data-en="Process 00–05">設計流程 00–05</a></li>
+            <li><a href="prototype.html" data-zh="舊版與新版原型" data-en="Old and new prototypes">舊版與新版原型</a></li>
+            <li><a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a></li>
+            <li><a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a></li>
+            <li><a href="submit.html" data-zh="繳交清單" data-en="Submission checklist">繳交清單</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="原型與資料" data-en="Prototypes and data">原型與資料</p>
+          <ul class="footer-links">
+            <li><a href="old/index.html" data-zh="開啟舊版原型" data-en="Open the old prototype">開啟舊版原型</a></li>
+            <li><a href="new/" data-zh="開啟新版原型" data-en="Open the new prototype">開啟新版原型</a></li>
+            <li><a href="sheets.html" data-zh="資料收集設定" data-en="Data collection setup">資料收集設定</a></li>
+            <li><a href="data-template.csv" download data-zh="下載資料範本 CSV" data-en="Download the data template (CSV)">下載資料範本 CSV</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note l-zh">本網站只呈現小組實際取得的資料；尚未取得的內容一律標示為「待填入」，不以虛構內容替代。</p>
+      <p class="footer-note l-en">This site shows only material the team actually has; anything not yet collected is marked “To be filled in” and is never replaced with invented content.</p>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/sheets-client.js"></script>
+  <script src="assets/team-content.js"></script>
+  <script src="assets/results.js"></script>
+</body>
+</html>

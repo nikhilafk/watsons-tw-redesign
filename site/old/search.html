@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>搜尋｜屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/old.css">
+<link rel="stylesheet" href="assets/browse.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-app br-fill">
+  <header class="br-searchhead">
+    <a class="o-iconbtn" id="s-back" href="index.html" data-br-back aria-label="返回"></a>
+    <form class="o-searchbar" id="s-form" action="search.html" method="get" role="search">
+      <span id="s-ico" aria-hidden="true"></span>
+      <input class="o-searchbar__input" id="s-input" type="search" name="q" placeholder="搜尋商品、品牌" aria-label="搜尋商品、品牌" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="60">
+      <button type="button" class="br-clear" id="s-clear" aria-label="清除搜尋文字" hidden></button>
+    </form>
+    <a class="o-iconbtn o-iconbtn--badge" id="s-bag" href="bag.html" aria-label="購物袋"></a>
+  </header>
+
+  <main class="o-main" id="s-main"></main>
+  <footer data-old-footer></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script src="assets/browse.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = Old.data, esc = Old.esc, B = window.Browse;
+  var $ = function (id) { return document.getElementById(id); };
+  var main = $('s-main'), input = $('s-input'), clear = $('s-clear');
+  var q = (Old.qs('q') || '').trim();
+  var sort = B.sortMode(Old.qs('sort'));
+
+  $('s-back').innerHTML = Old.icon('back');
+  $('s-ico').innerHTML = Old.icon('search');
+  $('s-bag').innerHTML = Old.icon('bag') + '<span class="o-badge-count" data-bag-count hidden></span>';
+  clear.innerHTML = Old.icon('close');
+
+  // ——— search field ———
+  input.value = q;
+  function syncClear() { clear.hidden = !input.value; }
+  syncClear();
+  input.addEventListener('input', syncClear);
+  clear.addEventListener('click', function () { input.value = ''; syncClear(); input.focus(); });
+  $('s-form').addEventListener('submit', function (e) {
+    if (!input.value.trim()) { e.preventDefault(); input.focus(); }
+  });
+
+  function searchUrl(term) { return 'search.html?q=' + encodeURIComponent(term); }
+  function chips(terms) {
+    return '<div class="o-chips">' + terms.map(function (t) {
+      return '<a class="o-chip" href="' + searchUrl(t) + '">' + esc(t) + '</a>';
+    }).join('') + '</div>';
+  }
+  function trendingBlock() {
+    return '<section class="br-searchblock" aria-label="熱門搜尋"><div class="br-searchblock__head"><h2>熱門搜尋</h2></div>' + chips(D.trendingSearches) + '</section>';
+  }
+
+  // ——— entry state: history + trending ———
+  function renderEntry() {
+    var hist = Old.state.searchHistory;
+    main.innerHTML =
+      (hist.length
+        ? '<section class="br-searchblock" aria-label="搜尋紀錄"><div class="br-searchblock__head"><h2>搜尋紀錄</h2>' +
+          '<button type="button" class="br-searchblock__clear" id="s-clear-hist">' + Old.icon('trash') + '清除</button></div>' + chips(hist) + '</section>'
+        : '') + trendingBlock();
+    var c = $('s-clear-hist');
+    if (c) c.addEventListener('click', function () { Old.clearSearchHistory(); renderEntry(); });
+  }
+
+  // ——— results state: plain product grid ———
+  function renderResults() {
+    var found = Old.search(q);
+    if (!found.length) {
+      main.innerHTML =
+        '<div class="o-empty"><p>找不到「' + esc(q) + '」的相關商品</p>' +
+        '<p style="margin-top:6px;font-size:12.5px">請確認關鍵字是否正確，或改用其他關鍵字搜尋。</p>' +
+        '<a class="o-btn o-btn--outline" href="categories.html">瀏覽商品分類</a></div>' +
+        '<div class="o-gap"></div>' + trendingBlock();
+      return;
+    }
+    main.innerHTML =
+      '<p class="br-resulthead">「<b>' + esc(q) + '</b>」的搜尋結果</p>' +
+      '<div class="br-listbar"><span>共 ' + found.length + ' 項商品</span>' + B.sortSelect(sort) + '</div>' +
+      '<div id="s-grid">' + Old.grid(B.sortProducts(found, sort)) + '</div>';
+    $('sort').addEventListener('change', function () {
+      sort = B.sortMode(this.value);
+      $('s-grid').innerHTML = Old.grid(B.sortProducts(found, sort));
+      B.replaceUrl(location.pathname + '?q=' + encodeURIComponent(q) + (sort === 'default' ? '' : '&sort=' + sort));
+    });
+  }
+
+  if (q) {
+    document.title = '「' + q + '」搜尋結果｜屈臣氏 — 舊版介面重現（非官方學術專題）';
+    Old.rememberSearch(q);
+    renderResults();
+  } else {
+    renderEntry();
+    input.focus();
+  }
+})();
+</script>
+</body>
+</html>

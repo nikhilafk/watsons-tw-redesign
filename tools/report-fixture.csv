@@ -1,0 +1,13 @@
+﻿participant_id,gender,age,department,occupation,app_usage_frequency,t1_old_sec,t1_old_done,t1_new_sec,t1_new_done,t2_old_sec,t2_old_done,t2_new_sec,t2_new_done,t3_old_sec,t3_old_done,t3_new_sec,t3_new_done,t4_old_sec,t4_old_done,t4_new_sec,t4_new_done,sus_old_1,sus_old_2,sus_old_3,sus_old_4,sus_old_5,sus_old_6,sus_old_7,sus_old_8,sus_old_9,sus_old_10,sus_new_1,sus_new_2,sus_new_3,sus_new_4,sus_new_5,sus_new_6,sus_new_7,sus_new_8,sus_new_9,sus_new_10,notes
+FIXTURE-01,女,21,模擬系所,模擬學生,從未,33,yes,24.4,yes,24.5,yes,15.1,yes,82.4,yes,58.5,yes,31.4,yes,27.1,yes,2,3,4,4,3,2,4,2,2,4,5,3,5,2,3,3,5,1,4,3,SYNTHETIC fixture row — not real data
+FIXTURE-02,女,20,模擬系所,模擬學生,很少,51.5,yes,37.1,yes,38.3,yes,30.8,yes,147,yes,72.5,yes,57.3,yes,31.6,yes,2,2,2,2,3,2,2,3,4,3,5,3,4,1,5,2,5,3,4,1,SYNTHETIC fixture row — not real data
+FIXTURE-03,女,19,模擬系所,模擬學生,很少,42.4,yes,30.5,yes,24.1,yes,19.8,yes,73.3,no,62.6,yes,36.1,yes,19.6,yes,3,4,3,4,2,3,4,2,3,4,3,3,3,3,4,1,5,2,3,3,SYNTHETIC fixture row — not real data
+FIXTURE-04,男,24,模擬系所,模擬學生,每週,67.6,yes,37.7,yes,57.1,yes,31.4,yes,113.2,yes,80,yes,40,yes,36.4,yes,2,3,2,4,3,2,2,3,3,3,3,4,4,3,2,4,3,4,4,3,SYNTHETIC fixture row — not real data
+FIXTURE-05,男,24,模擬系所,模擬學生,從未,62.8,yes,31.4,yes,44.3,yes,26.4,yes,127.6,yes,71.3,yes,53.1,yes,31.1,yes,3,3,2,5,2,3,3,3,2,5,4,2,5,2,4,2,4,2,3,2,SYNTHETIC fixture row — not real data
+FIXTURE-06,女,21,模擬系所,模擬學生,每週,57.1,yes,39.3,yes,47.9,yes,19.6,yes,100.2,yes,63.9,yes,38,yes,29.9,yes,2,4,3,4,4,2,4,4,4,4,3,2,4,1,3,3,5,3,5,2,"SYNTHETIC fixture row — not real data, with a comma"
+FIXTURE-07,男,26,模擬系所,模擬學生,很少,66.5,yes,45.6,yes,54.8,yes,29.1,yes,115.9,yes,116.3,yes,61.2,yes,41.2,yes,3,3,2,3,3,4,2,4,2,3,2,4,2,4,2,5,3,5,2,4,SYNTHETIC fixture row — not real data
+FIXTURE-08,女,19,模擬系所,模擬學生,很少,46.4,yes,35.6,yes,35.2,yes,20.1,yes,106.7,yes,65.8,yes,42.7,yes,22.2,yes,2,4,4,3,4,4,2,2,2,4,2,4,2,2,3,3,4,3,4,3,SYNTHETIC fixture row — not real data
+FIXTURE-09,女,22,模擬系所,模擬學生,每週,38.9,yes,33.4,yes,39.4,yes,17.4,yes,78.3,yes,77.5,yes,120,no,25.9,yes,2,3,2,4,3,4,3,2,2,4,5,1,3,1,5,3,5,3,3,1,SYNTHETIC fixture row — not real data
+FIXTURE-10,男,22,模擬系所,模擬學生,從未,72.7,yes,32.4,yes,47.3,yes,26.3,yes,123.9,yes,72,yes,43.9,yes,27.2,yes,2,4,1,5,1,3,2,5,2,4,5,1,3,1,4,1,5,3,3,1,SYNTHETIC fixture row — not real data
+FIXTURE-11,女,19,模擬系所,模擬學生,每週,66.5,yes,28.9,yes,34.9,yes,25.2,yes,88.2,yes,95,yes,58.4,yes,26.2,yes,2,4,4,4,4,2,2,3,2,2,5,3,4,1,3,3,4,2,5,3,SYNTHETIC fixture row — not real data
+FIXTURE-12,不透露,19,模擬系所,模擬學生,每月,46,yes,35.4,yes,39.9,yes,24.3,yes,89.3,yes,83.2,yes,34,yes,24.1,yes,2,3,4,4,3,2,3,4,4,2,4,4,2,2,3,2,4,2,3,4,SYNTHETIC fixture row — not real data

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="stylesheet" href="assets/old.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-splash" id="splash" aria-hidden="true">
+  <div class="o-splash__in">
+    <img class="o-splash__logo" src="img/watsons-logotype.svg" alt="Watsons">
+    <div class="o-splash__words">LOOK GOOD<b>DO GOOD</b><span>FEEL GREAT</span></div>
+  </div>
+</div>
+
+<div class="o-app">
+  <header data-old-header="home"></header>
+
+  <main class="o-main" id="home">
+    <!-- 1 banner carousel -->
+    <section class="o-hero" aria-label="主打活動">
+      <div class="o-carousel" id="hero"><div class="o-carousel__track"></div><div class="o-dots"></div></div>
+    </section>
+
+    <!-- 2 round icon shortcuts -->
+    <section aria-label="快速入口">
+      <div class="o-shortcuts" id="sc1"></div>
+      <div class="o-pager" data-pager-for="sc1"><i class="is-on"></i><i></i></div>
+    </section>
+
+    <!-- 3 探索全新APP -->
+    <section class="o-card" aria-label="探索全新APP">
+      <span class="o-card__tag">探索全新APP</span>
+      <div class="o-shortcuts" id="sc2"></div>
+      <div class="o-pager" data-pager-for="sc2"><i class="is-on"></i><i></i></div>
+    </section>
+
+    <!-- 4 announcement bar -->
+    <button type="button" class="o-notice" id="notice">
+      <span id="notice-ico"></span><span class="o-notice__text">✨本期活動與免運詳情✨</span><span id="notice-chev"></span>
+    </button>
+
+    <!-- 5 折價神券專區 -->
+    <section class="o-couponzone" aria-label="折價神券專區">
+      <div class="o-couponzone__head">
+        <h2 class="o-couponzone__title">折價神券專區 <span class="o-couponzone__pct">%</span></h2>
+        <a class="o-couponzone__all" href="coupons.html">看全部 <span id="cz-chev"></span></a>
+      </div>
+      <div class="o-hscroll o-couponzone__list" id="coupons"></div>
+    </section>
+    <div class="o-strip"></div>
+
+    <!-- 6 campaign carousel -->
+    <section class="o-pad" style="margin-top:14px" aria-label="活動">
+      <div class="o-carousel" id="promo2"><div class="o-carousel__track"></div><div class="o-dots"></div></div>
+    </section>
+
+    <!-- 7 promo-code banners -->
+    <a class="o-codebanner o-codebanner--pink" href="coupons.html" aria-label="結帳輸入 W12 滿$500現折$50">
+      <span class="o-codebanner__code"><span>結帳輸入</span><b>W12</b><small>（數量有限,用完為止）</small></span>
+      <span class="o-codebanner__deal"><span>滿$500<em>現折$</em></span><b>50</b></span>
+    </a>
+    <a class="o-codebanner o-codebanner--blue" href="coupons.html" aria-label="結帳輸入 JCDD 滿$1200現折$100">
+      <span class="o-codebanner__code"><span>結帳輸入</span><b>JCDD</b><small>（數量有限,用完為止）</small></span>
+      <span class="o-codebanner__deal"><span>滿$1200<em>現折$</em></span><b>100</b></span>
+    </a>
+
+    <!-- 8 pickup / express pill -->
+    <div class="o-twinpill">
+      <a href="stores.html"><small>1小時</small>門市快速取貨</a>
+      <a href="list.html?promo=express">閃電送<small>1小時</small></a>
+    </div>
+
+    <!-- 9 千萬別錯過 -->
+    <section aria-label="千萬別錯過">
+      <div class="o-sectionhead"><h2>千萬別錯過</h2><a class="o-sectionhead__more" href="list.html" id="miss-more">查看所有<span data-chev></span></a></div>
+      <div class="o-hscroll o-chiptabs" id="miss-tabs" role="tablist"></div>
+      <div class="o-hscroll o-tilerow" id="miss-list"></div>
+    </section>
+
+    <!-- 10 TOP10 -->
+    <section class="o-top10" aria-label="TOP10 熱門">
+      <h2 class="o-top10__title">TOP10 熱門HOT搜<b>小屈最哈燒</b></h2>
+      <div class="o-hscroll o-top10__list" id="top10"></div>
+    </section>
+
+    <!-- 11 bank offers (text only) -->
+    <section class="o-bankwrap" aria-label="銀行優惠">
+      <div class="o-hscroll o-banklist" id="banks">
+        <div class="o-bank">
+          <div class="o-bank__name">國泰世華銀行</div>
+          <div class="o-bank__row"><span class="o-bank__day">天天</span><span><em>官網加碼</em>享刷國泰世華CUBE信用卡最高享小樹點(信用卡)<em>5.3%回饋</em><br>(需先領取CUBE App回饋券)</span></div>
+          <div class="o-bank__row"><span class="o-bank__day">週二</span><span>刷國泰世華卡滿$888(折扣後)<br><em>送3萬寵i點</em></span></div>
+          <div class="o-bank__fine">謹慎理財 信用無價</div>
+        </div>
+        <div class="o-bank">
+          <div class="o-bank__name">玉山銀行</div>
+          <div class="o-bank__row"><span class="o-bank__day">週三</span><span>刷玉山卡單筆滿<br>滿$888(折扣後)<br><em>送3萬寵i點</em></span></div>
+          <div class="o-bank__fine">謹慎理財 信用無價</div>
+        </div>
+        <div class="o-bank">
+          <div class="o-bank__name">滙豐銀行</div>
+          <div class="o-bank__row"><span class="o-bank__day">週四</span><span>刷滙豐卡滿$888(折扣後)<br><em>送3萬寵i點</em></span></div>
+          <div class="o-bank__fine">謹慎理財 信用無價</div>
+        </div>
+      </div>
+      <span class="o-bankcount" id="bank-count">1/3</span>
+    </section>
+
+    <!-- 12 因為你看過 -->
+    <section aria-label="因為你看過">
+      <div class="o-sectionhead"><h2>因為你看過</h2><a class="o-sectionhead__more" href="list.html">查看所有<span data-chev></span></a></div>
+      <div class="o-hscroll o-thumbrow" id="seen"></div>
+    </section>
+    <div class="o-gap"></div>
+
+    <!-- 13 bundle tiles -->
+    <section class="o-bundles" id="bundles" aria-label="主題優惠"></section>
+
+    <footer data-old-footer></footer>
+  </main>
+
+  <div class="o-floaters">
+    <a class="o-loginbar" id="loginbar" href="member.html?login=1">馬上登入，享受全新購物體驗 <span class="o-loginbar__go">Go</span></a>
+    <button type="button" class="o-fab-top" id="top" aria-label="回到頂端"></button>
+  </div>
+
+  <nav data-old-tabbar="home"></nav>
+</div>
+
+<div class="o-sheet" id="sheet" role="dialog" aria-modal="true" aria-label="本期活動與免運詳情">
+  <div class="o-sheet__panel">
+    <div class="o-sheet__head"><span>本期活動與免運詳情</span><button type="button" class="o-iconbtn" id="sheet-close" aria-label="關閉"></button></div>
+    <div class="o-sheet__body" id="sheet-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = Old.data, esc = Old.esc, $ = function (id) { return document.getElementById(id); };
+
+  // ——— splash: brief, once per browser session ———
+  (function () {
+    var s = $('splash'), seen = false;
+    try { seen = sessionStorage.getItem('watsons.old.splash') === '1'; sessionStorage.setItem('watsons.old.splash', '1'); } catch (e) {}
+    if (seen || window.__SKIP_SPLASH__) { s.remove(); return; }
+    setTimeout(function () { s.classList.add('is-out'); setTimeout(function () { s.remove(); }, 400); }, 1100);
+  })();
+
+  var CAMPAIGN_PROMO = { 'moisture-week': 'second50', bogo: 'bogo', express: 'express', 'chongi-day': 'points', 'new-in': 'new', 'online-only': 'online', gift: 'gift' };
+  var SLIDE_STYLE = { 'moisture-week': 'b', bogo: 'c', express: 'd', 'chongi-day': 'e', 'new-in': 'f', 'online-only': 'g', gift: 'h' };
+  function campaign(id) { return D.campaigns.filter(function (c) { return c.id === id; })[0]; }
+  function imgs(ids, n) {
+    return ids.map(Old.product).filter(Boolean).slice(0, n).map(function (p) { return '<img src="' + esc(p.image) + '" alt="">'; }).join('');
+  }
+  function campaignSlide(c) {
+    return '<a class="o-slide o-slide--' + SLIDE_STYLE[c.id] + '" href="list.html?promo=' + CAMPAIGN_PROMO[c.id] + '">' +
+      '<span class="o-slide__kicker">' + esc(c.kicker) + '</span>' +
+      '<div class="o-slide__title">' + esc(c.title) + '<br>' + esc(c.headline) + '</div>' +
+      '<div class="o-slide__sub">' + esc(c.period) + '</div>' +
+      '<span class="o-slide__img">' + imgs(c.productIds, 2) + '</span></a>';
+  }
+  function codeSlide(code, style) {
+    var c = Old.coupon(code);
+    return '<a class="o-slide o-slide--' + style + '" href="coupons.html">' +
+      '<span class="o-slide__kicker">結帳輸入 ' + esc(c.code) + '</span>' +
+      '<div class="o-slide__title">滿$' + c.minSpend + '<br>現折$' + c.discount + '</div>' +
+      '<div class="o-slide__sub">' + esc(c.note) + '・至 ' + esc(c.expires) + '</div></a>';
+  }
+
+  // generic carousel: dots follow scroll, auto-advance
+  function carousel(root, slides, interval) {
+    var track = root.querySelector('.o-carousel__track'), dots = root.querySelector('.o-dots');
+    track.innerHTML = slides.join('');
+    dots.innerHTML = slides.map(function (_, i) { return '<i' + (i === 0 ? ' class="is-on"' : '') + '></i>'; }).join('');
+    var n = slides.length, cur = 0, paused = false;
+    function sync() {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i === cur) return; cur = i;
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('is-on', k === i); });
+    }
+    track.addEventListener('scroll', sync, { passive: true });
+    ['touchstart', 'pointerdown'].forEach(function (ev) { track.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    if (interval) setInterval(function () {
+      if (paused || document.hidden) return;
+      track.scrollTo({ left: ((cur + 1) % n) * track.clientWidth, behavior: 'smooth' });
+    }, interval);
+  }
+
+  var welcome = '<a class="o-slide o-slide--a" href="list.html">' +
+    '<span class="o-slide__kicker">屈臣氏線上商店</span>' +
+    '<div class="o-slide__title">Welcome to Watsons</div>' +
+    '<div class="o-slide__sub">保養・彩妝・日用品 一次買齊</div>' +
+    '<span class="o-slide__img">' + imgs(['cerave-moisturizing-cream', 'bioderma-sensibio-h2o'], 2) + '</span></a>';
+  carousel($('hero'), [welcome].concat(D.campaigns.map(campaignSlide), [codeSlide('W12', 'pink'), codeSlide('JCDD', 'blue'), codeSlide('FLASH120', 'd')]), 4500);
+  carousel($('promo2'), ['chongi-day', 'gift', 'new-in'].map(campaign).filter(Boolean).map(campaignSlide), 0);
+
+  // ——— shortcut rows ———
+  function shortcut(s) {
+    var inner = s.icon ? Old.icon(s.icon) : s.text;
+    var attrs = s.href ? 'href="' + s.href + '"' : 'href="#" data-soon';
+    return '<a class="o-shortcut" ' + attrs + '><span class="o-shortcut__ico o-shortcut__ico--' + s.c + '">' + inner + '</span><span class="o-shortcut__label">' + s.label + '</span></a>';
+  }
+  function pages(list) {
+    var out = '';
+    for (var i = 0; i < list.length; i += 5) out += '<div class="o-shortcuts__page">' + list.slice(i, i + 5).map(shortcut).join('') + '</div>';
+    return out;
+  }
+  $('sc1').innerHTML = pages([
+    { label: '買1送1', text: '買1<br>送1', c: 1, href: 'list.html?promo=bogo' },
+    { label: '重磅新品', text: 'NEW', c: 2, href: 'list.html?promo=new' },
+    { label: '第2件5折', text: '5折', c: 3, href: 'list.html?promo=second50' },
+    { label: '寵i會員價', text: '$', c: 4, href: 'list.html?promo=points' },
+    { label: '直播', icon: 'discover', c: 5, href: 'discover.html' },
+    { label: '網路限定', text: '限定', c: 9, href: 'list.html?promo=online' },
+    { label: '滿額贈', text: '贈', c: 2, href: 'list.html?promo=gift' },
+    { label: '閃電送', text: '1小時', c: 7, href: 'list.html?promo=express' },
+    { label: '熱門品牌', text: '品牌', c: 3, href: 'categories.html?tab=brand' },
+    { label: '全部商品', icon: 'grid', c: 6, href: 'list.html' },
+  ]);
+  $('sc2').innerHTML = pages([
+    { label: '會員開通', icon: 'user', c: 6, href: 'member.html?login=1' },
+    { label: '查詢門市', icon: 'pin', c: 7, href: 'stores.html' },
+    { label: '電子錢包', icon: 'bag', c: 8, href: 'coupons.html' },
+    { label: '數位印花', text: '1點', c: 9 },
+    { label: 'BMI檢測', text: 'Check<br>BMI', c: 10 },
+    { label: '好文推薦', icon: 'discover', c: 5, href: 'discover.html' },
+    { label: '折價神券', text: '%', c: 2, href: 'coupons.html' },
+    { label: '我的訂單', icon: 'check', c: 7, href: 'member.html' },
+    { label: '商品分類', icon: 'grid', c: 3, href: 'categories.html' },
+    { label: '線上客服', icon: 'phone', c: 6 },
+  ]);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pager-for]'), function (pg) {
+    var sc = $(pg.getAttribute('data-pager-for'));
+    sc.addEventListener('scroll', function () {
+      var i = Math.round(sc.scrollLeft / sc.clientWidth);
+      Array.prototype.forEach.call(pg.children, function (d, k) { d.classList.toggle('is-on', k === i); });
+    }, { passive: true });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-soon]');
+    if (a) { e.preventDefault(); Old.toast('此服務未包含在本重現版本'); }
+  });
+
+  // ——— small icons ———
+  $('notice-ico').innerHTML = Old.icon('megaphone');
+  $('notice-chev').innerHTML = Old.icon('chevron');
+  $('cz-chev').innerHTML = Old.icon('chevron');
+  $('sheet-close').innerHTML = Old.icon('close');
+  $('top').innerHTML = Old.icon('up') + 'Top';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chev]'), function (s) { s.innerHTML = Old.icon('chevron'); });
+  ['notice-chev', 'notice-ico'].forEach(function (id) { $(id).style.display = 'grid'; });
+  $('notice-chev').firstChild.style.cssText = 'width:16px;height:16px';
+
+  // ——— announcement sheet ———
+  $('sheet-body').innerHTML =
+    '<h3>運費與免運門檻</h3><ul>' + D.deliveryOptions.map(function (d) {
+      return '<li>' + esc(d.title) + '：' + (d.fee ? '運費 $' + d.fee + (d.freeOver ? '，滿 $' + Old.num(d.freeOver) + ' 免運' : '') : '免運費') + '。' + esc(d.detail) + '</li>';
+    }).join('') + '</ul>' +
+    '<h3>本期活動</h3><ul>' + D.campaigns.map(function (c) {
+      return '<li><a href="list.html?promo=' + CAMPAIGN_PROMO[c.id] + '">' + esc(c.title) + '｜' + esc(c.headline) + '</a>（' + esc(c.period) + '）<br>' + c.rules.map(esc).join('；') + '</li>';
+    }).join('') + '</ul>' +
+    '<h3>優惠代碼</h3><ul>' + D.coupons.map(function (c) {
+      return '<li>結帳輸入 ' + esc(c.code) + '：' + esc(c.title) + '（' + esc(c.note) + '，至 ' + esc(c.expires) + '）</li>';
+    }).join('') + '</ul><p class="o-muted" style="margin-top:14px">優惠代碼須於結帳頁手動輸入，每筆訂單限用一組。所有活動、價格與訂單皆為模擬。</p>';
+  function sheet(on) { $('sheet').classList.toggle('is-on', on); }
+  $('notice').addEventListener('click', function () { sheet(true); });
+  $('sheet-close').addEventListener('click', function () { sheet(false); });
+  $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) sheet(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
+
+  // ——— coupon cards ———
+  function couponText(c) {
+    return (c.expressOnly ? '閃電送' : c.memberOnly ? '寵i會員' : '全站') + '滿$' + c.minSpend + '現折$' + c.discount;
+  }
+  function renderCoupons() {
+    var order = ['FLASH120', 'JCDD', 'W12', 'CHONGI80'];
+    $('coupons').innerHTML = order.map(Old.coupon).filter(Boolean).map(function (c) {
+      var done = Old.isClaimed(c.code);
+      return '<div class="o-coupon"><span class="o-coupon__new">最新</span>' +
+        '<span class="o-coupon__amt"><small>$</small>' + c.discount + '</span>' +
+        '<span class="o-coupon__txt">' + couponText(c) + '</span>' +
+        '<button type="button" class="o-coupon__btn' + (done ? ' is-done' : '') + '" data-claim="' + c.code + '">' + (done ? '已領取' : '領取') + '</button></div>';
+    }).join('') + '<span style="width:1px"></span>';
+  }
+  renderCoupons();
+  $('coupons').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-claim]');
+    if (!b) return;
+    var code = b.getAttribute('data-claim');
+    if (Old.isClaimed(code)) { Old.toast('已領取，請至折價神券專區查看'); return; }
+    Old.claimCoupon(code); renderCoupons(); Old.toast('領取成功');
+  });
+
+  // ——— 千萬別錯過 ———
+  var MISS = [
+    { label: '🔥必買推薦', ids: ['hs-classic-2in1', 'cerave-moisturizing-cream', 'bioderma-sensibio-h2o', 'maybelline-fitme-matte', 'listerine-teeth-gum', 'dove-body-wash', 'loreal-extraordinary-oil', 'vaseline-lip-therapy'] },
+    { label: '😋買1送1新登場', promo: 'bogo' },
+    { label: '🧣冬季保濕', promo: 'second50' },
+    { label: '⭐網路限定', promo: 'online' },
+    { label: '🆕新品報到', promo: 'new' },
+  ];
+  function missProducts(t) { return t.ids ? t.ids.map(Old.product).filter(Boolean) : Old.products({ promo: t.promo }); }
+  function renderMiss(i) {
+    $('miss-tabs').innerHTML = MISS.map(function (t, k) {
+      return '<button type="button" role="tab" aria-selected="' + (k === i) + '" class="o-chiptab' + (k === i ? ' is-active' : '') + '" data-i="' + k + '">' + t.label + '</button>';
+    }).join('');
+    $('miss-list').innerHTML = missProducts(MISS[i]).map(function (p, k) { return Old.tile(p, { rank: k < 3 ? k + 1 : 0 }); }).join('');
+    $('miss-list').scrollLeft = 0;
+    $('miss-more').href = MISS[i].promo ? 'list.html?promo=' + MISS[i].promo : 'list.html';
+  }
+  renderMiss(0);
+  $('miss-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-i]');
+    if (b) renderMiss(+b.getAttribute('data-i'));
+  });
+
+  // ——— TOP10 ———
+  var top = ['loreal-extraordinary-oil', 'cetaphil-moisturising-cream', 'loreal-hyaluron-shampoo', 'maybelline-lifter-gloss', 'maybelline-falsies',
+    'cerave-daily-lotion', 'neutrogena-hydroboost-cleanser', 'nivea-creme', 'sensodyne-extra-fresh', 'lrp-effaclar-gel'];
+  $('top10').innerHTML = top.map(Old.product).filter(Boolean).map(function (p, i) {
+    return '<a class="o-top10__item" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"><span class="o-top10__n">' + (i + 1) + '</span><img src="' + esc(p.image) + '" alt="" loading="lazy"></a>';
+  }).join('');
+
+  // ——— bank counter ———
+  (function () {
+    var list = $('banks'), n = list.children.length;
+    list.addEventListener('scroll', function () {
+      var max = list.scrollWidth - list.clientWidth;
+      var i = max > 0 ? Math.round(list.scrollLeft / max * (n - 1)) : 0;
+      $('bank-count').textContent = (i + 1) + '/' + n;
+    }, { passive: true });
+  })();
+
+  // ——— 因為你看過 ———
+  var seen = Old.state.recent.slice(0, 8);
+  ['vaseline-lip-therapy', 'bioderma-sebium-pore', 'maybelline-fitme-concealer', 'cetaphil-daily-cleanser'].forEach(function (id) {
+    if (seen.length < 4 && seen.indexOf(id) < 0) seen.push(id);
+  });
+  $('seen').innerHTML = seen.map(Old.product).filter(Boolean).map(function (p) {
+    return '<a class="o-thumb" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"><img src="' + esc(p.image) + '" alt="" loading="lazy"></a>';
+  }).join('');
+
+  // ——— bundle tiles ———
+  $('bundles').innerHTML =
+    '<a class="o-bundle o-bundle--red o-bundle--tall" href="list.html?promo=second50"><b>第2件5折</b><small>Limited-time only</small>' +
+      '<span class="o-bundle__imgs">' + imgs(['dove-body-wash', 'cerave-moisturizing-cream', 'pantene-classic-clean'], 3) + '</span></a>' +
+    '<a class="o-bundle o-bundle--blue" href="list.html?promo=bogo"><span class="o-bundle__ico">' + Old.icon('bag') + '</span><b>買1送1組合</b><small>Bundle deal</small></a>' +
+    '<a class="o-bundle o-bundle--green" href="list.html?promo=gift"><span class="o-bundle__ico">' + Old.icon('check') + '</span><b>滿額贈好禮</b><small>Gift with purchase</small></a>' +
+    '<a class="o-bundle o-bundle--yellow" href="list.html?promo=points"><b>寵i點數加碼</b><small>Member points</small></a>' +
+    '<a class="o-bundle o-bundle--pink" href="list.html?promo=online"><b>網路限定</b><small>Online only</small></a>';
+
+  // ——— floaters ———
+  if (Old.isMember()) $('loginbar').remove();
+  $('top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>

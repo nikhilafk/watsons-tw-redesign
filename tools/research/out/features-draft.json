@@ -1,0 +1,676 @@
+{
+ "features": [
+  {
+   "id": "keyword-search",
+   "zh": "關鍵字商品搜尋",
+   "en": "Keyword product search",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "poya": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "momo APP提供數百萬件商品隨搜隨買、24h快速到貨、超商取貨、3h超市服務，讓您購物最便利。",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "barcode-photo-search",
+   "zh": "條碼／拍照搜尋",
+   "en": "Barcode or photo search",
+   "cells": {
+    "watsons": {
+     "value": "yes",
+     "evidence": "支援拍照搜尋 及 條碼搜尋，邊逛賣場也可搜尋購物送到家",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "cosmed": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "poya": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "以圖搜圖：簡單2步驟APP即拍即找，快速比對出相同及推薦相似商品",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "category-browsing",
+   "zh": "商品分類瀏覽",
+   "en": "Category browsing",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "poya": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    }
+   }
+  },
+  {
+   "id": "coupons",
+   "zh": "優惠券／折價券",
+   "en": "Coupons / discount vouchers",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "所有優惠券活動 | 康是美網購eShop",
+     "source": "https://shop.cosmed.com.tw/V2/ECoupon/List/FreeShippingECoupon",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "輸入資料完成註冊即可成為數位會員(免費)，APP點選「優惠券」再領會員註冊禮。",
+     "source": "https://www.poya.com.tw/member/member-benefits",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "yes",
+     "evidence": "15% off Notification coupon can be applied only on APP, on purchases over US$75.",
+     "source": "https://global.oliveyoung.com/event/detail?eventNo=EV230100113",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "新會員禮：註冊會員抽最高$666購物金加碼領新客獨享券、天天玩幸運大輪盤抽$999",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "member-card",
+   "zh": "行動會員卡／會員條碼",
+   "en": "Member card / member barcode in the app",
+   "cells": {
+    "watsons": {
+     "value": "yes",
+     "evidence": "註冊/綁定行動重i卡，一APP在手，會員消費累積、兌換超方便。",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "【會員專區】輕鬆加入會員，APP就是你的會員卡",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "手機就是你的行動會員卡！線上0元申辦，隨時掌握點數累積與消費紀錄",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    }
+   }
+  },
+  {
+   "id": "points",
+   "zh": "點數累積／兌換",
+   "en": "Points (earning / redeeming)",
+   "cells": {
+    "watsons": {
+     "value": "yes",
+     "evidence": "更可儲存寵i會員卡，隨時到門市消費積點或點數折抵現金",
+     "source": "https://play.google.com/store/apps/details?id=tw.com.watsons.app&hl=zh_TW&gl=TW",
+     "sourceType": "google-play-listing",
+     "accessed": "2026-12-10"
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "APP就是你的會員卡，線上購物還能累積點數，貼心又便利",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "不定期商品折價、點數兌換、點數贈送等驚喜，大大滿足購物樂趣",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "yes",
+     "evidence": "5 Reward Points will be given immediately once you download Olive Young APP and Sign in for the first time.",
+     "source": "https://global.oliveyoung.com/event/detail?eventNo=EV230100113",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "mo幣：1 點＝1 元，可在 momo 購物網折抵，也可於外部合作通路兌幣使用。",
+     "source": "https://www.momoshop.com.tw/edm/cmmedm.jsp?lpn=O3VBEwen2rZ&n=1",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "store-locator",
+   "zh": "門市查詢",
+   "en": "Store locator",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "【門市查詢】透過GPS定位，可立即找到離您最近的門市，地圖帶你去",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "區域定點快速查詢，搜尋全台各地寶雅、寶家門市營業時間、地址、專櫃資訊",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    }
+   }
+  },
+  {
+   "id": "store-pickup",
+   "zh": "門市取貨",
+   "en": "Store pickup",
+   "cells": {
+    "watsons": {
+     "value": "yes",
+     "evidence": "全台近600家門市皆可快速取貨，最快可於1小時內憑簡訊通知門市取貨。",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "網購門市取貨服務說明 | 康是美網購eShop",
+     "source": "https://shop.cosmed.com.tw/Article/Detail/110875?lang=zh-TW",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "【門市取貨】指定寶雅實體門市到貨日：完成付款後約4-7工作日到貨。",
+     "source": "https://www.poya.com.tw/faq/6/",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    }
+   }
+  },
+  {
+   "id": "fast-delivery",
+   "zh": "快速到貨（以小時計）",
+   "en": "Fast delivery (within hours)",
+   "cells": {
+    "watsons": {
+     "value": "yes",
+     "evidence": "閃電送最快1小時宅配到府",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "cosmed": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "poya": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "momo APP提供數百萬件商品隨搜隨買、24h快速到貨、超商取貨、3h超市服務，讓您購物最便利。",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "cvs-pickup-home-delivery",
+   "zh": "超商取貨／宅配到府",
+   "en": "Convenience-store pickup / home delivery",
+   "cells": {
+    "watsons": {
+     "value": "yes",
+     "evidence": "閃電送最快1小時宅配到府",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "【一般品配送方式】宅配、7-11取貨、門市取貨",
+     "source": "https://shop.cosmed.com.tw/Shop/introduce/2131?t=2",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "【超商取貨】到貨日：訂購完成約3-5工作日內到貨。",
+     "source": "https://www.poya.com.tw/faq/6/",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "yes",
+     "evidence": "Free shipping over US$35",
+     "source": "https://global.oliveyoung.com/display/page/membership",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "momo APP提供數百萬件商品隨搜隨買、24h快速到貨、超商取貨、3h超市服務，讓您購物最便利。",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "mobile-payment",
+   "zh": "行動支付／電子錢包",
+   "en": "Mobile payment / wallet",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "請先備妥您行動裝置中的Apple Pay Wallet，可使用綁定的信用卡結帳，交易過程全程加密，交易安全有保障。",
+     "source": "https://shop.cosmed.com.tw/Shop/introduce/2131?t=2",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "交易更多元！簡單綁定POYA支付，一鍵付款真方便，可快速儲值、累積點數輕鬆消費",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "yes",
+     "evidence": "APPLE PAY",
+     "source": "https://global.oliveyoung.com/display/page/membership",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "多元支付：多達16種付款方式(信用卡、貨到付款、超商付款、Line Pay、Apple Pay...)，滿足各種支付及回饋需求",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "content",
+   "zh": "內容（直播、文章、達人推薦）",
+   "en": "Content (live video, articles, creator recommendations)",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "【好物推薦】由部落客、時尚達人分享推薦最新最時尚的商品情報，讓您快速掌握流行資訊",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "是的，一定要從直播購物袋加入購物車，並於直播期間下單購買直播指定商品，方符合直播下單回饋資格。",
+     "source": "https://www.momoshop.com.tw/edm/cmmedm.jsp?lpn=O6SubGpuIGG&n=1",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "beauty-tools",
+   "zh": "虛擬試妝等美妝工具",
+   "en": "Virtual try-on / beauty tools",
+   "cells": {
+    "watsons": {
+     "value": "yes",
+     "evidence": "一鍵套用最Hot妝感",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "cosmed": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "poya": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    }
+   }
+  },
+  {
+   "id": "digital-flyer",
+   "zh": "線上DM（電子型錄）",
+   "en": "Digital flyer (DM)",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "隨手開啟就能輕鬆逛寶雅，最新的門市資訊、當期DM、好康優惠一手掌握！",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    }
+   }
+  },
+  {
+   "id": "push-notifications",
+   "zh": "推播通知／提醒",
+   "en": "Push notifications / reminders",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "yes",
+     "evidence": "【即時推播】提供最新商品訊息及線上限時優惠，好康活動不錯過",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "poya": {
+     "value": "yes",
+     "evidence": "APP下訂→APP推播通知(若下訂時有填寫E-MAIL會收到通知信件)",
+     "source": "https://www.poya.com.tw/faq/6/",
+     "sourceType": "official-site",
+     "accessed": "2026-12-10"
+    },
+    "oliveyoung": {
+     "value": "yes",
+     "evidence": "Allow OLIVE YOUNG to access your alert settings to receive information about product availability",
+     "source": "https://apps.apple.com/tw/app/id1466755724",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    },
+    "momo": {
+     "value": "yes",
+     "evidence": "限時搶購：每天5檔限時搶、每人限購3組，APP限定搶先提醒",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "sourceType": "app-store-listing",
+     "accessed": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "language-options",
+   "zh": "介面語言選項",
+   "en": "Interface language options",
+   "cells": {
+    "watsons": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "cosmed": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "poya": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "oliveyoung": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    },
+    "momo": {
+     "value": "no-evidence",
+     "evidence": "",
+     "source": "",
+     "sourceType": "",
+     "accessed": ""
+    }
+   }
+  }
+ ]
+}

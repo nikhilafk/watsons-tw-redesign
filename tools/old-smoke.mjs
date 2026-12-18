@@ -1,0 +1,73 @@
+// Smoke test for site/old (file://): pricing rules, typed coupons, order, test hook.
+// Usage: node tools/old-smoke.mjs
+import puppeteer from 'puppeteer-core';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, resolve } from 'node:path';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const url = pathToFileURL(resolve(root, 'site/old/index.html')).href;
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
+const page = await browser.newPage();
+await page.setViewport({ width: 393, height: 852 });
+const errors = [];
+page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+page.on('requestfailed', (r) => errors.push('requestfailed: ' + r.url()));
+await page.goto(url + '?reset=1&task=2&pid=hs-classic-2in1', { waitUntil: 'load' });
+const res = await page.evaluate(() => {
+  const out = []; const ok = (name, cond, got) => out.push((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' -> ' + JSON.stringify(got)));
+  const msgs = []; window.addEventListener('message', (e) => msgs.push(e.data));
+  Old.reset();
+  // 買1送1: ceil(qty/2)
+  Old.addToBag('hs-classic-2in1', null, null, 3); let t = Old.totals();
+  ok('bogo 3 units of 199 = 398', t.subtotal === 398, t.subtotal);
+  Old.clearBag();
+  // 第2件5折: every second unit half
+  Old.addToBag('cerave-moisturizing-cream', null, null, 3); t = Old.totals();
+  ok('second50 3 x 999 = 2498 (round 2497.5)', t.subtotal === Math.round(3 * 999 - 999 * 0.5), t.subtotal);
+  ok('no automatic coupon', t.discount === 0 && t.coupon === null, t.discount);
+  ok('home free over 990', t.shipping === 0, t.shipping);
+  ok('savings uses compareAt', t.savings === 3 * 1150 - t.subtotal, t.savings);
+  Old.clearBag();
+  Old.addToBag('listerine-total-care'); t = Old.totals();
+  ok('home fee 80', t.shipping === 80 && t.total === 149 && t.freeShippingGap === 921, t);
+  ok('pickup fee 0', Old.totals({ delivery: 'pickup' }).shipping === 0);
+  ok('express fee 99', Old.totals({ delivery: 'express' }).shipping === 99);
+  ok('unknown code', Old.applyCoupon('NOPE').ok === false);
+  ok('W12 below min', Old.applyCoupon('w12').ok === false);
+  Old.addToBag('lrp-effaclar-gel');
+  let r = Old.applyCoupon(' w12 '); t = Old.totals();
+  ok('W12 typed -> -50', r.ok && t.discount === 50 && t.total === 69 + 690 - 50 + 80, t);
+  ok('JCDD below 1200', Old.applyCoupon('JCDD').ok === false && Old.state.couponCode === 'W12');
+  Old.addToBag('cerave-daily-lotion');
+  ok('FLASH120 needs express', Old.applyCoupon('FLASH120').ok === false);
+  Old.setDelivery('express');
+  ok('FLASH120 on express', Old.applyCoupon('FLASH120').ok && Old.totals().discount === 120 && Old.totals().shipping === 0, Old.totals());
+  ok('CHONGI80 member only', Old.applyCoupon('CHONGI80').ok === false);
+  Old.signIn({ name: '測試', phone: '0912345678' });
+  ok('CHONGI80 as member', Old.applyCoupon('CHONGI80').ok && Old.totals().discount === 80);
+  Old.signOut();
+  ok('coupon re-validated', Old.totals().discount === 0 && !!Old.totals().couponError, Old.totals().couponError);
+  Old.applyCoupon('JCDD');
+  const o = Old.placeOrder({ recipient: '王小明', phone: '0912345678', address: '台北市', payment: 'card' });
+  ok('order placed', o && o.total === 69 + 690 + 899 - 100 && o.couponCode === 'JCDD' && Old.bagCount() === 0 && Old.order(o.id) === o, o);
+  ok('persisted', JSON.parse(localStorage.getItem('watsons.old.v1')).orders.length === 1);
+  ok('search 適樂膚', Old.search('適樂膚').length === 2, Old.search('適樂膚').length);
+  ok('search cerave lotion', Old.search('CeraVe 保濕乳').length === 1);
+  ok('products filter', Old.products({ cat: 'oral', promo: 'bogo' }).length === 1);
+  ok('task from url', Old.task && Old.task.n === 2 && Old.task.pid === 'hs-classic-2in1', Old.task);
+  ok('wrong pid does not fire', Old.reach('product', { pid: 'nivea-creme' }) === false);
+  ok('store does not fire in task 2', Old.reach('store', { storeId: 'xinyi' }) === false);
+  ok('right pid fires', Old.reach('product', { pid: 'hs-classic-2in1' }) === true);
+  ok('fires once', Old.reach('product', { pid: 'hs-classic-2in1' }) === false);
+  Old.reset();
+  return new Promise((res) => setTimeout(() => {
+    ok('postMessage shape', msgs.length === 1 && msgs[0].type === 'ux-task-done' && msgs[0].version === 'old' && msgs[0].task === 2 && typeof msgs[0].t === 'number', msgs);
+    const links = [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')))];
+    out.push('LINKS ' + links.join(' '));
+    out.push('IMGS broken: ' + [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src).join(','));
+    res(out);
+  }, 300));
+});
+console.log(res.join('\n'));
+console.log(errors.length ? 'ERRORS\n' + errors.join('\n') : 'no console errors');
+await browser.close();

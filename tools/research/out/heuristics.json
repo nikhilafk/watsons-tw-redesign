@@ -1,0 +1,362 @@
+{
+ "method": {
+  "zh": "這是設計團隊在「02 定義」階段自行進行的啟發式評估（專家檢視），對象是台灣屈臣氏現行 App。它不是使用者資料：文中凡提到使用者「得」怎麼做，都是評估者依畫面所做的推論，仍需由易用性測試驗證。依據僅限 docs/reference 內的七張截圖（01-splash.png 至 07-home-lower.png；各 630 × 1400 像素，於 Android 手機、未登入狀態下擷取，狀態列時間為 2:42 至 2:43）。逐張對照 Jakob Nielsen 的十大易用性原則（https://www.nngroup.com/articles/ten-usability-heuristics/），並以四個日常任務檢視：（1）搜尋特定商品、（2）查看或比較價格與優惠、（3）使用折扣購買、（4）尋找門市。嚴重度採用 Nielsen 的量表（https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/）：1 外觀問題、2 輕微、3 嚴重、4 災難性，綜合發生頻率、影響程度與持續性判斷。評估規則：只記錄截圖中看得到的內容，並註明檔名、元素與所在位置；沒有擷取到的畫面與行為（搜尋結果、商品頁、購物袋、結帳、門市查詢、登入後的狀態、點按後的反應、動畫、載入時間）一律不做推斷。數量與比例是直接在截圖像素上量測，比例以狀態列與系統導覽列之間的 App 畫面為基準。只要捲動一次或多點一下就能繞過的問題，最高評為 2；靜態截圖無法證明任務失敗，因此沒有任何一項評為 4。原則 #5（預防錯誤）、#7（使用的彈性與效率）與 #9（協助使用者從錯誤中復原）因為截圖中沒有輸入表單、錯誤狀態或互動過程而無法評估；#10 列在優點中。01-splash.png 沒有列出問題（靜態截圖看不出它停留多久）；03-categories.png 中的「Copied」提示訊息無法從截圖判斷是來自 App 還是擷取用的手機，故不列入。問題編號依嚴重度由高到低、再依截圖順序排列。限制：本評估是由 AI 助理協助起草的單次檢視，並非 NN/g 建議的三到五位評估者各自獨立評估（https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/），團隊成員應逐項對照截圖複核，嚴重度請視為暫定。",
+  "en": "Heuristic evaluation (expert review) of the current Watsons Taiwan app, carried out for the design team in stage 02 Define. It is the team's own analysis, not user data: every statement about what a shopper 'would have to' do is the evaluator's prediction from the screen and still has to be confirmed in the usability test. Evidence is limited to the seven screenshots in docs/reference (01-splash.png to 07-home-lower.png; 630 × 1400 px each, taken on an Android phone in a logged-out state, status bar reading 2:42 to 2:43). Each screen was checked against Jakob Nielsen's 10 usability heuristics (https://www.nngroup.com/articles/ten-usability-heuristics/) for four everyday tasks: (1) search for a specific product, (2) check or compare a price or offer, (3) buy something using a discount, (4) find a store. Severity follows Nielsen's scale (https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/): 1 cosmetic, 2 minor, 3 major, 4 catastrophe, weighing frequency, impact and persistence. Rules applied: only what is visible is reported, with the file, the element and its position; nothing is inferred about screens or behaviour that were not captured (search results, product page, bag, checkout, store locator, logged-in state, responses to taps, animation, loading time). Counts and proportions were measured on the screenshot pixels; proportions refer to the app area between the status bar and the system navigation bar. A problem that one scroll or one extra tap works around is rated 2 at most, and no finding is rated 4 because a still image cannot show a task failing. Heuristics #5 (error prevention), #7 (flexibility and efficiency of use) and #9 (recovering from errors) could not be assessed because the stills show no input form, error state or interaction; #10 appears under strengths. 01-splash.png produced no finding (a still cannot show how long it stays on screen), and the 'Copied' toast visible in 03-categories.png was left out because the screenshot does not show whether it comes from the app or from the capturing phone. Finding ids run from the highest severity to the lowest, then in screenshot order. Limitation: this is a single review pass drafted with an AI assistant, not the three to five independent evaluators NN/g recommends (https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/), so team members should re-check every finding against its screenshot and treat the severities as provisional."
+ },
+ "findings": [
+  {
+   "id": "H01",
+   "screenshot": "02-home-top.png",
+   "element": {
+    "zh": "首頁第一屏：頂部標頭下方的主視覺輪播（畫面上方三分之一），以及其下一路堆疊到底部導覽列的各個區塊",
+    "en": "Home, first screen: the hero carousel under the header (upper third of the screen) and the modules stacked below it down to the tab bar"
+   },
+   "heuristic": {
+    "zh": "#8 美感與極簡設計",
+    "en": "#8 Aesthetic and minimalist design"
+   },
+   "observation": {
+    "zh": "頂部標頭以下，第一屏依序堆疊五個區塊：主視覺輪播（約佔 App 畫面 21%），目前顯示的是品牌問候圖「Welcome to Watsons」加員工合照，沒有商品、價格，也沒有可點按的行動按鈕；一排五個活動與服務捷徑（「買1送1」、「重磅新品」、「寵i會員價」等）；「探索全新APP」功能捷徑列；公告列；以及「折價神券專區」。不往下捲動，畫面上看不到任何商品或商品價格。主視覺輪播的指示點顯示共有 21 張，兩排圖示捷徑也各有第二頁。把三張首頁截圖（本張、06-home-mid.png、07-home-lower.png）合起來看，共有七個分頁式輪播，頁數分別是 21、2、2、3、6、9、9，每個一次只露出一頁，52 頁當中有 45 頁不在畫面上。另有四排內容延伸到螢幕右緣之外（折價神券專區、「千萬別錯過」、「TOP10 熱門HOT搜」、「因為你看過」）。",
+    "en": "Below the header the first screen stacks five modules: a hero carousel (about 21% of the app area) whose visible slide is a brand greeting, 'Welcome to Watsons', with a staff photo and no product, price or action button; a row of five campaign and service shortcuts ('買1送1', '重磅新品', '寵i會員價' and others); the '探索全新APP' row of utilities; an announcement bar; and the coupon zone '折價神券專區'. No product and no product price is visible before scrolling. The hero's indicator shows 21 slides and both icon rows have a second page. Across the three home captures (this one, 06-home-mid.png and 07-home-lower.png) there are seven paged carousels with 21, 2, 2, 3, 6, 9 and 9 pages, each showing one page at a time, so 45 of 52 pages are out of sight. Four more rows run off the right edge of the screen (the coupon zone, '千萬別錯過', 'TOP10 熱門HOT搜' and '因為你看過')."
+   },
+   "why": {
+    "zh": "原則 #8 提醒：無關或很少用到的資訊，會和使用者真正要找的資訊互相競爭，讓後者更不容易被看見。在這個每次開啟都會先看到的畫面上，最大的一塊版面沒有任何與任務相關的資訊，首頁多數內容又被切成一次只露一頁的小輪播。評估判斷：想確認今天有哪些優惠或某件商品多少錢（任務 2）的使用者，得捲過至少三個螢幕、逐一滑動每個輪播，才能確定沒有漏看；要找特定商品（任務 1），這一屏能用的只有標頭上的小搜尋圖示、分類標籤與底部的「分類」分頁，內容區本身幫不上忙。因為這是每次使用的起點，多出來的捲動與滑動每次都會重複發生，故評為嚴重。",
+    "en": "Heuristic #8 warns that information which is irrelevant or rarely needed competes with what people came for and makes it harder to see. On this entry screen the largest block carries no task information, and most of the home page is cut into small carousels that reveal one page at a time. A shopper who wants to check today's offers or a price (task 2) would have to scroll through at least three screens and swipe each carousel to be sure nothing was missed, and for a specific product (task 1) this screen offers the small search icon, the chips in the header and the '分類' tab, but nothing in its content area. Rated major because it is the first screen of every session and the extra scrolling and swiping recur on every visit."
+   },
+   "severity": 3,
+   "tasks": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "H02",
+   "screenshot": "06-home-mid.png",
+   "element": {
+    "zh": "畫面中段、餐飲橫幅下方的兩張折扣碼橫幅：「結帳輸入 W12」（粉紅色）與「結帳輸入 JCDD」（藍色）",
+    "en": "Two discount-code banners in the middle of the screen, under the dining banner: '結帳輸入 W12' (pink) and '結帳輸入 JCDD' (blue)"
+   },
+   "heuristic": {
+    "zh": "#6 辨識而非回想",
+    "en": "#6 Recognition rather than recall"
+   },
+   "observation": {
+    "zh": "兩張橫幅都要求使用者在結帳時自行輸入代碼：「W12」滿 $500 現折 $50、「JCDD」滿 $1200 現折 $100。橫幅上看不到複製或直接套用的按鈕。兩張橫幅本身又各是一個輪播：指示點顯示第一個有 6 頁、第二個有 9 頁，一次只露出一頁，其餘 13 頁不滑動就看不到。使用條件「(數量有限.用完為止)」是橫幅上最小的字，在這張截圖中字高約 10 像素（商品名稱約 17 像素），也沒有標示剩餘數量或截止日期。",
+    "en": "Each banner tells the shopper to type a code at checkout: 'W12' for $50 off $500 and 'JCDD' for $100 off $1,200. Neither banner shows a copy or apply control. Each banner is itself a carousel: the indicators show 6 pages for the first and 9 for the second, one page visible at a time, so 13 further pages cannot be seen without swiping. The condition '(數量有限.用完為止)' (limited quantity, while stocks last) is the smallest text on the banner, about 10 px tall in a capture where product names are about 17 px, and no remaining quantity or end date is shown."
+   },
+   "why": {
+    "zh": "原則 #6：不應讓使用者把資訊從介面的一處記到另一處。依橫幅自己的說明，使用者得在首頁把代碼背下來或抄下來，到後面的步驟再輸入一次；想比較各組代碼，還得先滑完兩個輪播。橫幅寫明數量有限卻沒有任何狀態資訊，使用者在這裡無從得知代碼是否還能用。這正好落在任務 3 的必經路徑上，而且唯一的因應方式是背下或抄下代碼，故評為嚴重。結帳畫面沒有被擷取，因此對代碼輸入欄本身不做任何判斷。",
+    "en": "Heuristic #6: people should not have to carry information from one part of the interface to another. By the banner's own instruction the shopper has to memorise or note down a code on the home page and reproduce it at a later step, and to compare codes they would first have to page through two carousels. The banner says supply is limited but gives no status, so from here a shopper cannot tell whether a code still works. Rated major because it lies on the direct path of task 3 and the only workaround is to memorise or write the code down. The checkout was not captured, so nothing is claimed about the code field itself."
+   },
+   "severity": 3,
+   "tasks": [
+    3
+   ]
+  },
+  {
+   "id": "H03",
+   "screenshot": "07-home-lower.png",
+   "element": {
+    "zh": "畫面中上方標示「1/9」的銀行刷卡優惠輪播，與下半部的「換購2折起」、「超值組合」、「箱購最划算」圖卡；並與 02 的折價神券專區、06 的折扣碼橫幅合併檢視",
+    "en": "Bank-card offer carousel in the upper middle of the screen (marked '1/9') and the deal tiles '換購2折起', '超值組合' and '箱購最划算' in the lower half, read together with the coupon zone in 02 and the code banners in 06"
+   },
+   "heuristic": {
+    "zh": "#4 一致性與標準",
+    "en": "#4 Consistency and standards"
+   },
+   "observation": {
+    "zh": "在三張首頁截圖中，「可以少付一點」至少以八種名稱、四種機制出現：要先領取的折價券（折價神券專區，「全站滿$1200現折$120」，見 02-home-top.png）；結帳時自行輸入的代碼（「JCDD」滿 $1200 現折 $100，見 06-home-mid.png）；綁定付款卡片、以點數或百分比回饋的刷卡優惠（本張截圖是一個共九頁的輪播，看得到的卡片寫著「刷國泰世華卡滿$888(折扣後)送3萬寵i點」、「5.3%回饋」並附條件「(需先領取CUBE App回饋券)」等；06 中看得到的每張商品卡上也都有同類標籤）；以及名為「買1送1」、「寵i會員價」、「換購2折起」、「超值組合」、「箱購最划算」的活動類型。門檻各不相同（$500、$888、$1000、$1200），其中兩項同樣是滿 $1200，機制與金額卻不同。在所有截圖中，都看不到哪幾項可以用在同一件商品或同一筆訂單上，也看不到能否併用。",
+    "en": "Across the three home captures, the home page presents ways to pay less under at least eight names and four mechanics: coupons that must be claimed first in '折價神券專區' ('全站滿$1200現折$120', 02-home-top.png); codes to type at checkout ('JCDD', $100 off $1,200, 06-home-mid.png); rewards tied to a payment card and paid in points or percent (on this screen a nine-page carousel whose visible cards read, for example, '刷國泰世華卡滿$888(折扣後)送3萬寵i點' and '5.3%回饋' with the condition '(需先領取CUBE App回饋券)'; the same kind of tag sits on every visible product card in 06); and deal types named '買1送1', '寵i會員價', '換購2折起', '超值組合' and '箱購最划算'. The thresholds differ ($500, $888, $1,000, $1,200), and two offers share the $1,200 threshold but differ in mechanism and amount. None of the captured screens shows which of these apply to one product or one order, or whether they can be combined."
+   },
+   "why": {
+    "zh": "原則 #4：不應讓使用者去猜不同的用詞或情境是不是同一回事。這裡同一件事（少付一點）被寫成現折、送寵i點、回饋、換購、組合、箱購，各有各的規則，也各在不同位置。評估判斷：想比較價格（任務 2）或想用到最划算折扣（任務 3）的使用者，得從至少三個螢幕蒐集規則再自己計算。這直接影響任務 2 與任務 3 的核心，而且在這些畫面上看不到任何彙整或替代做法，故評為嚴重。優惠在購物袋或結帳時如何套用並沒有被擷取，不在評估範圍內。",
+    "en": "Heuristic #4: people should not have to wonder whether different words or situations mean the same thing. Here one idea, paying less, is worded as 現折, 送寵i點, 回饋, 換購, 組合 and 箱購, each with its own rule and each in a different place. A shopper comparing a price (task 2) or trying to use the best discount (task 3) would have to gather the rules from at least three screens and do the arithmetic alone. Rated major: it touches the core of tasks 2 and 3, and no summary or workaround is visible on these screens. How offers are applied in the bag or at checkout was not captured and is not judged."
+   },
+   "severity": 3,
+   "tasks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "H04",
+   "screenshot": "02-home-top.png",
+   "element": {
+    "zh": "頂部標頭右側的搜尋圖示，緊鄰「閃電送 1小時」膠囊按鈕的左邊",
+    "en": "Search icon in the header, top right, immediately left of the '閃電送 1小時' pill"
+   },
+   "heuristic": {
+    "zh": "#6 辨識而非回想",
+    "en": "#6 Recognition rather than recall"
+   },
+   "observation": {
+    "zh": "首頁的搜尋入口只是一個線條放大鏡圖示，在 630 像素寬的截圖中約 32 像素寬，沒有輸入框，也沒有提示文字；旁邊的促銷膠囊按鈕約 152 像素寬、色彩鮮豔，寬度將近圖示的五倍。搜尋入口在各分頁的樣子也不一致：03-categories.png 是整排寬的搜尋框，但框內只有放大鏡、吉祥物圖案和相機圖示，沒有提示文字；04-discover.png 與 05-member-center.png 在截圖範圍內看不到任何搜尋入口。",
+    "en": "Search on the home page is an outline magnifier about 32 px wide in a 630 px wide capture, with no field and no hint text. The promotional pill beside it is about 152 px wide and multi-coloured, nearly five times the icon's width. The entry point also changes from tab to tab: 03-categories.png has a full-width search field, but it holds only a magnifier, a mascot image and a camera icon, with no hint text; 04-discover.png and 05-member-center.png show no search entry on the captured part of the screen."
+   },
+   "why": {
+    "zh": "原則 #6 要求把可用的動作直接呈現出來，不要讓使用者靠記憶去找。搜尋是找到特定商品最直接的路（任務 1），但在首頁它只是一個細線圖示，旁邊是大上許多的彩色促銷按鈕；在分類頁，看不出可以輸入什麼、相機圖示又是做什麼用的；在擷取到的四個分頁當中，有兩個得靠使用者自己記得搜尋在別的分頁。評為輕微：放大鏡是大家熟悉的符號，位置也在常見的右上角，而且在已經往下捲動的 06、07 截圖中，同一個標頭與搜尋圖示仍在畫面上。",
+    "en": "Heuristic #6 asks that actions be visible so people do not have to remember where things are. Search is the direct route to a specific product (task 1), yet on Home it is a thin outline icon next to a far larger, multi-coloured promotion; on Categories nothing says what can be typed or what the camera does; and on two of the four captured tabs a shopper would have to remember that search lives on another tab. Rated minor: the magnifier is a familiar symbol in a familiar corner, and the same header, with the icon, is still on screen in the scrolled captures 06 and 07."
+   },
+   "severity": 2,
+   "tasks": [
+    1
+   ]
+  },
+  {
+   "id": "H05",
+   "screenshot": "02-home-top.png",
+   "element": {
+    "zh": "頂部標頭第二列的標籤列（「買1送1｜日用品/食品｜保健｜護膚/醫美｜網路限定」）",
+    "en": "Chip strip in the second row of the header ('買1送1 | 日用品/食品 | 保健 | 護膚/醫美 | 網路限定')"
+   },
+   "heuristic": {
+    "zh": "#1 系統狀態的能見度",
+    "en": "#1 Visibility of system status"
+   },
+   "observation": {
+    "zh": "第一個標籤「買1送1」是填色的漸層膠囊配深色字，其餘標籤只是白色文字，三張首頁截圖（02、06、07）都一樣。App 在「千萬別錯過」（06-home-mid.png）也用了同樣的手法：第一個標籤「必買推薦」是填色膠囊、其餘是灰色，下方顯示的正是有名次的推薦商品，因此在那裡填色讀起來就是「目前選取」。但在標頭下方，內容是一般的首頁（品牌橫幅、功能捷徑、折價券、銀行優惠），並不是買一送一的商品列表。",
+    "en": "The first chip, '買1送1', sits in a filled gradient pill with dark text while the other chips are plain white text, in all three home captures (02, 06, 07). The app uses a filled pill in the same way in '千萬別錯過' (06-home-mid.png): the first chip, '必買推薦', is filled, the others are grey, and the products shown beneath are a ranked list of recommendations, so there the fill reads as 'selected'. Under the header, however, the content is the general home feed (brand banner, utilities, coupons, bank offers), not a buy-one-get-one list."
+   },
+   "why": {
+    "zh": "原則 #1：介面應清楚呈現目前的狀態。依 App 自己的慣例，這一列在說「你現在在買1送1」，頁面內容卻不是，因此這個醒目樣式可能被解讀成已選取的分頁，也可能只是被強調的促銷連結，從截圖無法分辨是哪一種。評估判斷：想從這裡走到某個分類（任務 1），或想弄清楚眼前是哪一類優惠（任務 2）的使用者，會收到互相矛盾的位置訊號。評為輕微：只要讀了頁面內容，其實不難看出這是一般首頁。",
+    "en": "Heuristic #1: the interface should show its current state clearly. By the app's own convention the strip says 'you are in 買1送1', but the page says otherwise, so the highlight could be read either as a selected tab or as a promoted link; the screenshots cannot tell which. A shopper heading for a category (task 1) or judging which offers are being shown (task 2) gets a mixed signal about where they are. Rated minor: the page content itself is unambiguous once read."
+   },
+   "severity": 2,
+   "tasks": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "H06",
+   "screenshot": "03-categories.png",
+   "element": {
+    "zh": "分類頁右側內容區的上半部：「ONLY AT W」橫幅、「熱門品牌」的品牌標誌，以及黑色按鈕「前往 屈臣氏獨家 頁面」",
+    "en": "Upper half of the right-hand pane on the Categories tab: the 'ONLY AT W' banner, the '熱門品牌' logos and the black button '前往 屈臣氏獨家 頁面'"
+   },
+   "heuristic": {
+    "zh": "#8 美感與極簡設計",
+    "en": "#8 Aesthetic and minimalist design"
+   },
+   "observation": {
+    "zh": "在這張截圖中，左側欄第一項「屈臣氏獨家」是選取狀態，右側內容區最上方依序是促銷橫幅、四個品牌標誌，以及一顆整排寬、寫著「前往 屈臣氏獨家 頁面」的黑色按鈕。第一組商品類型（「臉部保養」：吸油面紙、化妝水、精華液等）要到 App 畫面大約一半的高度才開始，完整看得到的子分類只有六個。",
+    "en": "In this capture '屈臣氏獨家' (Watsons exclusives), the first item of the left rail, is selected, and the right pane starts with a promotional banner, four brand logos and a full-width black button labelled '前往 屈臣氏獨家 頁面' (go to the exclusives page). The first grid of product types ('臉部保養': 吸油面紙, 化妝水, 精華液 and so on) begins about halfway down the app area, and only six sub-categories are fully visible."
+   },
+   "why": {
+    "zh": "原則 #8：與任務無關的內容會擠掉與任務有關的內容。獨家品牌促銷既是左側欄的第一項，也是右側內容區的第一塊內容，因此打開分類頁想找某種商品類型（任務 1）的使用者，會先碰到促銷才看到分類；在這張截圖中，真正要找的分類內容只分到畫面下半部。評為輕微：左側欄的「臉部保養」、「化妝品」、「醫美」、「保健」、「美體美髮」同時看得到，第一組商品類型也已經出現在促銷區塊下方。",
+    "en": "Heuristic #8: content that is not needed for the task takes space from content that is. The exclusive-brand promotion is both the first item in the rail and the first content in the pane, so someone who opens Categories to find a product type (task 1) reaches promotion before categories; in this capture the category content they came for gets the lower half of the screen. Rated minor: the rail entries '臉部保養', '化妝品', '醫美', '保健' and '美體美髮' are visible at the same time, and the first product-type grid is already on screen below the promotion."
+   },
+   "severity": 2,
+   "tasks": [
+    1
+   ]
+  },
+  {
+   "id": "H07",
+   "screenshot": "04-discover.png",
+   "element": {
+    "zh": "「WATSLive」區塊，從捷徑列下方一路延伸到底部導覽列（畫面下方約五分之三）",
+    "en": "'WATSLive' block, from just below the shortcut row down to the tab bar (the lower three fifths of the screen)"
+   },
+   "heuristic": {
+    "zh": "#1 系統狀態的能見度",
+    "en": "#1 Visibility of system status"
+   },
+   "observation": {
+    "zh": "這個區塊約佔 App 畫面的 62%。裡面有一排四個圓形項目：「最新」（有外圈、文字較深，看起來是選取狀態）、第二個同樣用擴音器圖示的「最新」、被截斷的「Watsons Taiwan M…」與「探索更多」；下方只有一張淡色的佔位圖卡，上面是攝影機圖示與「探索更多 ›」，區塊其餘部分是空白的漸層底色。畫面上沒有任何文字說明直播是載入中、尚未開始，還是目前沒有內容。",
+    "en": "The block takes about 62% of the app area. Inside it are a row of four circles, '最新' (with a ring and a darker label, which reads as selected), a second '最新' with the same megaphone icon, 'Watsons Taiwan M…' (truncated) and '探索更多', and below them a single pale placeholder tile with a camera icon and '探索更多 ›'. The rest of the block is an empty gradient. No text says whether live streams are loading, not yet started or simply not available."
+   },
+   "why": {
+    "zh": "原則 #1：介面應讓使用者隨時知道目前的狀況。五個主要分頁之一當中最大的元素，既沒有內容，也沒有說明為什麼沒有內容；相鄰的兩個項目名稱與圖示又完全相同，畫面無法說明自己的狀態。它不會妨礙四個任務中的任何一個，所以 tasks 欄位留空；列出它，是因為它決定了使用者進入「發現」分頁時最先看到什麼。評為輕微。靜態截圖無法排除內容在稍後才出現的可能。",
+    "en": "Heuristic #1: the interface should keep people informed about what is going on. The largest element on one of the five main tabs shows neither content nor a reason for its absence, and two adjacent items carry the same name and icon, so the screen does not explain its own state. It does not block any of the four tasks, which is why 'tasks' is empty; it is recorded because it decides what a visitor to the Discover tab sees first. Rated minor. A still cannot rule out that content appeared a moment later."
+   },
+   "severity": 2,
+   "tasks": []
+  },
+  {
+   "id": "H08",
+   "screenshot": "04-discover.png",
+   "element": {
+    "zh": "主視覺圖下方白色捷徑列的第六個圖示「查詢門市」，位於螢幕右緣",
+    "en": "'查詢門市' (store finder) shortcut, sixth icon in the white shortcut row under the hero image, at the right edge of the screen"
+   },
+   "heuristic": {
+    "zh": "#4 一致性與標準",
+    "en": "#4 Consistency and standards"
+   },
+   "observation": {
+    "zh": "在這個畫面上，門市查詢是最後一個看得到的捷徑，圖示與文字都被卡片邊緣切掉（只看到「查詢門」和最後一個字的一部分）；同一排的第二個捷徑則是名稱相近的「門市服務」。同一個功能還出現在另外兩處，每次的圖示與所屬群組名稱都不同：首頁「探索全新APP」卡片的第二個圖示（02-home-top.png，紫到藍綠漸層圓形中的店面圖示），以及會員中心「工具」的第一項（05-member-center.png，線條地圖標記圖示）；在本畫面則是青綠色圓形中帶地圖標記的店面。在所有截圖中，它都不在底部導覽列或頂部標頭上。",
+    "en": "On this screen the store finder is the last visible shortcut, and both its icon and its label are clipped by the edge of the card (only '查詢門' and part of the last character show); the second shortcut in the same row is the similarly named '門市服務'. The same function appears in two other places, each time with a different icon and group name: second icon in the '探索全新APP' card on Home (02-home-top.png, a shop front in a purple-to-teal gradient circle) and first item under '工具' in the member centre (05-member-center.png, an outline map pin). Here it is a shop with a map pin in a teal circle. On none of the captured screens is it in the bottom tab bar or the header."
+   },
+   "why": {
+    "zh": "原則 #4：同一件事不論出現在哪裡，外觀與名稱都應該一致。評估判斷：想找門市（任務 4）的使用者，無法記住單一位置或單一圖示：這個入口放在無法說明其用途的標題底下（「探索全新APP」），每個分頁的圖示都不一樣，在本分頁更有一部分在畫面外，旁邊還有一個名稱近似的項目。評為輕微：首頁第一屏就有這個入口，不必捲動就能點到。門市查詢功能本身並沒有被擷取，不在評估範圍內。",
+    "en": "Heuristic #4: the same thing should look and be named the same wherever it appears. A shopper looking for a store (task 4) cannot learn one place or one symbol for it: the entry sits under a heading that does not describe it ('探索全新APP', explore the all-new app), changes icon from tab to tab, and on this tab is partly off-screen beside a near-synonym. Rated minor: the entry is on the first screen of Home, so it can be reached without scrolling. The store finder itself was not captured and is not judged."
+   },
+   "severity": 2,
+   "tasks": [
+    4
+   ]
+  },
+  {
+   "id": "H09",
+   "screenshot": "06-home-mid.png",
+   "element": {
+    "zh": "浮動的登入提示列「馬上登入，享受全新購物體驗［Go］」（黃色，左下方，緊貼底部導覽列上緣）與浮動的「Top」按鈕（黑色圓形，右下方）",
+    "en": "Floating login prompt '馬上登入，享受全新購物體驗 [Go]' (yellow bar, bottom left, directly above the tab bar) and the floating 'Top' button (black circle, bottom right)"
+   },
+   "heuristic": {
+    "zh": "#3 使用者的控制與自由",
+    "en": "#3 User control and freedom"
+   },
+   "observation": {
+    "zh": "一條略為透明的黃色提示列，寬度約佔螢幕 61%，在三張首頁截圖（02、06、07）中都浮在底部導覽列上方。列上只有一句話和「Go」按鈕，看不到關閉鈕。在本張截圖中，它蓋住「千萬別錯過」前兩項商品的第二行品名與價格（$249、$989 只隱約透出），也壓到第三項價格的開頭；在 02-home-top.png，它蓋住第一張折價券的「領取」字樣和第二張的一半；在 07-home-lower.png 則壓在「換購2折起」圖卡上。右下的黑色「Top」按鈕在本張蓋住第四項商品的品名，在 02 也蓋住第三張折價券的一部分，而 02 顯示的是頁面頂端或接近頂端的位置（主視覺輪播就在標頭正下方），此時「回到頂端」幾乎沒有作用。",
+    "en": "A yellow, slightly see-through bar about 61% of the screen wide floats above the tab bar in all three home captures (02, 06, 07). It holds only the sentence and a 'Go' button; no close control is visible. In this capture it lies over the second name line and the prices of the first two products in '千萬別錯過' ($249 and $989 show through only faintly) and over the start of the third price. In 02-home-top.png it covers the '領取' (claim) label of the first coupon and half of the second; in 07-home-lower.png it lies over the '換購2折起' tile. The black 'Top' button covers the fourth product's name here and part of the third coupon in 02, which shows the page at or near its top (the hero carousel sits directly under the header), where a back-to-top control has little or nothing to do."
+   },
+   "why": {
+    "zh": "原則 #3 要求，對於不是使用者自己選擇的狀態，要提供清楚的離開方式。這條提示只給了「Go」，卻看不到收起來的方法，而且正好壓在任務 2 與任務 3 需要閱讀或點按的東西上：價格與折價券的領取鈕。評為輕微而非嚴重，因為只要捲動畫面，內容就會從提示列底下移開；至於滑動或過一段時間後它是否會消失，靜態截圖看不出來。",
+    "en": "Heuristic #3 asks for a clearly marked way out of states the user did not ask for. The prompt offers 'Go' but shows no way to put it away, and it sits on exactly what tasks 2 and 3 need to read or tap: prices and coupon claim buttons. Rated minor rather than major because scrolling moves the content out from under the bar; whether a swipe or a later moment dismisses it cannot be seen in a still."
+   },
+   "severity": 2,
+   "tasks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "H10",
+   "screenshot": "06-home-mid.png",
+   "element": {
+    "zh": "畫面下方三分之一「千萬別錯過」每張商品卡上的促銷標籤（粉紅色外框，位於商品圖與品名之間）",
+    "en": "Promo tag on each product card in '千萬別錯過' (pink-outlined box between the product photo and the product name, lower third of the screen)"
+   },
+   "heuristic": {
+    "zh": "#8 美感與極簡設計",
+    "en": "#8 Aesthetic and minimalist design"
+   },
+   "observation": {
+    "zh": "看得到的四張商品卡都掛著同一個標籤「刷滙豐卡滿$888送3…」，文字被刪節號截斷，第四張還被螢幕邊緣切掉。標籤講的是信用卡而不是這件商品，回饋內容在卡片上也讀不完整。它是卡片上唯一的優惠標示：往下依序是品名、粉紅色的價格，其中三項價格下方還有一行較小的灰色數字，在這張截圖中被底部導覽列切掉，無法辨讀。",
+    "en": "All four visible cards carry the same tag, '刷滙豐卡滿$888送3…', cut off by an ellipsis; the fourth is also clipped by the screen edge. The tag is about a credit card rather than the product, and its reward cannot be read in full on the card. It is the only offer label on the card: below it come the product name, the price in pink and, under three of the prices, a smaller grey figure that the tab bar cuts off in this capture, so it cannot be read."
+   },
+   "why": {
+    "zh": "原則 #8：對當下決定沒有幫助的資訊，會和有幫助的資訊互相競爭。這個標籤佔了卡片上第一行文字的位置，卻每張都一樣、內容又不完整，既無法幫忙分辨商品，也無法幫忙算出實際要付多少（任務 2、3）；真正有差別的品名與價格反而排在它後面。評為輕微：品名與價格仍然在卡片上。",
+    "en": "Heuristic #8: information that does not help the decision at hand competes with the information that does. The tag takes the first text position on the card, yet it is identical on every card and incomplete, so it cannot help tell products apart or work out what one would actually pay (tasks 2 and 3); the details that do differ, name and price, come after it. Rated minor: name and price are still on the card."
+   },
+   "severity": 2,
+   "tasks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "H11",
+   "screenshot": "07-home-lower.png",
+   "element": {
+    "zh": "畫面最上方、標頭正下方的「TOP10 熱門HOT搜」橫列，以及畫面中段的「因為你看過」橫列",
+    "en": "'TOP10 熱門HOT搜' strip at the top of the screen, directly under the header, and the '因為你看過' row in the middle of the screen"
+   },
+   "heuristic": {
+    "zh": "#6 辨識而非回想",
+    "en": "#6 Recognition rather than recall"
+   },
+   "observation": {
+    "zh": "兩排都只有圖片。看得到的五張 TOP10 圖卡各有名次標記與一張圖片（宣傳圖或商品照），但圖卡下方沒有任何文字說明是哪個搜尋關鍵字、哪件商品或多少錢；僅有的文字都在圖片裡：第 1 至 3 張有品牌名或標語，第 4 張只有色塊上的一小行字，第 5 張則是旁邊沒有任何文字的商品照片。「因為你看過」底下的四張縮圖同樣沒有品名、也沒有價格。",
+    "en": "Both rows show pictures only. Each of the five visible TOP10 tiles has a rank badge and a picture (promotional artwork or a product photo) but no caption giving the search term, product name or price; what text there is sits inside the pictures: brand names or slogans on tiles 1 to 3, only a small label on a colour swatch on tile 4, and tile 5 is a product photo with no text beside it. The four thumbnails under '因為你看過' (because you viewed) likewise have no name and no price."
+   },
+   "why": {
+    "zh": "原則 #6：介面應該把需要的資訊呈現出來，而不是要使用者靠記憶補上。少了品名與價格，使用者只能憑圖片認商品，也無法從這一排得知價格；因此這兩排既無法用來依名稱找到已知的商品（任務 1），也無法一眼比較價格（任務 2）。評為輕微：這兩排屬於輔助性內容，而「千萬別錯過」的商品卡（06-home-mid.png）上是有品名與價格的。",
+    "en": "Heuristic #6: the interface should present the information needed rather than leave people to supply it from memory. Without a name or a price a shopper has to recognise each item from its picture alone and cannot learn what it costs from the row itself, so these rows cannot be used to find a known product by name (task 1) or to compare prices at a glance (task 2). Rated minor: these are secondary rows, and the product cards in '千萬別錯過' (06-home-mid.png) do carry a name and a price."
+   },
+   "severity": 2,
+   "tasks": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "H12",
+   "screenshot": "02-home-top.png",
+   "element": {
+    "zh": "底部導覽列最右邊的第五個分頁（本張截圖標示為「我的帳號」），以及選取中分頁的標示方式",
+    "en": "Bottom tab bar: the fifth tab at the far right (labelled '我的帳號' in this capture) and the way the selected tab is marked"
+   },
+   "heuristic": {
+    "zh": "#4 一致性與標準",
+    "en": "#4 Consistency and standards"
+   },
+   "observation": {
+    "zh": "第五個分頁在本張截圖寫的是「我的帳號」，在其餘五張有導覽列的截圖（03 至 07）則是「會員中心」，其中 06 與 07 和本張同樣是首頁。選取中分頁的標示方式也不一致：首頁是把線條「w」換成青綠色的品牌標誌，分類、發現、會員中心則是在線條圖示後方加上粉紅色色塊；文字標籤不論是否選取，看起來都一樣。在 03-categories.png 中，未選取的「發現」圖示是填滿的紫粉色徽章，比標示選取中「分類」的色塊還要鮮豔。",
+    "en": "The fifth tab reads '我的帳號' in this capture and '會員中心' in the other five captures that show the tab bar (03 to 07), including 06 and 07, which show the same Home tab. The selected tab is also marked in different ways: on Home the outline 'w' is replaced by the teal brand logo, while on Categories, Discover and Member centre a pink tint appears behind the outline icon; the label text looks the same whether selected or not. In 03-categories.png the unselected '發現' icon is drawn as a filled purple-pink badge, more saturated than the tint that marks the selected '分類' tab."
+   },
+   "why": {
+    "zh": "原則 #4：同一個目的地應該只有一個名稱，同一種狀態應該只有一種樣子。改了名稱的這個分頁，正是電子錢包（任務 3）和其中一個門市查詢入口（任務 4）所在的地方（見 05-member-center.png）。評為外觀問題：五個分頁在每張截圖中的順序、圖示形狀與位置都相同，要找到它仍然很容易。靜態截圖看不出 03 中那個彩色的「發現」圖示是不是動畫的其中一格。",
+    "en": "Heuristic #4: one destination should keep one name, and one state should have one look. The tab that changes name is the one that holds the e-wallet (task 3) and one of the store-finder entries (task 4), as 05-member-center.png shows. Rated cosmetic: the five tabs keep their order, icon shapes and positions in every capture, so the tab is still easy to find. A still cannot show whether the coloured '發現' icon in 03 is one frame of an animation."
+   },
+   "severity": 1,
+   "tasks": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "H13",
+   "screenshot": "03-categories.png",
+   "element": {
+    "zh": "右側內容區中段「臉部保養」卡片右上角的連結「查看所有搜尋結果 ›」，以及「熱門品牌」右側的「重新整理」",
+    "en": "Link '查看所有搜尋結果 ›' at the top right of the '臉部保養' card in the middle of the right pane, and the '重新整理' control to the right of '熱門品牌'"
+   },
+   "heuristic": {
+    "zh": "#2 系統與真實世界相符",
+    "en": "#2 Match between the system and the real world"
+   },
+   "observation": {
+    "zh": "「臉部保養」卡片標題列上的連結寫的是「查看所有搜尋結果」，但使用者此時是在瀏覽分類，並沒有進行搜尋。「熱門品牌」旁有一個帶環狀箭頭圖示的「重新整理」，畫面上看不出重新整理的對象是什麼。",
+    "en": "The link in the header of the '臉部保養' card is labelled '查看所有搜尋結果' (see all search results), although the shopper is browsing categories and has not searched. Next to '熱門品牌' a control with a circular-arrow icon is labelled '重新整理' (refresh); the screen does not say what would be refreshed."
+   },
+   "why": {
+    "zh": "原則 #2：應使用使用者熟悉的詞彙與概念，而不是系統的語言。「搜尋結果」描述的是系統怎麼產生這份清單，而不是使用者想要的東西（所有臉部保養商品）；「重新整理」則是系統動作，在這裡會產生什麼效果並不清楚。評為外觀問題：連結的位置與箭頭仍然暗示「看更多」，不太可能讓任務 1 卡住。",
+    "en": "Heuristic #2: use the words and concepts of the user's world rather than the system's. 'Search results' describes how the system produces the list, not what the shopper asked for (all face-care products), and 'refresh' is a system action whose effect here is unclear. Rated cosmetic: the position and chevron of the link still suggest 'see more', so it is unlikely to stop task 1."
+   },
+   "severity": 1,
+   "tasks": [
+    1
+   ]
+  }
+ ],
+ "strengths": [
+  {
+   "screenshot": "02-home-top.png",
+   "observation": {
+    "zh": "首頁第一屏就已經有四個任務的入口：標頭上的搜尋圖示與分類標籤（三張不同捲動位置的首頁截圖 02、06、07 都看得到同一個標頭）、附文字標籤的「查詢門市」與「電子錢包」圖示，以及附有「看全部」連結的「折價神券專區」。每個捷徑都是圖示加文字，底部五個分頁在所有截圖中的順序與位置也都相同（#6 辨識而非回想、#4 一致性與標準）。",
+    "en": "The first home screen already offers an entry point for each of the four tasks: a search icon and category chips in the header (the same header is present at all three scroll positions captured: 02, 06, 07), labelled icons for '查詢門市' (store finder) and '電子錢包' (e-wallet), and the coupon zone '折價神券專區' with a '看全部' (see all) link. Every shortcut pairs an icon with a text label, and the five-tab bar keeps the same order and position in every capture (#6 Recognition rather than recall, #4 Consistency and standards)."
+   }
+  },
+  {
+   "screenshot": "03-categories.png",
+   "observation": {
+    "zh": "依分類瀏覽的畫面清楚易讀：左側欄以白話的分類名稱（「臉部保養」、「化妝品」、「醫美」、「保健」、「美體美髮」）搭配圖示排列，右側以商品照片加簡短名稱呈現子分類（「吸油面紙」、「化妝水」、「精華液」、「護唇膏」），上方有「分類／品牌」切換可以改用品牌瀏覽，畫面頂端還有整排寬的搜尋框（#2 系統與真實世界相符、#6 辨識而非回想）。",
+    "en": "Browsing by category is easy to read: a left rail lists categories in plain words ('臉部保養', '化妝品', '醫美', '保健', '美體美髮') with an icon each, the right pane shows sub-categories as a product photo plus a short name ('吸油面紙', '化妝水', '精華液', '護唇膏'), a '分類 / 品牌' switch offers browsing by brand, and a full-width search field sits at the top of the screen (#2 Match between the system and the real world, #6 Recognition rather than recall)."
+   }
+  },
+  {
+   "screenshot": "05-member-center.png",
+   "observation": {
+    "zh": "會員中心版面清爽、分組明確：三張有標題的卡片（「我的電子錢包」、「工具」、「更多」），每個項目都有圖示與文字；折價券與電子票券集中在電子錢包底下；求助入口一眼就看得到（「線上客服」、「常見問題」、「聯繫我們」）。對未登入的使用者，一顆高對比的「登入/註冊」按鈕清楚說明下一步，旁邊也寫出好處（「加入會員可享專屬優惠」）（#8 美感與極簡設計、#10 說明與文件）。",
+    "en": "The member centre is calm and clearly grouped: three titled cards ('我的電子錢包', '工具', '更多'), every item with an icon and a text label, coupons and e-vouchers together under the wallet, and help in plain sight ('線上客服', '常見問題', '聯繫我們'). For a logged-out visitor a single high-contrast button, '登入/註冊', states the next step, with the benefit written beside it ('加入會員可享專屬優惠') (#8 Aesthetic and minimalist design, #10 Help and documentation)."
+   }
+  },
+  {
+   "screenshot": "06-home-mid.png",
+   "observation": {
+    "zh": "優惠橫幅用大字和簡單的數字把規則講清楚：「滿$500 現折$50」、「滿$1200 現折$100」一眼就能讀懂；兩種取貨方式也用消費者的說法命名：「1小時 門市快速取貨」與「閃電送 1小時」。商品卡上的售價以粉紅色呈現在品名下方，和其他文字有所區隔（#2 系統與真實世界相符）。",
+    "en": "Offer banners state their rule in plain numbers and large type: '滿$500 現折$50' and '滿$1200 現折$100' can be read at a glance, and the two ways of getting an order are named in the shopper's terms, '1小時 門市快速取貨' (store pick-up in one hour) and '閃電送 1小時' (one-hour delivery). On the product cards the selling price is set apart in pink under the product name (#2 Match between the system and the real world)."
+   }
+  },
+  {
+   "screenshot": "07-home-lower.png",
+   "observation": {
+    "zh": "銀行優惠輪播清楚交代目前位置：右下方有「1/9」頁碼，下一張卡片也從右側露出一角，讓人知道後面還有內容、總共有多少（#1 系統狀態的能見度）。區塊標題右側都用同一個「查看所有 ›」連結（本張的「因為你看過」、06 的「千萬別錯過」）；而「因為你看過」從名稱看是依先前瀏覽過的內容推薦商品，使用者不必全憑記憶重新搜尋（#4 一致性與標準、#6 辨識而非回想）。",
+    "en": "The bank-offer carousel says where the shopper is: a '1/9' counter sits at its lower right and the next card peeks in from the right, so it is clear that there is more and how much (#1 Visibility of system status). Section headers use the same '查看所有 ›' (see all) link in the same place ('因為你看過' here, '千萬別錯過' in 06), and '因為你看過', which by its title is built on what was viewed earlier, saves the shopper from relying on memory and searching again (#4 Consistency and standards, #6 Recognition rather than recall)."
+   }
+  }
+ ]
+}

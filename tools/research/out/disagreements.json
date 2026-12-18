@@ -1,0 +1,275 @@
+{
+ "count": 24,
+ "disagreements": [
+  {
+   "rid": "watsons-ios-02",
+   "coderA": {
+    "delivery-stock": "neg"
+   },
+   "coderB": {
+    "delivery-stock": "neg",
+    "login-checkout-flow": "neg"
+   }
+  },
+  {
+   "rid": "watsons-ios-04",
+   "coderA": {
+    "cancel-return-refund": "neg"
+   },
+   "coderB": {
+    "cancel-return-refund": "neg",
+    "delivery-stock": "neg",
+    "coupon-handling": "neg"
+   }
+  },
+  {
+   "rid": "watsons-ios-05",
+   "coderA": {
+    "interface-design": "pos",
+    "delivery-stock": "neg",
+    "customer-service": "neg"
+   },
+   "coderB": {
+    "interface-design": "pos",
+    "delivery-stock": "neg",
+    "store-experience": "neg",
+    "customer-service": "neg"
+   }
+  },
+  {
+   "rid": "watsons-ios-08",
+   "coderA": {
+    "navigation-search": "pos",
+    "interface-design": "pos",
+    "coupon-handling": "pos",
+    "delivery-stock": "pos"
+   },
+   "coderB": {
+    "navigation-search": "pos",
+    "interface-design": "pos",
+    "login-checkout-flow": "pos",
+    "coupon-handling": "pos",
+    "delivery-stock": "pos"
+   }
+  },
+  {
+   "rid": "watsons-play-04",
+   "coderA": {
+    "performance-stability": "mixed",
+    "interface-design": "pos"
+   },
+   "coderB": {
+    "performance-stability": "neg",
+    "interface-design": "pos"
+   }
+  },
+  {
+   "rid": "watsons-play-07",
+   "coderA": {
+    "performance-stability": "neg"
+   },
+   "coderB": {
+    "other": "neg"
+   }
+  },
+  {
+   "rid": "watsons-play-09",
+   "coderA": {
+    "delivery-stock": "mixed",
+    "price-promo": "pos"
+   },
+   "coderB": {
+    "delivery-stock": "mixed",
+    "price-promo": "mixed"
+   }
+  },
+  {
+   "rid": "watsons-play-13",
+   "coderA": {
+    "login-checkout-flow": "neg"
+   },
+   "coderB": {
+    "login-verification": "neg"
+   }
+  },
+  {
+   "rid": "watsons-play-19",
+   "coderA": {
+    "delivery-stock": "neg",
+    "cancel-return-refund": "neg",
+    "customer-service": "neg"
+   },
+   "coderB": {
+    "delivery-stock": "neg",
+    "cancel-return-refund": "neg",
+    "coupon-handling": "neg",
+    "customer-service": "neg"
+   }
+  },
+  {
+   "rid": "watsons-play-20",
+   "coderA": {
+    "coupon-handling": "neg"
+   },
+   "coderB": {
+    "coupon-handling": "neg",
+    "delivery-stock": "neg"
+   }
+  },
+  {
+   "rid": "cosmed-ios-05",
+   "coderA": {
+    "customer-service": "pos"
+   },
+   "coderB": {
+    "customer-service": "pos",
+    "coupon-handling": "mixed"
+   }
+  },
+  {
+   "rid": "cosmed-ios-06",
+   "coderA": {
+    "price-promo": "pos",
+    "other": "pos"
+   },
+   "coderB": {
+    "other": "pos",
+    "price-promo": "mixed"
+   }
+  },
+  {
+   "rid": "cosmed-play-20",
+   "coderA": {
+    "price-promo": "neg",
+    "product-range-quality": "pos",
+    "store-experience": "pos"
+   },
+   "coderB": {
+    "price-promo": "mixed",
+    "product-range-quality": "pos",
+    "store-experience": "pos"
+   }
+  },
+  {
+   "rid": "poya-ios-01",
+   "coderA": {
+    "coupon-handling": "neg",
+    "customer-service": "neg"
+   },
+   "coderB": {
+    "coupon-handling": "neg",
+    "customer-service": "neg",
+    "cancel-return-refund": "neg"
+   }
+  },
+  {
+   "rid": "poya-ios-05",
+   "coderA": {
+    "account-orders": "neg"
+   },
+   "coderB": {
+    "other": "neg",
+    "account-orders": "neg"
+   }
+  },
+  {
+   "rid": "poya-ios-07",
+   "coderA": {
+    "price-promo": "neg"
+   },
+   "coderB": {
+    "price-promo": "neg",
+    "coupon-handling": "neg",
+    "performance-stability": "neg"
+   }
+  },
+  {
+   "rid": "poya-play-06",
+   "coderA": {
+    "account-orders": "neg"
+   },
+   "coderB": {
+    "price-promo": "neg",
+    "account-orders": "neg"
+   }
+  },
+  {
+   "rid": "poya-play-08",
+   "coderA": {
+    "login-verification": "neg"
+   },
+   "coderB": {
+    "login-verification": "neg",
+    "performance-stability": "neg"
+   }
+  },
+  {
+   "rid": "momo-ios-04",
+   "coderA": {
+    "product-range-quality": "pos",
+    "price-promo": "pos",
+    "delivery-stock": "pos",
+    "customer-service": "pos"
+   },
+   "coderB": {
+    "product-range-quality": "pos",
+    "price-promo": "pos",
+    "delivery-stock": "mixed",
+    "customer-service": "pos"
+   }
+  },
+  {
+   "rid": "momo-ios-05",
+   "coderA": {
+    "navigation-search": "pos"
+   },
+   "coderB": {
+    "navigation-search": "pos",
+    "interface-design": "pos"
+   }
+  },
+  {
+   "rid": "momo-play-05",
+   "coderA": {
+    "account-orders": "neg"
+   },
+   "coderB": {
+    "account-orders": "neg",
+    "cancel-return-refund": "neg"
+   }
+  },
+  {
+   "rid": "momo-play-07",
+   "coderA": {
+    "login-checkout-flow": "neg"
+   },
+   "coderB": {
+    "login-checkout-flow": "neg",
+    "other": "neg"
+   }
+  },
+  {
+   "rid": "momo-play-17",
+   "coderA": {
+    "cancel-return-refund": "pos",
+    "price-promo": "mixed",
+    "product-range-quality": "neg"
+   },
+   "coderB": {
+    "cancel-return-refund": "pos",
+    "price-promo": "neg",
+    "product-range-quality": "neg"
+   }
+  },
+  {
+   "rid": "momo-play-20",
+   "coderA": {
+    "cancel-return-refund": "neg"
+   },
+   "coderB": {
+    "cancel-return-refund": "neg",
+    "delivery-stock": "neg"
+   }
+  }
+ ]
+}

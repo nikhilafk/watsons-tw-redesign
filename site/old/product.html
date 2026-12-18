@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>商品資訊｜屈臣氏 — 舊版介面重現（非官方學術專題）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/old.css">
+<link rel="stylesheet" href="assets/browse.css">
+</head>
+<body>
+<!-- 非官方學術專題：舊版介面重現，僅供易用性測試 · Unofficial academic recreation for usability testing -->
+
+<div class="o-app br-fill">
+  <header data-old-header="page" data-title="商品資訊" data-actions="search bag"></header>
+  <main class="o-main br-pdp" id="pdp"></main>
+  <nav data-old-tabbar="none"></nav>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/old.js"></script>
+<script src="assets/browse.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = Old.data, esc = Old.esc, fmt = Old.fmt, B = window.Browse;
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('pdp');
+  var pid = Old.qs('id') || '';
+  var p = Old.product(pid);
+
+  if (!p) {
+    root.classList.remove('br-pdp');
+    root.innerHTML = '<div class="o-empty"><p>找不到這項商品</p><p style="margin-top:6px;font-size:12.5px">商品可能已下架，或連結有誤。</p>' +
+      '<a class="o-btn o-btn--outline" href="list.html">查看全部商品</a></div><footer class="o-footer">' + esc(Old.DISCLAIMER) + '</footer>';
+    return;
+  }
+
+  var brand = Old.brand(p.brandId), cat = Old.category(p.category);
+  var sizeId = p.sizes[0].id;
+  var shadeId = p.shades.length ? p.shades[0].id : null;
+  var qty = 1;
+  var MAX_QTY = 10;
+  function size() { return p.sizes.filter(function (s) { return s.id === sizeId; })[0] || p.sizes[0]; }
+  function shade() { return p.shades.filter(function (s) { return s.id === shadeId; })[0] || null; }
+
+  document.title = p.name + '｜屈臣氏 — 舊版介面重現（非官方學術專題）';
+
+  // ——— static blocks ———
+  var pics = p.gallery && p.gallery.length ? p.gallery : [p.image];
+  var gallery =
+    '<div class="br-gallery"><div class="br-gallery__track" id="g-track">' + pics.map(function (src, i) {
+      return '<div class="br-gallery__slide"><img src="' + esc(src) + '" alt="' + (i === 0 ? esc(p.name) : '') + '"></div>';
+    }).join('') + '</div>' + (pics.length > 1 ? '<span class="br-gallery__count" id="g-count">1/' + pics.length + '</span>' : '') + '</div>';
+
+  var labels = Old.promoLabels(p);
+  var info =
+    '<section class="o-panel">' +
+      (labels.length ? '<div class="br-pdp__tags">' + labels.map(function (l) { return '<span class="br-pdp__tag">' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
+      (brand ? '<a class="br-pdp__brand" href="' + B.listUrl({ brand: brand.id }) + '">' + esc(brand.name) + Old.icon('chevron') + '</a>' : '') +
+      '<h1 class="br-pdp__name" id="p-name"></h1>' +
+      '<div class="br-pdp__pricerow"><span class="o-price o-price--lg" id="p-price"></span><span class="o-price-was" id="p-was"></span>' +
+      '<button type="button" class="br-pdp__wish" id="p-wish" aria-pressed="false">' + Old.icon('heart') + '<span id="p-wish-label">收藏</span></button></div>' +
+    '</section>';
+
+  // Promotion terms, written out as text (the shopper works out the price; nothing is computed here).
+  var ORDER = ['bogo', 'second50', 'gift', 'points', 'new', 'online', 'express'];
+  var promoRows = ORDER.filter(function (k) { return p.promos.indexOf(k) >= 0; }).map(function (k) {
+    var c = B.campaignFor(k), label = D.promoLabel[k];
+    var head = c ? c.title + '｜' + c.headline : label;
+    var terms = c ? c.rules.join('；') : '';
+    return '<a class="br-promo" href="' + B.listUrl({ promo: k }) + '">' +
+      '<span class="o-badge' + (k === 'express' ? ' o-badge--teal' : '') + '">' + esc(label) + '</span>' +
+      '<span class="br-promo__txt"><b>' + esc(head) + '</b>' +
+      (c ? '<span>活動期間：' + esc(c.period) + '</span>' : '') +
+      (terms ? '<span>' + esc(terms) + '</span>' : '') + '</span>' +
+      '<span class="br-chev">' + Old.icon('chevron') + '</span></a>';
+  }).join('');
+  var promos = promoRows ? '<div class="o-gap"></div><section class="o-panel" aria-label="促銷活動"><h2 class="o-panel__title">促銷活動</h2>' + promoRows + '</section>' : '';
+
+  var options =
+    '<div class="o-gap"></div><section class="o-panel" aria-label="選擇規格與數量">' +
+      '<div class="br-opt"><div class="br-opt__label"><span>規格</span><b id="size-name"></b></div>' +
+        '<div class="o-chips" id="sizes" role="group" aria-label="規格">' + p.sizes.map(function (s) {
+          return '<button type="button" class="o-chip" data-size="' + esc(s.id) + '">' + esc(s.label) + (p.sizes.length > 1 ? '　' + fmt(s.price) : '') + '</button>';
+        }).join('') + '</div></div>' +
+      (p.shades.length
+        ? '<div class="br-opt"><div class="br-opt__label"><span>色號</span><b id="shade-name"></b></div>' +
+          '<div class="o-chips" id="shades" role="group" aria-label="色號">' + p.shades.map(function (s) {
+            return '<button type="button" class="o-chip" data-shade="' + esc(s.id) + '"><span class="br-shade" style="background:' + esc(s.hex) + '"></span>' + esc(s.name) + '</button>';
+          }).join('') + '</div></div>'
+        : '') +
+      '<div class="br-opt br-qtyrow"><span class="br-opt__label" style="margin:0"><span>數量</span></span>' +
+        '<span class="o-qty"><button type="button" class="o-qty__btn" id="q-minus" aria-label="減少數量">' + Old.icon('minus') + '</button>' +
+        '<span class="o-qty__n" id="q-n" aria-live="polite">1</span>' +
+        '<button type="button" class="o-qty__btn" id="q-plus" aria-label="增加數量">' + Old.icon('plus') + '</button></span></div>' +
+    '</section>';
+
+  var shipping =
+    '<div class="o-gap"></div><section class="o-panel" aria-label="配送方式"><h2 class="o-panel__title">配送方式</h2><ul class="br-ship">' +
+    D.deliveryOptions.map(function (d) {
+      var fee = d.fee ? '運費 ' + fmt(d.fee) + (d.freeOver ? '，滿 ' + fmt(d.freeOver) + ' 免運' : '') : '免運費';
+      return '<li><b>' + esc(d.title) + '</b><span>' + fee + '<br>' + esc(d.detail) + '</span></li>';
+    }).join('') + '</ul></section>';
+
+  function list(tag, items) { return '<' + tag + '>' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</' + tag + '>'; }
+  var desc =
+    '<div class="o-gap"></div><section class="o-panel br-desc" aria-label="商品介紹">' +
+      (p.highlights.length ? '<h2>商品特色</h2>' + list('ul', p.highlights) : '') +
+      '<h2>商品說明</h2><p>' + esc(p.description) + '</p>' +
+      (p.keyIngredients.length ? '<h2>主要成分</h2>' + list('ul', p.keyIngredients) : '') +
+      (p.howToUse.length ? '<h2>使用方法</h2>' + list('ol', p.howToUse) : '') +
+      '<h2>商品規格</h2><table><tbody>' +
+        (brand ? '<tr><th scope="row">品牌</th><td>' + esc(brand.name) + '</td></tr>' : '') +
+        (cat ? '<tr><th scope="row">分類</th><td>' + esc(cat.name) + '／' + esc(p.subcategory) + '</td></tr>' : '') +
+        '<tr><th scope="row">規格</th><td>' + p.sizes.map(function (s) { return esc(s.label); }).join('、') + '</td></tr>' +
+        (p.shades.length ? '<tr><th scope="row">色號</th><td>共 ' + p.shades.length + ' 色</td></tr>' : '') +
+      '</tbody></table>' +
+    '</section>';
+
+  var pairList = p.pairsWith.map(Old.product).filter(Boolean);
+  var pairs = pairList.length
+    ? '<div class="o-gap"></div><section class="br-pairs" aria-label="推薦搭配"><h2>推薦搭配</h2><div class="o-hscroll o-tilerow">' +
+      pairList.map(function (x) { return Old.tile(x); }).join('') + '<span style="width:8px"></span></div></section>'
+    : '';
+
+  root.innerHTML = gallery + info + promos + options + shipping + desc + pairs +
+    '<footer class="o-footer">' + esc(Old.DISCLAIMER) + '</footer>' +
+    '<div class="o-stickybar br-buybar"><button type="button" class="o-btn o-btn--outline" id="add">加入購物袋</button>' +
+    '<button type="button" class="o-btn o-btn--primary" id="buy">立即購買</button></div>';
+
+  // ——— dynamic parts ———
+  function sync() {
+    var s = size(), sh = shade();
+    $('p-name').textContent = p.name + ' ' + s.label;
+    $('p-price').textContent = fmt(s.price);
+    $('p-was').textContent = s.compareAt && s.compareAt > s.price ? fmt(s.compareAt) : '';
+    $('size-name').textContent = s.label;
+    Array.prototype.forEach.call($('sizes').children, function (b) {
+      var on = b.getAttribute('data-size') === s.id;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on));
+    });
+    if (p.shades.length) {
+      $('shade-name').textContent = sh ? sh.name : '';
+      Array.prototype.forEach.call($('shades').children, function (b) {
+        var on = b.getAttribute('data-shade') === shadeId;
+        b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on));
+      });
+    }
+    $('q-n').textContent = String(qty);
+    $('q-minus').disabled = qty <= 1;
+    $('q-plus').disabled = qty >= MAX_QTY;
+  }
+  function syncWish() {
+    var on = Old.isWished(p.id);
+    $('p-wish').classList.toggle('is-on', on);
+    $('p-wish').setAttribute('aria-pressed', String(on));
+    $('p-wish-label').textContent = on ? '已收藏' : '收藏';
+  }
+  $('sizes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-size]');
+    if (b) { sizeId = b.getAttribute('data-size'); sync(); }
+  });
+  if (p.shades.length) $('shades').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-shade]');
+    if (b) { shadeId = b.getAttribute('data-shade'); sync(); }
+  });
+  $('q-minus').addEventListener('click', function () { if (qty > 1) { qty--; sync(); } });
+  $('q-plus').addEventListener('click', function () { if (qty < MAX_QTY) { qty++; sync(); } });
+  $('p-wish').addEventListener('click', function () {
+    Old.toast(Old.toggleWish(p.id) ? '已加入收藏' : '已取消收藏');
+    syncWish();
+  });
+  function add() { return Old.addToBag(p.id, sizeId, shadeId, qty); }
+  $('add').addEventListener('click', function () { if (add()) Old.toast('已加入購物袋'); });
+  $('buy').addEventListener('click', function () { if (add()) location.href = 'bag.html'; });
+
+  var track = $('g-track'), count = $('g-count');
+  if (count) track.addEventListener('scroll', function () {
+    count.textContent = (Math.round(track.scrollLeft / track.clientWidth) + 1) + '/' + pics.length;
+  }, { passive: true });
+
+  sync();
+  syncWish();
+
+  // ——— history + usability-test hook: the product is on screen (tasks 1 and 2) ———
+  Old.pushRecent(p.id);
+  Old.reach('product', { pid: p.id });
+})();
+</script>
+</body>
+</html>

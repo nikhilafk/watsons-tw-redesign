@@ -1,0 +1,206 @@
+<!doctype html>
+<!--
+  TESTING KIT (also the project's "questionnaire link").
+  Runs one participant session from start to finish: checklist + participant details, the four
+  tasks on the OLD version, SUS, the same tasks on the NEW version, SUS, then the summary,
+  interview and save. Logic: assets/test.js · page styles: assets/test.css.
+  Shared files it reads and never duplicates: assets/config.js (tasks, prompts, prototype
+  addresses), assets/stats.js (SUS scoring, CSV), assets/sheets-client.js (optional Google Sheet).
+-->
+<html lang="zh-Hant-TW" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-zh="測試工具｜屈臣氏之窗 設計報告" data-en="Testing kit | Watsons Window design report">測試工具｜屈臣氏之窗 設計報告</title>
+  <meta name="description" content="台灣屈臣氏 App 重新設計：易用性測試工具與 SUS 問卷（非官方學術專題）。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/watsons-logotype.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/test.css">
+  <script src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳到主要內容" data-en="Skip to content">跳到主要內容</a>
+
+  <!-- ═══ HEADER (identical on every page) ═══ -->
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+        <span class="brand-note">非官方學術專題<br>Unofficial academic project</span>
+      </a>
+      <nav class="site-nav" aria-label="網站頁面" data-zh-aria-label="網站頁面" data-en-aria-label="Site pages">
+        <a href="index.html" data-zh="流程" data-en="Process">流程</a>
+        <a href="prototype.html" data-zh="原型" data-en="Prototypes">原型</a>
+        <a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a>
+        <a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a>
+        <a href="submit.html" data-zh="繳交" data-en="Submission">繳交</a>
+        <a class="site-nav-aux" href="sheets.html" data-zh="資料收集設定" data-en="Data collection">資料收集設定</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="語言 Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ═══ PAGE CONTENT START ═══ -->
+
+    <section class="hero hero--plain" id="kit-hero">
+      <div class="wrap">
+        <p class="eyebrow" data-zh="05 Test · 易用性測試" data-en="05 Test · Usability testing">05 Test · 易用性測試</p>
+        <h1 class="display" data-zh="測試工具" data-en="Testing kit">測試工具</h1>
+        <p class="lede l-zh">帶一位受測者走完整場測試：先舊版、再新版，替四個任務計時、各填一次 SUS 問卷，必要時訪談，最後存成一列資料。這一頁同時是本專題的<a href="#questionnaire">問卷連結</a>。</p>
+        <p class="lede l-en">Run one participant through a whole session: the old version first, then the new one, with four timed tasks and a SUS questionnaire for each, an interview when the rule calls for it, and one saved row at the end. This page is also the project’s <a href="#questionnaire">questionnaire link</a>.</p>
+        <nav class="kit-localnav" aria-label="本頁內容" data-zh-aria-label="本頁內容" data-en-aria-label="On this page">
+          <a href="#session" data-zh="場次" data-en="Session">場次</a>
+          <a href="#data" data-zh="已存資料" data-en="Saved data">已存資料</a>
+          <a href="#questionnaire" data-zh="問卷內容" data-en="Questionnaire">問卷內容</a>
+          <a href="#settings" data-zh="設定" data-en="Settings">設定</a>
+          <a href="#privacy" data-zh="隱私" data-en="Privacy">隱私</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- The session: rendered by assets/test.js -->
+    <section class="section kit-session" id="session">
+      <div class="wrap">
+        <h2 class="sr-only" data-zh="測試場次" data-en="Test session">測試場次</h2>
+        <noscript>
+          <div class="callout callout--warn">
+            <p>這個工具需要 JavaScript 才能計時與儲存資料。<br>This kit needs JavaScript to time tasks and save data.</p>
+          </div>
+        </noscript>
+        <div id="kit-alerts"></div>
+        <div id="kit"></div>
+      </div>
+    </section>
+
+    <!-- Saved participants, export, import -->
+    <section class="section kit-block" id="data">
+      <div class="wrap">
+        <div class="split">
+          <div class="kit-block-head">
+            <p class="eyebrow" data-zh="這台裝置" data-en="This device">這台裝置</p>
+            <h2 data-zh="已存的受測者" data-en="Saved participants">已存的受測者</h2>
+            <p class="muted l-zh">每完成一場，就在這台裝置的瀏覽器裡多存一列，欄位與 <a href="data-template.csv" download>資料範本</a> 完全相同。接上小組的 Google 試算表後，同一列也會送過去。</p>
+            <p class="muted l-en">Each finished session adds one row in this device’s browser, with exactly the columns of the <a href="data-template.csv" download>data template</a>. Once the team’s Google Sheet is connected, the same row is sent there too.</p>
+          </div>
+          <div id="kit-data"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The instrument, for anyone who opens this page as the questionnaire link -->
+    <section class="section kit-block" id="questionnaire">
+      <div class="wrap">
+        <div class="split">
+          <div class="kit-block-head">
+            <p class="eyebrow" data-zh="問卷連結" data-en="Questionnaire link">問卷連結</p>
+            <h2 data-zh="問卷內容" data-en="What the questionnaire asks">問卷內容</h2>
+            <p class="muted l-zh">受測者做完每個版本的四個任務後，各填一次系統易用性量表（SUS）。這裡列出目前使用的題目、計分方式、訪談規則與訪談題目；實際作答在上方的場次流程裡進行。</p>
+            <p class="muted l-en">After the four tasks on each version the participant fills in the System Usability Scale (SUS) once. This section lists the wording in use, the scoring, the interview rule and the interview prompts; answers are given inside the session flow above.</p>
+          </div>
+          <div>
+            <div id="kit-questionnaire"></div>
+            <div class="slot mt-3" id="consent-script">
+              <p class="slot-tag" data-zh="待填入 · 由小組填寫" data-en="To be filled in by the team">待填入 · 由小組填寫</p>
+              <h3 class="slot-title" data-zh="口頭同意說明稿" data-en="Verbal consent script">口頭同意說明稿</h3>
+              <p class="slot-what" data-zh="研究者在開始前唸給受測者聽的完整文字：研究目的、流程與所需時間（30 分鐘以內）、是否錄音與錄音用途、資料只以編號記錄、可以隨時退出，以及結帳任務使用測試資料。" data-en="The full text the researcher reads to the participant before starting: purpose, steps and duration (within 30 minutes), whether the session is recorded and why, data kept under a code only, the right to stop at any time, and that the checkout task uses test details.">研究者在開始前唸給受測者聽的完整文字：研究目的、流程與所需時間（30 分鐘以內）、是否錄音與錄音用途、資料只以編號記錄、可以隨時退出，以及結帳任務使用測試資料。</p>
+              <p class="slot-how l-zh">如何加入：編輯 <code>site/test.html</code>，把 <code>#consent-script</code> 這個區塊換成小組確認過的說明稿。</p>
+              <p class="slot-how l-en">How to add it: edit <code>site/test.html</code> and replace the <code>#consent-script</code> block with the script the team has agreed on.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="section kit-block" id="settings">
+      <div class="wrap">
+        <div class="split">
+          <div class="kit-block-head">
+            <p class="eyebrow" data-zh="設定" data-en="Settings">設定</p>
+            <h2 data-zh="計時方式、用語與連線" data-en="Timing mode, wording and connection">計時方式、用語與連線</h2>
+            <p class="muted l-zh">設定只存在這台裝置。全組應該使用同一套問卷用語與訪談題目，請在開始收資料前先確認每台裝置的設定一致。</p>
+            <p class="muted l-en">Settings stay on this device. The whole team should use the same questionnaire wording and interview prompts, so check that every device matches before collecting data.</p>
+          </div>
+          <div id="kit-settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section kit-block" id="privacy">
+      <div class="wrap">
+        <div class="split">
+          <div class="kit-block-head">
+            <p class="eyebrow" data-zh="隱私" data-en="Privacy">隱私</p>
+            <h2 data-zh="資料存在哪裡" data-en="Where the data lives">資料存在哪裡</h2>
+          </div>
+          <div>
+            <ul class="ruled l-zh">
+              <li><h3 class="h4">存在這台裝置</h3><p class="muted small">進行中的場次、已儲存的資料列、訪談筆記與這一頁的設定，都放在這個瀏覽器的 localStorage。清除瀏覽資料或使用無痕視窗會讓它們消失，所以每場結束後請下載 CSV，或確認已經送到試算表。</p></li>
+              <li><h3 class="h4">不會自己離開這台裝置</h3><p class="muted small">除非小組在「<a href="sheets.html">資料收集設定</a>」接上自己的 Google 試算表。接上之後，儲存時會把資料列與訪談筆記送到那一份試算表，不會送到其他任何地方。</p></li>
+              <li><h3 class="h4">不記錄可辨識身分的資料</h3><p class="muted small">受測者只用編號，不記姓名、學號、電話或電子郵件；結帳任務使用任務卡上的測試資料，不輸入真實個資。</p></li>
+              <li><h3 class="h4">原型的狀態</h3><p class="muted small">兩個原型把購物袋、搜尋紀錄等狀態存在這台裝置，工具在每個任務開始前會把它清掉。這個網站沒有追蹤程式，也沒有載入任何第三方服務。</p></li>
+              <li><h3 class="h4">錄音與逐字稿</h3><p class="muted small">不經過這個網站。請依受測者同意的方式另外保存，並在報告完成後依小組約定處理。</p></li>
+            </ul>
+            <ul class="ruled l-en">
+              <li><h3 class="h4">Kept on this device</h3><p class="muted small">The session in progress, saved rows, interview notes and this page’s settings live in this browser’s localStorage. Clearing browsing data or using a private window removes them, so download the CSV after each session or check that the row reached the Sheet.</p></li>
+              <li><h3 class="h4">Nothing leaves on its own</h3><p class="muted small">Unless the team has connected its own Google Sheet under “<a href="sheets.html">Data collection</a>”. Once connected, saving sends the row and the interview notes to that Sheet and nowhere else.</p></li>
+              <li><h3 class="h4">No identifying details</h3><p class="muted small">Participants are known by a code only: no name, student number, phone or e-mail. The checkout task uses the test details on the task card, never real personal data.</p></li>
+              <li><h3 class="h4">Prototype state</h3><p class="muted small">Both prototypes keep the bag, search history and similar state on this device; the kit clears it before each task. The site has no trackers and loads no third-party service.</p></li>
+              <li><h3 class="h4">Recordings and transcripts</h3><p class="muted small">Never pass through this site. Keep them as the participant agreed and handle them as the team has decided once the report is done.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PAGE CONTENT END ═══ -->
+  </main>
+
+  <!-- ═══ FOOTER (identical on every page) ═══ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+          <p class="footer-title" data-zh="「屈臣氏之窗」設計報告" data-en="“Watsons Window” design report">「屈臣氏之窗」設計報告</p>
+          <p>非官方學術專題 · Unofficial academic project</p>
+          <p class="l-zh">使用者經驗設計（B）課程專題。與屈臣氏無任何關聯；商標屬於其所有人，購物、付款與會員功能皆為模擬。</p>
+          <p class="l-en">Course project for User Experience Design (B). Not affiliated with Watsons; trademarks belong to their owner, and shopping, payment and membership are simulated.</p>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="網站" data-en="Site">網站</p>
+          <ul class="footer-links">
+            <li><a href="index.html" data-zh="設計流程 00–05" data-en="Process 00–05">設計流程 00–05</a></li>
+            <li><a href="prototype.html" data-zh="原型" data-en="Prototypes">原型</a></li>
+            <li><a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a></li>
+            <li><a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a></li>
+            <li><a href="submit.html" data-zh="繳交清單" data-en="Submission checklist">繳交清單</a></li>
+            <li><a href="sheets.html" data-zh="資料收集設定" data-en="Data collection">資料收集設定</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="原型與資料" data-en="Prototypes and data">原型與資料</p>
+          <ul class="footer-links">
+            <li><a href="old/index.html" data-zh="開啟舊版原型" data-en="Open the old-version prototype">開啟舊版原型</a></li>
+            <li><a href="new/" data-zh="開啟新版原型" data-en="Open the new-version prototype">開啟新版原型</a></li>
+            <li><a href="data-template.csv" download data-zh="下載資料範本 CSV" data-en="Download the data template (CSV)">下載資料範本 CSV</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note l-zh">本報告只呈現小組實際取得的資料；尚未取得的內容一律標示為「待填入」，不以虛構內容替代。</p>
+      <p class="footer-note l-en">This report shows only material the team actually has; anything not yet collected is marked “To be filled in” and is never replaced with invented content.</p>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/sheets-client.js"></script>
+  <script src="assets/test.js"></script>
+</body>
+</html>

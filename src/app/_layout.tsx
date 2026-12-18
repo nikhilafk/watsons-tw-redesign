@@ -1,7 +1,7 @@
 import { CormorantGaramond_500Medium_Italic } from '@expo-google-fonts/cormorant-garamond';
 import { Outfit_300Light, Outfit_500Medium, Outfit_600SemiBold } from '@expo-google-fonts/outfit';
 import { useFonts } from 'expo-font';
-import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -12,6 +12,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { BrandSplash } from '@/components/BrandSplash';
 import { ToastProvider } from '@/components/chrome';
 import { ProductSheetProvider } from '@/components/product/ProductSheet';
+import { emitUx } from '@/lib/uxEvents';
 import { StoreProvider } from '@/store/store';
 import { color } from '@/theme';
 
@@ -21,6 +22,26 @@ const theme = {
   ...DefaultTheme,
   colors: { ...DefaultTheme.colors, background: color.canvas, card: color.porcelain, text: color.ink, primary: color.tealInk, border: color.line },
 };
+
+function splashDisabledByUrl() {
+  try {
+    return typeof window !== 'undefined' && !!window.location && new URLSearchParams(window.location.search).get('splash') === '0';
+  } catch {
+    return false;
+  }
+}
+
+/** Tells the usability-testing kit which screen is showing (silent when the app is not embedded). */
+function UxScreenReporter({ ready }: { ready: boolean }) {
+  const pathname = usePathname();
+  useEffect(() => {
+    if (ready) emitUx('ready');
+  }, [ready]);
+  useEffect(() => {
+    emitUx('screen', { path: pathname });
+  }, [pathname]);
+  return null;
+}
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -36,8 +57,9 @@ export default function RootLayout() {
     Outfit_600SemiBold,
   });
   const ready = fontsLoaded || !!fontError;
-  // Screenshot tooling sets __SKIP_SPLASH__ on web so captures start on the screen itself.
-  const [splashDone, setSplashDone] = useState(() => Boolean((globalThis as { __SKIP_SPLASH__?: boolean }).__SKIP_SPLASH__));
+  // Screenshot tooling sets __SKIP_SPLASH__ on web so captures start on the screen itself; the
+  // usability-testing kit adds ?splash=0 when it reloads the prototype between tasks.
+  const [splashDone, setSplashDone] = useState(() => Boolean((globalThis as { __SKIP_SPLASH__?: boolean }).__SKIP_SPLASH__) || splashDisabledByUrl());
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
@@ -53,6 +75,7 @@ export default function RootLayout() {
             <ToastProvider>
               <ProductSheetProvider>
                 <StatusBar style="dark" />
+                <UxScreenReporter ready={splashDone} />
                 <Stack
                   screenOptions={{
                     headerShown: false,
