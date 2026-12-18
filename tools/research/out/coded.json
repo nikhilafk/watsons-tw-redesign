@@ -1,0 +1,1929 @@
+{
+ "reviews": 147,
+ "reconciledReviews": 24,
+ "final": [
+  {
+   "rid": "watsons-ios-01",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 1,
+   "date": "2025-12-04",
+   "codes": {
+    "delivery-stock": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-ios-02",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 2,
+   "date": "2025-06-08",
+   "codes": {
+    "delivery-stock": "neg",
+    "login-checkout-flow": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-ios-03",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 5,
+   "date": "2025-01-25",
+   "codes": {
+    "store-experience": "pos",
+    "price-promo": "pos",
+    "product-range-quality": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-ios-04",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 5,
+   "date": "2024-10-06",
+   "codes": {
+    "cancel-return-refund": "neg",
+    "delivery-stock": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-ios-05",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 1,
+   "date": "2024-09-25",
+   "codes": {
+    "interface-design": "pos",
+    "delivery-stock": "neg",
+    "store-experience": "neg",
+    "customer-service": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-ios-06",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 5,
+   "date": "2024-05-18",
+   "codes": {
+    "interface-design": "pos",
+    "price-promo": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-ios-07",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 5,
+   "date": "2023-11-18",
+   "codes": {
+    "price-promo": "pos",
+    "store-experience": "mixed"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-ios-08",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 5,
+   "date": "2023-11-17",
+   "codes": {
+    "navigation-search": "pos",
+    "interface-design": "pos",
+    "login-checkout-flow": "pos",
+    "coupon-handling": "pos",
+    "delivery-stock": "pos"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-ios-09",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 5,
+   "date": "2022-08-20",
+   "codes": {
+    "performance-stability": "neg",
+    "delivery-stock": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-ios-10",
+   "app": "watsons",
+   "store": "ios",
+   "rating": 4,
+   "date": "2022-06-17",
+   "codes": {
+    "store-experience": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-01",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-12-06",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-02",
+   "app": "watsons",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-12-05",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-03",
+   "app": "watsons",
+   "store": "play",
+   "rating": 3,
+   "date": "2026-12-05",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-04",
+   "app": "watsons",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-12-05",
+   "codes": {
+    "performance-stability": "mixed",
+    "interface-design": "pos"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-play-05",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-24",
+   "codes": {
+    "delivery-stock": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-06",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-15",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-07",
+   "app": "watsons",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-13",
+   "codes": {
+    "other": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-play-08",
+   "app": "watsons",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-13",
+   "codes": {
+    "store-experience": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-09",
+   "app": "watsons",
+   "store": "play",
+   "rating": 4,
+   "date": "2026-11-11",
+   "codes": {
+    "delivery-stock": "mixed",
+    "price-promo": "pos"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-play-10",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-10",
+   "codes": {
+    "performance-stability": "neg",
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-11",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-08",
+   "codes": {
+    "performance-stability": "neg",
+    "interface-design": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-12",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-07",
+   "codes": {
+    "coupon-handling": "neg",
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-13",
+   "app": "watsons",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-10-19",
+   "codes": {
+    "login-checkout-flow": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-play-14",
+   "app": "watsons",
+   "store": "play",
+   "rating": 3,
+   "date": "2026-10-18",
+   "codes": {
+    "login-checkout-flow": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-15",
+   "app": "watsons",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-10-08",
+   "codes": {
+    "account-orders": "neg",
+    "customer-service": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-16",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-06",
+   "codes": {
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-17",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-09-30",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-18",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-08-07",
+   "codes": {
+    "performance-stability": "neg",
+    "customer-service": "neg",
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "watsons-play-19",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-07-13",
+   "codes": {
+    "delivery-stock": "neg",
+    "cancel-return-refund": "neg",
+    "coupon-handling": "neg",
+    "customer-service": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "watsons-play-20",
+   "app": "watsons",
+   "store": "play",
+   "rating": 1,
+   "date": "2021-12-04",
+   "codes": {
+    "coupon-handling": "neg",
+    "delivery-stock": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "cosmed-ios-01",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-11-09",
+   "codes": {
+    "other": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-ios-02",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-10-16",
+   "codes": {
+    "store-experience": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-ios-03",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-09-28",
+   "codes": {
+    "other": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-ios-04",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-03-14",
+   "codes": {
+    "product-range-quality": "pos",
+    "price-promo": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-ios-05",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2024-11-07",
+   "codes": {
+    "customer-service": "pos",
+    "coupon-handling": "mixed"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "cosmed-ios-06",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2024-07-19",
+   "codes": {
+    "other": "pos",
+    "price-promo": "mixed"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "cosmed-ios-07",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2023-11-10",
+   "codes": {
+    "delivery-stock": "pos",
+    "product-range-quality": "pos",
+    "price-promo": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-ios-08",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 1,
+   "date": "2022-11-17",
+   "codes": {
+    "product-info": "neg",
+    "customer-service": "neg",
+    "delivery-stock": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-ios-09",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 5,
+   "date": "2022-08-18",
+   "codes": {
+    "delivery-stock": "pos",
+    "product-range-quality": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-ios-10",
+   "app": "cosmed",
+   "store": "ios",
+   "rating": 4,
+   "date": "2022-04-23",
+   "codes": {
+    "navigation-search": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-01",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-23",
+   "codes": {
+    "login-checkout-flow": "neg",
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-02",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-22",
+   "codes": {
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-03",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-21",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-04",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-10",
+   "codes": {
+    "delivery-stock": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-05",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-11-05",
+   "codes": {
+    "login-verification": "neg",
+    "customer-service": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-06",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-03",
+   "codes": {
+    "login-verification": "neg",
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-07",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-02",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-08",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 3,
+   "date": "2026-11-02",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-09",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-02",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-10",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-01",
+   "codes": {
+    "login-checkout-flow": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-11",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-01",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-12",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-31",
+   "codes": {
+    "login-verification": "neg",
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-13",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-30",
+   "codes": {
+    "login-verification": "neg",
+    "login-checkout-flow": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-14",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-18",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-15",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-09-30",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-16",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 3,
+   "date": "2026-09-03",
+   "codes": {
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-17",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-08-31",
+   "codes": {
+    "product-info": "neg",
+    "customer-service": "neg",
+    "other": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-18",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 3,
+   "date": "2024-10-15",
+   "codes": {
+    "price-promo": "pos",
+    "navigation-search": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-19",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 3,
+   "date": "2020-06-06",
+   "codes": {
+    "product-range-quality": "pos",
+    "performance-stability": "pos",
+    "product-info": "neg",
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "cosmed-play-20",
+   "app": "cosmed",
+   "store": "play",
+   "rating": 5,
+   "date": "2020-04-10",
+   "codes": {
+    "price-promo": "neg",
+    "product-range-quality": "pos",
+    "store-experience": "pos"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "poya-ios-01",
+   "app": "poya",
+   "store": "ios",
+   "rating": 1,
+   "date": "2026-08-27",
+   "codes": {
+    "coupon-handling": "neg",
+    "customer-service": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "poya-ios-02",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-07-18",
+   "codes": {
+    "store-experience": "mixed",
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-ios-03",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-07-01",
+   "codes": {
+    "product-range-quality": "pos",
+    "store-experience": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-ios-04",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2025-12-27",
+   "codes": {
+    "product-range-quality": "pos",
+    "store-experience": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-ios-05",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2025-06-15",
+   "codes": {
+    "other": "neg",
+    "account-orders": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "poya-ios-06",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2025-03-27",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-ios-07",
+   "app": "poya",
+   "store": "ios",
+   "rating": 1,
+   "date": "2025-03-01",
+   "codes": {
+    "price-promo": "neg",
+    "coupon-handling": "neg",
+    "performance-stability": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "poya-ios-08",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2024-10-30",
+   "codes": {
+    "coupon-handling": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-ios-09",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2021-09-12",
+   "codes": {
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-ios-10",
+   "app": "poya",
+   "store": "ios",
+   "rating": 5,
+   "date": "2020-12-30",
+   "codes": {
+    "account-orders": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-01",
+   "app": "poya",
+   "store": "play",
+   "rating": 4,
+   "date": "2026-12-09",
+   "codes": {
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-02",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-12-07",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-03",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-12-03",
+   "codes": {
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-04",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-24",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-05",
+   "app": "poya",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-11-14",
+   "codes": {
+    "product-info": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-06",
+   "app": "poya",
+   "store": "play",
+   "rating": 3,
+   "date": "2026-11-13",
+   "codes": {
+    "account-orders": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "poya-play-07",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-11",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-08",
+   "app": "poya",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-01",
+   "codes": {
+    "login-verification": "neg",
+    "performance-stability": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "poya-play-09",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-01",
+   "codes": {
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-10",
+   "app": "poya",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-01",
+   "codes": {
+    "performance-stability": "neg",
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-11",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-31",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-12",
+   "app": "poya",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-10-30",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-13",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-29",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-14",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-29",
+   "codes": {
+    "login-verification": "neg",
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-15",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-26",
+   "codes": {
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-16",
+   "app": "poya",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-10-23",
+   "codes": {
+    "other": "mixed"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-17",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-07",
+   "codes": {
+    "store-experience": "pos",
+    "product-range-quality": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-18",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-01",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-19",
+   "app": "poya",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-09-20",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "poya-play-20",
+   "app": "poya",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-09-17",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-01",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 1,
+   "date": "2026-10-16",
+   "codes": {
+    "language": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-02",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 3,
+   "date": "2026-10-16",
+   "codes": {
+    "language": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-03",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 1,
+   "date": "2026-05-24",
+   "codes": {
+    "language": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-04",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 1,
+   "date": "2026-05-20",
+   "codes": {
+    "login-checkout-flow": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-05",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 3,
+   "date": "2025-11-10",
+   "codes": {
+    "language": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-06",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 1,
+   "date": "2025-08-08",
+   "codes": {
+    "other": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-07",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 1,
+   "date": "2025-06-06",
+   "codes": {
+    "performance-stability": "neg",
+    "customer-service": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-08",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 1,
+   "date": "2025-06-05",
+   "codes": {
+    "language": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-09",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 1,
+   "date": "2024-12-23",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-ios-10",
+   "app": "oliveyoung",
+   "store": "ios",
+   "rating": 4,
+   "date": "2021-09-02",
+   "codes": {
+    "language": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-01",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 3,
+   "date": "2026-11-28",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-02",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 4,
+   "date": "2026-10-08",
+   "codes": {
+    "other": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-03",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-08",
+   "codes": {
+    "interface-design": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-04",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-09-02",
+   "codes": {
+    "delivery-stock": "pos",
+    "price-promo": "pos",
+    "login-checkout-flow": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-05",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-08-30",
+   "codes": {
+    "other": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-06",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-08-30",
+   "codes": {
+    "interface-design": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-07",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-07-10",
+   "codes": {
+    "other": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-08",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-07-07",
+   "codes": {
+    "other": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-09",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-05-31",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-10",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-05-19",
+   "codes": {
+    "login-verification": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-11",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-02-28",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-12",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-01-04",
+   "codes": {
+    "other": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-13",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 5,
+   "date": "2025-12-03",
+   "codes": {
+    "other": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-14",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 3,
+   "date": "2025-10-29",
+   "codes": {
+    "language": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-15",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2024-08-29",
+   "codes": {
+    "performance-stability": "neg",
+    "interface-design": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-16",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2024-06-27",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "oliveyoung-play-17",
+   "app": "oliveyoung",
+   "store": "play",
+   "rating": 1,
+   "date": "2023-12-23",
+   "codes": {
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-01",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-11-19",
+   "codes": {
+    "customer-service": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-02",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-11-02",
+   "codes": {
+    "delivery-stock": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-03",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-04-08",
+   "codes": {
+    "other": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-04",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-03-19",
+   "codes": {
+    "product-range-quality": "pos",
+    "price-promo": "pos",
+    "delivery-stock": "mixed",
+    "customer-service": "pos"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "momo-ios-05",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2026-03-17",
+   "codes": {
+    "navigation-search": "pos",
+    "interface-design": "pos"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "momo-ios-06",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2025-12-09",
+   "codes": {
+    "delivery-stock": "pos",
+    "cancel-return-refund": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-07",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2025-11-06",
+   "codes": {
+    "navigation-search": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-08",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2025-11-02",
+   "codes": {
+    "product-range-quality": "pos",
+    "customer-service": "pos",
+    "interface-design": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-09",
+   "app": "momo",
+   "store": "ios",
+   "rating": 5,
+   "date": "2023-12-06",
+   "codes": {
+    "delivery-stock": "neg",
+    "customer-service": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-ios-10",
+   "app": "momo",
+   "store": "ios",
+   "rating": 3,
+   "date": "2022-12-03",
+   "codes": {
+    "product-info": "neg",
+    "delivery-stock": "neg",
+    "customer-service": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-01",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-12-08",
+   "codes": {
+    "delivery-stock": "neg",
+    "performance-stability": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-02",
+   "app": "momo",
+   "store": "play",
+   "rating": 4,
+   "date": "2026-12-08",
+   "codes": {
+    "price-promo": "pos",
+    "other": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-03",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-12-04",
+   "codes": {
+    "performance-stability": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-04",
+   "app": "momo",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-25",
+   "codes": {
+    "other": "neg",
+    "performance-stability": "mixed"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-05",
+   "app": "momo",
+   "store": "play",
+   "rating": 4,
+   "date": "2026-11-25",
+   "codes": {
+    "account-orders": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "momo-play-06",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-19",
+   "codes": {
+    "login-verification": "neg",
+    "performance-stability": "neg",
+    "product-range-quality": "neg",
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-07",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-18",
+   "codes": {
+    "login-checkout-flow": "neg",
+    "other": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "momo-play-08",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-11",
+   "codes": {
+    "delivery-stock": "neg",
+    "customer-service": "neg",
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-09",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-11",
+   "codes": {
+    "performance-stability": "neg",
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-10",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-10",
+   "codes": {
+    "customer-service": "neg",
+    "price-promo": "neg",
+    "product-range-quality": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-11",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-11-07",
+   "codes": {
+    "login-verification": "neg",
+    "customer-service": "neg",
+    "other": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-12",
+   "app": "momo",
+   "store": "play",
+   "rating": 4,
+   "date": "2026-11-06",
+   "codes": {
+    "performance-stability": "mixed",
+    "interface-design": "pos",
+    "navigation-search": "pos",
+    "price-promo": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-13",
+   "app": "momo",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-03",
+   "codes": {
+    "coupon-handling": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-14",
+   "app": "momo",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-11-01",
+   "codes": {
+    "performance-stability": "neg",
+    "customer-service": "neg",
+    "account-orders": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-15",
+   "app": "momo",
+   "store": "play",
+   "rating": 5,
+   "date": "2026-10-30",
+   "codes": {
+    "interface-design": "mixed"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-16",
+   "app": "momo",
+   "store": "play",
+   "rating": 4,
+   "date": "2026-10-23",
+   "codes": {
+    "performance-stability": "mixed"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-17",
+   "app": "momo",
+   "store": "play",
+   "rating": 2,
+   "date": "2026-10-04",
+   "codes": {
+    "cancel-return-refund": "pos",
+    "price-promo": "mixed",
+    "product-range-quality": "neg"
+   },
+   "reconciled": true
+  },
+  {
+   "rid": "momo-play-18",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-10-03",
+   "codes": {
+    "price-promo": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-19",
+   "app": "momo",
+   "store": "play",
+   "rating": 1,
+   "date": "2026-09-25",
+   "codes": {
+    "other": "neg",
+    "price-promo": "pos"
+   },
+   "reconciled": false
+  },
+  {
+   "rid": "momo-play-20",
+   "app": "momo",
+   "store": "play",
+   "rating": 3,
+   "date": "2026-08-13",
+   "codes": {
+    "cancel-return-refund": "neg",
+    "delivery-stock": "neg"
+   },
+   "reconciled": true
+  }
+ ],
+ "resolutions": [
+  {
+   "rid": "watsons-ios-02",
+   "codes": {
+    "delivery-stock": "neg",
+    "login-checkout-flow": "neg"
+   },
+   "reason": "B kept: besides the courier and the packing, the reviewer asks the ordering system itself to limit the quantity (「應該從系統限制數量」), which is order-form design."
+  },
+  {
+   "rid": "watsons-ios-04",
+   "codes": {
+    "cancel-return-refund": "neg",
+    "delivery-stock": "neg"
+   },
+   "reason": "delivery-stock added (express delivery was unavailable), but coupon-handling dropped: 「重新下訂也沒辦法有折扣」 does not say whether the lost discount was an in-app coupon or an expired campaign."
+  },
+  {
+   "rid": "watsons-ios-05",
+   "codes": {
+    "interface-design": "pos",
+    "delivery-stock": "neg",
+    "store-experience": "neg",
+    "customer-service": "neg"
+   },
+   "reason": "B kept: the branch is named twice as unable to help (「去門市還說跟網路不一樣無法處理」、「門市同仁還無能為力」), which is the physical store, separate from the hotline."
+  },
+  {
+   "rid": "watsons-ios-08",
+   "codes": {
+    "navigation-search": "pos",
+    "interface-design": "pos",
+    "login-checkout-flow": "pos",
+    "coupon-handling": "pos",
+    "delivery-stock": "pos"
+   },
+   "reason": "B kept: 「交易方式多樣」 praises the choice of payment methods, which the codebook places in login-checkout-flow."
+  },
+  {
+   "rid": "watsons-play-04",
+   "codes": {
+    "performance-stability": "mixed",
+    "interface-design": "pos"
+   },
+   "reason": "A kept: 「微鈍，但不影響購物」 names the sluggishness and in the same breath says it does not get in the way, so the valence is mixed, not negative."
+  },
+  {
+   "rid": "watsons-play-07",
+   "codes": {
+    "other": "neg"
+   },
+   "reason": "B kept: the app icon leaving a home-screen folder is phone-launcher behaviour, not in-app speed or an in-app function failing, so it must not be counted as a stability complaint."
+  },
+  {
+   "rid": "watsons-play-09",
+   "codes": {
+    "delivery-stock": "mixed",
+    "price-promo": "pos"
+   },
+   "reason": "A kept: the only judgement on the offer itself is 「折扣總的來說還可以…算可以接受」; the criticism in the review is about the gift not being deliverable, already coded delivery-stock."
+  },
+  {
+   "rid": "watsons-play-13",
+   "codes": {
+    "login-checkout-flow": "neg"
+   },
+   "reason": "A kept: 「重設密碼及驗證部分搞了很久，很麻煩」 complains that the steps are cumbersome, not that the code never arrived, and the codebook sends cumbersome steps to login-checkout-flow."
+  },
+  {
+   "rid": "watsons-play-19",
+   "codes": {
+    "delivery-stock": "neg",
+    "cancel-return-refund": "neg",
+    "coupon-handling": "neg",
+    "customer-service": "neg"
+   },
+   "reason": "B kept: 「優惠券也不會還我」 is a coupon spent on an order the retailer changed and never returned, which the codebook treats as in-app coupon handling."
+  },
+  {
+   "rid": "watsons-play-20",
+   "codes": {
+    "coupon-handling": "neg",
+    "delivery-stock": "neg"
+   },
+   "reason": "B kept: 「購物車有商品剛好被買走缺貨」 names stock explicitly, and it is what triggers the coupon being marked as used."
+  },
+  {
+   "rid": "cosmed-ios-05",
+   "codes": {
+    "customer-service": "pos",
+    "coupon-handling": "mixed"
+   },
+   "reason": "B kept: 「買一送一的商品應該選兩瓶，我只有選一瓶」 describes how the offer has to be applied in the app; the reviewer passes no judgement on it, so the valence is mixed."
+  },
+  {
+   "rid": "cosmed-ios-06",
+   "codes": {
+    "other": "pos",
+    "price-promo": "mixed"
+   },
+   "reason": "B kept: 「折扣如果更好，會ㄧ直想線上買」 makes coming back conditional on better discounts rather than praising the present ones."
+  },
+  {
+   "rid": "cosmed-play-20",
+   "codes": {
+    "price-promo": "neg",
+    "product-range-quality": "pos",
+    "store-experience": "pos"
+   },
+   "reason": "A kept: both price remarks are negative (「同樣商品卻比較貴」、「希望網路價比實體店面優惠再多一些」); nothing in the text praises the price."
+  },
+  {
+   "rid": "poya-ios-01",
+   "codes": {
+    "coupon-handling": "neg",
+    "customer-service": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reason": "B kept: 「還要客人把走退貨流程」 is the handling of a return, which the reviewer names as the remedy they were pushed into."
+  },
+  {
+   "rid": "poya-ios-05",
+   "codes": {
+    "other": "neg",
+    "account-orders": "neg"
+   },
+   "reason": "B kept: the first request is about the detail slip printed after the carrier is scanned, which the codebook routes to other as a question of how invoices are issued."
+  },
+  {
+   "rid": "poya-ios-07",
+   "codes": {
+    "price-promo": "neg",
+    "coupon-handling": "neg",
+    "performance-stability": "neg"
+   },
+   "reason": "B kept: the review names the undisclosed quota (price-promo), the app never showing the remaining count (coupon-handling) and a system fault admitted by the hotline (performance-stability)."
+  },
+  {
+   "rid": "poya-play-06",
+   "codes": {
+    "account-orders": "neg"
+   },
+   "reason": "A kept: the reviewer expressly declines to repeat the birthday-gift complaint (「我就不再多提」), so that is another person's grievance and not this review's."
+  },
+  {
+   "rid": "poya-play-08",
+   "codes": {
+    "login-verification": "neg",
+    "performance-stability": "neg"
+   },
+   "reason": "B kept: 「跑版」 and 「顯示網路不穩，伺服器發生錯誤」 are app faults named in the text, over and above the code never getting entered."
+  },
+  {
+   "rid": "momo-ios-04",
+   "codes": {
+    "product-range-quality": "pos",
+    "price-promo": "pos",
+    "delivery-stock": "mixed",
+    "customer-service": "pos"
+   },
+   "reason": "B kept: the review names both 「到貨迅速」 and 「物流公司有點小狀況」, so delivery carries praise and criticism together."
+  },
+  {
+   "rid": "momo-ios-05",
+   "codes": {
+    "navigation-search": "pos",
+    "interface-design": "pos"
+   },
+   "reason": "B kept: 「商品檢索介面清楚」 names the interface and calls it clear, which is exactly what interface-design requires."
+  },
+  {
+   "rid": "momo-play-05",
+   "codes": {
+    "account-orders": "neg",
+    "cancel-return-refund": "neg"
+   },
+   "reason": "B kept: the point of the review is that a stale delivery status eats the 「退貨期限10天內」 window, so the return rule is part of the complaint."
+  },
+  {
+   "rid": "momo-play-07",
+   "codes": {
+    "login-checkout-flow": "neg",
+    "other": "neg"
+   },
+   "reason": "B kept: the claim that cards, ATM and mobile payment are 「很不安全會被駭客攻擊盜刷」 is a security worry, which the codebook routes to other."
+  },
+  {
+   "rid": "momo-play-17",
+   "codes": {
+    "cancel-return-refund": "pos",
+    "price-promo": "mixed",
+    "product-range-quality": "neg"
+   },
+   "reason": "A kept: 「有些物品價格的確優惠」 sits beside the complaints about coupon limits and mo-coin expiry, so the price code carries both."
+  },
+  {
+   "rid": "momo-play-20",
+   "codes": {
+    "cancel-return-refund": "neg",
+    "delivery-stock": "neg"
+   },
+   "reason": "B kept: 「收到有缺件的商品」 and waiting for 「配送進度更新」 are about the shipment itself, not only the exchange rule."
+  }
+ ]
+}

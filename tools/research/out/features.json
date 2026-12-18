@@ -1,0 +1,207 @@
+{
+ "note": "Feature comparison across the eight dimensions the course asks for. A cell is 'yes' only when a verbatim line of the stored store listing (tools/research/stores.json, fetched 2026-12-10) says so, or - for Watsons only, the app the team actually captured - when one of the seven reference screenshots in site/img shows it. Everything else is 'no-evidence', which means 'the listing does not say', not 'the app cannot do it'. tools/research/validate.mjs re-checks every evidence line against the stored listing text.",
+ "evidenceRules": {
+  "zh": "「有」必須附上商店頁面上的原句，或屈臣氏七張參考截圖之一；「沒有佐證」代表該商店頁面沒有提到，不代表該 App 沒有這項功能。",
+  "en": "A 'yes' must carry a verbatim line from the store listing, or one of the seven Watsons reference screenshots; 'no evidence' means the listing does not mention it, not that the app lacks the feature."
+ },
+ "features": [
+  {
+   "id": "search",
+   "zh": "商品搜尋",
+   "en": "Product search",
+   "ask_zh": "商店頁面是否說明 App 可以搜尋商品（關鍵字、拍照或條碼）？",
+   "ask_en": "Does the listing say the app can search for products (keyword, photo or barcode)?",
+   "cells": {
+    "watsons": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "evidence": ["支援拍照搜尋 及 條碼搜尋，邊逛賣場也可搜尋購物送到家"],
+     "note": { "zh": "原句只提到拍照與條碼搜尋；關鍵字搜尋列見截圖 old-03-categories.jpg。", "en": "The line names photo and barcode search only; the keyword search bar is visible in the screenshot old-03-categories.jpg." }
+    },
+    "cosmed": { "value": "no-evidence" },
+    "poya": { "value": "no-evidence" },
+    "oliveyoung": { "value": "no-evidence" },
+    "momo": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "evidence": ["momo APP提供數百萬件商品隨搜隨買、24h快速到貨、超商取貨、3h超市服務，讓您購物最便利。", "5. 以圖搜圖：簡單2步驟APP即拍即找，快速比對出相同及推薦相似商品"]
+    }
+   }
+  },
+  {
+   "id": "category-browsing",
+   "zh": "分類瀏覽",
+   "en": "Category browsing",
+   "ask_zh": "商店頁面或截圖是否顯示以分類瀏覽商品的入口？",
+   "ask_en": "Does the listing or a screenshot show a way to browse products by category?",
+   "cells": {
+    "watsons": {
+     "value": "yes", "verified": true, "sourceType": "screenshot",
+     "screenshot": "old-03-categories.jpg",
+     "element": { "zh": "底部分頁「分類」開啟的畫面：左側是分類直欄（屈臣氏獨家、臉部保養、化妝品、醫美、保健、美體美髮），上方另有「分類／品牌」兩個分頁。", "en": "The screen behind the '分類' tab: a vertical category rail on the left (屈臣氏獨家, 臉部保養, 化妝品, 醫美, 保健, 美體美髮) with '分類' and '品牌' tabs above it." },
+     "evidence": []
+    },
+    "cosmed": { "value": "no-evidence" },
+    "poya": { "value": "no-evidence" },
+    "oliveyoung": { "value": "no-evidence" },
+    "momo": { "value": "no-evidence" }
+   }
+  },
+  {
+   "id": "product-info",
+   "zh": "商品資訊內容",
+   "en": "Product information",
+   "ask_zh": "商店頁面是否說明商品頁會提供哪些資訊（成分、規格、產地、評價）？",
+   "ask_en": "Does the listing say what a product page shows (ingredients, specifications, origin, reviews)?",
+   "cells": {
+    "watsons": { "value": "no-evidence" },
+    "cosmed": { "value": "no-evidence" },
+    "poya": { "value": "no-evidence" },
+    "oliveyoung": { "value": "no-evidence" },
+    "momo": { "value": "no-evidence" }
+   }
+  },
+  {
+   "id": "member-points",
+   "zh": "會員卡與點數",
+   "en": "Member card & points",
+   "ask_zh": "商店頁面是否說明 App 內有會員卡或點數累積／兌換？",
+   "ask_en": "Does the listing say the app carries a member card or accumulates and redeems points?",
+   "cells": {
+    "watsons": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "evidence": ["註冊/綁定行動重i卡，一APP在手，會員消費累積、兌換超方便。"]
+    },
+    "cosmed": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "evidence": ["【會員專區】輕鬆加入會員，APP就是你的會員卡，線上購物還能累積點數，貼心又便利"]
+    },
+    "poya": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "evidence": ["手機就是你的行動會員卡！線上0元申辦，隨時掌握點數累積與消費紀錄"]
+    },
+    "oliveyoung": { "value": "no-evidence" },
+    "momo": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "evidence": ["1. 新會員禮：註冊會員抽最高$666購物金加碼領新客獨享券、天天玩幸運大輪盤抽$999"],
+     "note": { "zh": "原句只證明有會員註冊與購物金，沒有提到實體化的行動會員卡。", "en": "The line evidences member registration and store credit only; it does not mention a mobile member card." }
+    }
+   }
+  },
+  {
+   "id": "coupons-promotions",
+   "zh": "優惠券與促銷",
+   "en": "Coupons & promotions",
+   "ask_zh": "商店頁面或截圖是否顯示 App 內可領取或使用優惠？",
+   "ask_en": "Does the listing or a screenshot show offers that can be claimed or used in the app?",
+   "cells": {
+    "watsons": {
+     "value": "yes", "verified": true, "sourceType": "screenshot",
+     "screenshot": "old-02-home-top.jpg",
+     "element": { "zh": "首頁下半部的「折價神券專區」橫向列，可見「閃電送滿$1000現折$120」「全站滿$1200現折$120」兩張券與「看全部」連結。", "en": "The '折價神券專區' row in the lower half of the home screen, showing the coupons '閃電送滿$1000現折$120' and '全站滿$1200現折$120' and a '看全部' link." },
+     "evidence": []
+    },
+    "cosmed": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "evidence": ["【即時推播】提供最新商品訊息及線上限時優惠，好康活動不錯過"]
+    },
+    "poya": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "evidence": ["不定期商品折價、點數兌換、點數贈送等驚喜，大大滿足購物樂趣"]
+    },
+    "oliveyoung": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id1466755724",
+     "evidence": ["- Sign up to receive information on various benefits and promotional events."],
+     "note": { "zh": "原句只說會收到優惠與活動的「資訊」，沒有說明 App 內如何領取或套用。", "en": "The line only promises information about benefits and events; it does not say how an offer is claimed or applied in the app." }
+    },
+    "momo": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "evidence": ["2. 限時搶購：每天5檔限時搶、每人限購3組，APP限定搶先提醒"]
+    }
+   }
+  },
+  {
+   "id": "store-locator",
+   "zh": "門市查詢",
+   "en": "Store locator",
+   "ask_zh": "商店頁面或截圖是否顯示查詢實體門市的功能？",
+   "ask_en": "Does the listing or a screenshot show a way to find physical stores?",
+   "cells": {
+    "watsons": {
+     "value": "yes", "verified": true, "sourceType": "screenshot",
+     "screenshot": "old-02-home-top.jpg",
+     "element": { "zh": "首頁「探索全新APP」那一列的第二個圖示，標籤為「查詢門市」；同一入口也出現在 old-05-member-center.jpg 的「工具」區。", "en": "The second icon in the home screen's '探索全新APP' row, labelled '查詢門市'; the same entry also appears under '工具' in old-05-member-center.jpg." },
+     "evidence": []
+    },
+    "cosmed": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "evidence": ["【門市查詢】透過GPS定位，可立即找到離您最近的門市，地圖帶你去"]
+    },
+    "poya": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "evidence": ["區域定點快速查詢，搜尋全台各地寶雅、寶家門市營業時間、地址、專櫃資訊"]
+    },
+    "oliveyoung": { "value": "no-evidence" },
+    "momo": { "value": "no-evidence" }
+   }
+  },
+  {
+   "id": "checkout-payment",
+   "zh": "結帳與付款方式",
+   "en": "Checkout & payment",
+   "ask_zh": "商店頁面是否說明結帳流程或可用的付款方式？",
+   "ask_en": "Does the listing describe the checkout or the payment methods on offer?",
+   "cells": {
+    "watsons": { "value": "no-evidence" },
+    "cosmed": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id1108323834",
+     "evidence": ["【安心購物】提供7天免費鑑賞期，並使用SSL 128 bits最高安全等級加密信用卡快速結帳，購物好安心"]
+    },
+    "poya": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id907010134",
+     "evidence": ["簡單綁定POYA支付，一鍵付款真方便，可快速儲值、累積點數輕鬆消費"]
+    },
+    "oliveyoung": { "value": "no-evidence" },
+    "momo": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "evidence": ["6. 多元支付：多達16種付款方式(信用卡、貨到付款、超商付款、Line Pay、Apple Pay...)，滿足各種支付及回饋需求"]
+    }
+   }
+  },
+  {
+   "id": "delivery-pickup",
+   "zh": "宅配與取貨",
+   "en": "Delivery & pickup",
+   "ask_zh": "商店頁面是否說明宅配到府與門市／超商取貨？",
+   "ask_en": "Does the listing describe home delivery and store or convenience-store pickup?",
+   "cells": {
+    "watsons": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id477968775",
+     "evidence": ["閃電送最快1小時宅配到府", "全台近600家門市皆可快速取貨，最快可於1小時內憑簡訊通知門市取貨。"]
+    },
+    "cosmed": { "value": "no-evidence" },
+    "poya": { "value": "no-evidence" },
+    "oliveyoung": { "value": "no-evidence" },
+    "momo": {
+     "value": "yes", "verified": true, "sourceType": "app-store-listing",
+     "source": "https://apps.apple.com/tw/app/id861796017",
+     "evidence": ["momo APP提供數百萬件商品隨搜隨買、24h快速到貨、超商取貨、3h超市服務，讓您購物最便利。"]
+    }
+   }
+  }
+ ]
+}

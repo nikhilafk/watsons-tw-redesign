@@ -1,0 +1,1082 @@
+<!doctype html>
+<!--
+  PROCESS — the front door. The Design Thinking stages 00 → 05 in the course's order,
+  linking to everything else on the site.
+
+  Real content on this page: the designers' observation of the current app (stage 00), the three
+  concept directions and the selection (03), the two information architectures and the wireframes
+  (03/04), both prototypes (04) and the test protocol and tasks (05).
+  Rendered elsewhere: stages 00–02 desk research, injected into the .research-mount points by
+  assets/research.js from assets/research-data.js. Those two files may not exist yet; the page must
+  work without them (the mounts simply keep their fallback line).
+  Nothing here is a usability-test result. Anything the team has not produced yet is a .slot.
+
+  Layout and behaviour of this page only: assets/process.css, assets/process.js.
+-->
+<html lang="zh-Hant-TW" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="設計流程｜屈臣氏之窗 設計報告" data-en="Process | Watsons Window design report">設計流程｜屈臣氏之窗 設計報告</title>
+  <meta name="description" content="台灣屈臣氏 App 重新設計：設計流程 00–05、兩個互動原型與易用性測試計畫（非官方學術專題）。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/watsons-logotype.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/process.css">
+  <script src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳到主要內容" data-en="Skip to content">跳到主要內容</a>
+
+  <!-- ═══ HEADER (identical on every page) ═══ -->
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+        <span class="brand-note">非官方學術專題<br>Unofficial academic project</span>
+      </a>
+      <nav class="site-nav" aria-label="網站頁面" data-zh-aria-label="網站頁面" data-en-aria-label="Site pages">
+        <a href="index.html" data-zh="流程" data-en="Process">流程</a>
+        <a href="prototype.html" data-zh="原型" data-en="Prototypes">原型</a>
+        <a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a>
+        <a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a>
+        <a href="submit.html" data-zh="繳交" data-en="Submission">繳交</a>
+        <a class="site-nav-aux" href="sheets.html" data-zh="資料收集設定" data-en="Data collection">資料收集設定</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="語言 Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="p-hero">
+          <div class="p-hero-text">
+            <p class="eyebrow"><span data-cfg="project.course">使用者經驗設計（B）</span> · <span data-zh="非官方學術專題" data-en="Unofficial academic project">非官方學術專題</span></p>
+            <h1 class="display" data-cfg="project.name">屈臣氏 App 重新設計</h1>
+            <p class="lede" data-zh="把台灣屈臣氏 App 重新設計一次，再用同一組任務，和現行 App 的重現版本並排做易用性測試。" data-en="A redesign of the Watsons Taiwan app, tested task for task against a working recreation of the current app.">把台灣屈臣氏 App 重新設計一次，再用同一組任務，和現行 App 的重現版本並排做易用性測試。</p>
+            <div class="btn-row mt-3">
+              <a class="btn" href="old/index.html" data-zh="開啟舊版原型" data-en="Open the old prototype">開啟舊版原型</a>
+              <a class="btn btn--primary" href="new/" data-zh="開啟新版原型" data-en="Open the new prototype">開啟新版原型</a>
+              <a class="btn" href="prototype.html" data-zh="兩版並排比較" data-en="Compare side by side">兩版並排比較</a>
+            </div>
+            <dl class="hero-meta">
+              <div><dt data-zh="課程" data-en="Course">課程</dt><dd data-cfg="project.course">使用者經驗設計（B）</dd></div>
+              <div><dt data-zh="原型" data-en="Prototypes">原型</dt><dd data-zh="舊版與新版，都能操作" data-en="Old and new, both live">舊版與新版，都能操作</dd></div>
+              <div><dt data-zh="測試任務" data-en="Tasks">測試任務</dt><dd data-zh="4 項，先舊版後新版" data-en="Four, old first">4 項，先舊版後新版</dd></div>
+            </dl>
+          </div>
+
+          <div class="p-hero-phones">
+            <figure class="phone">
+              <p class="phone-label"><span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span></p>
+              <img src="img/process-old-home.jpg" width="786" height="1704" alt="舊版原型首頁：輪播廣告、圓形捷徑與折價券區" data-zh-alt="舊版原型首頁：輪播廣告、圓形捷徑與折價券區" data-en-alt="Old prototype, home: banner carousel, round shortcuts and a coupon rail">
+            </figure>
+            <figure class="phone">
+              <p class="phone-label"><span class="tag tag--new" data-zh="新版" data-en="New">新版</span></p>
+              <img src="img/process-new-today.jpg" width="786" height="1704" alt="新版原型「今日」頁：單一季節主題與課題縮圖列" data-zh-alt="新版原型「今日」頁：單一季節主題與課題縮圖列" data-en-alt="New prototype, Today: one seasonal theme and a row of concerns">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ WHAT IS ON THIS SITE ═══════════════ -->
+    <section class="section p-anchor" id="contents" aria-labelledby="contents-title">
+      <div class="wrap">
+        <div class="p-rail-head">
+          <div>
+            <p class="eyebrow" data-zh="期末繳交清單對照" data-en="The final checklist, mapped">期末繳交清單對照</p>
+            <h2 id="contents-title" data-zh="老師要的六樣東西，在這個網站的哪裡" data-en="The six items asked for, and where they are">老師要的六樣東西，在這個網站的哪裡</h2>
+          </div>
+          <p class="p-note" data-zh="整份專題交在同一個網站上：原型就是這裡的 old/ 與 new/。" data-en="The whole project is delivered as one website: the prototypes are this site’s old/ and new/.">整份專題交在同一個網站上：原型就是這裡的 old/ 與 new/。</p>
+        </div>
+
+        <ol class="p-onsite mt-3">
+          <li>
+            <span class="p-onsite-n num">01</span>
+            <span class="p-onsite-what" data-zh="專題名稱" data-en="Project name">專題名稱</span>
+            <span class="p-onsite-where"><span data-cfg="project.name">屈臣氏 App 重新設計</span> · <a href="index.html" data-zh="本頁" data-en="this page">本頁</a></span>
+          </li>
+          <li>
+            <span class="p-onsite-n num">02</span>
+            <span class="p-onsite-what" data-zh="舊版原型連結" data-en="Old-version prototype link">舊版原型連結</span>
+            <span class="p-onsite-where"><a href="old/index.html" data-zh="開啟舊版原型（old/）" data-en="Open the old prototype (old/)">開啟舊版原型（old/）</a></span>
+          </li>
+          <li>
+            <span class="p-onsite-n num">03</span>
+            <span class="p-onsite-what" data-zh="新版原型連結" data-en="New-version prototype link">新版原型連結</span>
+            <span class="p-onsite-where"><a href="new/" data-zh="開啟新版原型（new/）" data-en="Open the new prototype (new/)">開啟新版原型（new/）</a></span>
+          </li>
+          <li>
+            <span class="p-onsite-n num">04</span>
+            <span class="p-onsite-what" data-zh="問卷連結" data-en="Questionnaire link">問卷連結</span>
+            <span class="p-onsite-where"><a href="test.html" data-zh="測試工具（含 SUS 問卷）" data-en="Testing kit (with the SUS questionnaire)">測試工具（含 SUS 問卷）</a></span>
+          </li>
+          <li>
+            <span class="p-onsite-n num">05</span>
+            <span class="p-onsite-what" data-zh="影片連結" data-en="Video link">影片連結</span>
+            <span class="p-onsite-where"><a href="submit.html" data-zh="繳交頁（影片與檔案）" data-en="Submission page (video and files)">繳交頁（影片與檔案）</a></span>
+          </li>
+          <li>
+            <span class="p-onsite-n num">06</span>
+            <span class="p-onsite-what" data-zh="期末報告 PDF / PPT" data-en="Final report, PDF / PPT">期末報告 PDF / PPT</span>
+            <span class="p-onsite-where"><a href="results.html" data-zh="測試報告（可列印成 PDF）" data-en="Report (prints to PDF)">測試報告（可列印成 PDF）</a> · <a href="submit.html" data-zh="繳交頁" data-en="Submission">繳交頁</a></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════════ STAGE RAIL 00–05 ═══════════════ -->
+    <section class="section p-anchor" id="stages" aria-labelledby="rail-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="dark p-rail">
+          <div class="p-rail-head">
+            <div>
+              <p class="eyebrow" data-zh="設計思考流程" data-en="The design thinking process">設計思考流程</p>
+              <h2 id="rail-title" data-zh="六個階段，照課程的順序" data-en="Six stages, in the course’s order">六個階段，照課程的順序</h2>
+            </div>
+            <p class="p-note" data-zh="右邊的標記只說明「這個網站上現在有什麼」，不是進度自評。還需要小組自己動手的地方都寫明了。" data-en="The markers say only what is on this site now; they are not a self-assessment. Everything still waiting on the team is named.">右邊的標記只說明「這個網站上現在有什麼」，不是進度自評。還需要小組自己動手的地方都寫明了。</p>
+          </div>
+
+          <ol class="stage-index" id="stage-rail">
+            <li data-stage="00"><a href="#stage-00">
+              <span class="stage-index-num">00</span>
+              <span class="stage-index-title"><span data-zh="研究與分析" data-en="Research and analysis">研究與分析</span><span class="stage-index-sub" data-zh="五個同類 App 的桌面研究，加上設計者自己對現行 App 的觀察" data-en="Desk research on five comparable apps, plus the designers’ own observation of the current app">五個同類 App 的桌面研究，加上設計者自己對現行 App 的觀察</span></span>
+              <span class="status status--partial" data-zh="部分完成" data-en="Partly done">部分完成</span>
+            </a></li>
+            <li data-stage="01"><a href="#stage-01">
+              <span class="stage-index-num">01</span>
+              <span class="stage-index-title"><span data-zh="同理" data-en="Empathize">同理</span><span class="stage-index-sub" data-zh="公開商店評論的編碼分析；小組自己的訪談與問卷待填入" data-en="Coded analysis of public store reviews; the team’s own interviews and questionnaire still to come">公開商店評論的編碼分析；小組自己的訪談與問卷待填入</span></span>
+              <span class="status status--todo" data-zh="待填入" data-en="To be filled in">待填入</span>
+            </a></li>
+            <li data-stage="02"><a href="#stage-02">
+              <span class="stage-index-num">02</span>
+              <span class="stage-index-title"><span data-zh="定義" data-en="Define">定義</span><span class="stage-index-sub" data-zh="現行 App 的啟發式檢視、問題陳述與設計目標" data-en="Heuristic review of the current app, problem statements and objectives">現行 App 的啟發式檢視、問題陳述與設計目標</span></span>
+              <span class="status status--todo" data-zh="待填入" data-en="To be filled in">待填入</span>
+            </a></li>
+            <li data-stage="03"><a href="#stage-03">
+              <span class="stage-index-num">03</span>
+              <span class="stage-index-title"><span data-zh="發想" data-en="Ideate">發想</span><span class="stage-index-sub" data-zh="三個概念方向、選擇理由，以及新舊兩套資訊架構圖" data-en="Three concept directions, the reason one was chosen, and both information architectures">三個概念方向、選擇理由，以及新舊兩套資訊架構圖</span></span>
+              <span class="status status--done" data-zh="已有內容" data-en="Has content">已有內容</span>
+            </a></li>
+            <li data-stage="04"><a href="#stage-04">
+              <span class="stage-index-num">04</span>
+              <span class="stage-index-title"><span data-zh="原型" data-en="Prototype">原型</span><span class="stage-index-sub" data-zh="線框稿、舊版重現與新版重新設計，兩者都能實際操作" data-en="Wireframes, the recreated old version and the redesign; both are live">線框稿、舊版重現與新版重新設計，兩者都能實際操作</span></span>
+              <span class="status status--done" data-zh="已有內容" data-en="Has content">已有內容</span>
+            </a></li>
+            <li data-stage="05"><a href="#stage-05">
+              <span class="stage-index-num">05</span>
+              <span class="stage-index-title"><span data-zh="測試" data-en="Test">測試</span><span class="stage-index-sub" data-zh="測試流程與四項任務已就緒；受測者資料與結果尚未收集" data-en="The protocol and the four tasks are ready; no participant data has been collected yet">測試流程與四項任務已就緒；受測者資料與結果尚未收集</span></span>
+              <span class="status status--partial" data-zh="部分完成" data-en="Partly done">部分完成</span>
+            </a></li>
+          </ol>
+
+          <p class="p-note mt-3 l-zh">易用性測試的結果目前還不存在。小組會用這個網站上的<a href="test.html">測試工具</a>收集，結果整理在<a href="results.html">測試報告</a>。這一頁不會出現任何虛構的人數、秒數、分數或結論。</p>
+          <p class="p-note mt-3 l-en">No usability-test results exist yet. The team will collect them with the <a href="test.html">testing kit</a> on this site and write them up in the <a href="results.html">report</a>. No invented participants, timings, scores or conclusions appear on this page.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <!-- ═══════════════ 00 RESEARCH & ANALYSIS ═══════════════ -->
+      <section class="stage p-anchor" id="stage-00" aria-labelledby="t00">
+        <div class="stage-num" aria-hidden="true">00</div>
+        <div class="stage-main">
+          <p class="stage-en">Research &amp; Analysis</p>
+          <h2 class="stage-title" id="t00" data-zh="研究與分析" data-en="Research and analysis">研究與分析</h2>
+          <p class="stage-req" data-zh="課程要求：比較 3–5 個同類 App，並說明選擇原因。" data-en="Course requirement: compare 3–5 similar apps and explain why they were chosen.">課程要求：比較 3–5 個同類 App，並說明選擇原因。</p>
+          <p class="l-zh">這個階段要先弄清楚：這一類 App 現在長什麼樣子、彼此怎麼做同一件事，以及現行的屈臣氏 App 站在什麼位置。下面的比較來自五個 App 公開的商店頁面（評分、功能說明與商店顯示的評論），屬於<strong>桌面研究</strong>，不是使用者訪談。</p>
+          <p class="l-en">This stage establishes what apps of this kind look like today, how they each solve the same jobs, and where the current Watsons app sits among them. The comparison below is built from five apps’ public store listings (ratings, descriptions and the reviews the stores display). It is <strong>desk research</strong>, not interviews.</p>
+
+          <div id="research-00" class="research-mount"><p class="muted" data-zh="桌面研究內容載入中；若未顯示，請重新整理。" data-en="Desk research is loading; refresh if it does not appear.">桌面研究內容載入中；若未顯示，請重新整理。</p></div>
+
+          <h3 data-zh="設計者對現行 App 的觀察" data-en="The designers’ observation of the current app">設計者對現行 App 的觀察</h3>
+          <p class="p-kicker">
+            <span class="tag tag--observed" data-zh="設計者從截圖觀察，非使用者研究" data-en="Observed by the designers from screenshots, not user research">設計者從截圖觀察，非使用者研究</span>
+          </p>
+          <p class="l-zh">下面七張是現行台灣屈臣氏 App 的截圖，也是整個專題的起點。問題清單是<strong>設計者看著這些截圖整理出來的</strong>：它描述畫面上看得到的事，不代表任何使用者這樣說，也不是測試結果。使用者說了什麼，請看 01 的評論分析與 05 的測試。</p>
+          <p class="l-en">These seven screenshots of the current Watsons Taiwan app are where the project starts. The list below is <strong>what the designers can see in them</strong>: it describes the screens, not what any user said, and it is not a test result. For what users said, see the review analysis in 01 and the test in 05.</p>
+
+          <div class="phone-row mt-2">
+            <figure class="phone phone--sm">
+              <p class="phone-label">01</p>
+              <img src="img/old-01-splash.jpg" width="630" height="1400" alt="現行 App 啟動畫面" data-zh-alt="現行 App 啟動畫面" data-en-alt="Current app, splash screen">
+              <figcaption class="figure-cap" data-zh="啟動畫面" data-en="Splash screen">啟動畫面</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <p class="phone-label">02</p>
+              <img src="img/old-02-home-top.jpg" width="630" height="1400" alt="現行 App 首頁上半：輪播廣告、圓形捷徑、折價神券專區" data-zh-alt="現行 App 首頁上半：輪播廣告、圓形捷徑、折價神券專區" data-en-alt="Current app, top of home: banner carousel, round shortcuts, coupon rail">
+              <figcaption class="figure-cap" data-zh="首頁上半：輪播、捷徑、折價券" data-en="Home, top: carousel, shortcuts, coupons">首頁上半：輪播、捷徑、折價券</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <p class="phone-label">03</p>
+              <img src="img/old-03-categories.jpg" width="630" height="1400" alt="現行 App 分類頁：分類與品牌兩個頁籤" data-zh-alt="現行 App 分類頁：分類與品牌兩個頁籤" data-en-alt="Current app, categories: department and brand tabs">
+              <figcaption class="figure-cap" data-zh="分類：部門與品牌" data-en="Categories: departments and brands">分類：部門與品牌</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <p class="phone-label">04</p>
+              <img src="img/old-04-discover.jpg" width="630" height="1400" alt="現行 App 發現頁：WATSLive 直播區" data-zh-alt="現行 App 發現頁：WATSLive 直播區" data-en-alt="Current app, Discover: the WATSLive stream area">
+              <figcaption class="figure-cap" data-zh="發現：直播與好文" data-en="Discover: streams and articles">發現：直播與好文</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <p class="phone-label">05</p>
+              <img src="img/old-05-member-center.jpg" width="630" height="1400" alt="現行 App 會員中心：會員卡、美肌檔案、電子錢包與工具" data-zh-alt="現行 App 會員中心：會員卡、美肌檔案、電子錢包與工具" data-en-alt="Current app, member centre: card, skin profile, wallet and tools">
+              <figcaption class="figure-cap" data-zh="會員中心" data-en="Member centre">會員中心</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <p class="phone-label">06</p>
+              <img src="img/old-06-home-mid.jpg" width="630" height="1400" alt="現行 App 首頁中段：銀行優惠與需要輸入代碼的折扣碼橫幅" data-zh-alt="現行 App 首頁中段：銀行優惠與需要輸入代碼的折扣碼橫幅" data-en-alt="Current app, middle of home: bank offers and coupon-code banners">
+              <figcaption class="figure-cap" data-zh="首頁中段：銀行優惠、折扣碼" data-en="Home, middle: bank offers, coupon codes">首頁中段：銀行優惠、折扣碼</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <p class="phone-label">07</p>
+              <img src="img/old-07-home-lower.jpg" width="630" height="1400" alt="現行 App 首頁下段：熱搜排行與商品頁籤" data-zh-alt="現行 App 首頁下段：熱搜排行與商品頁籤" data-en-alt="Current app, lower home: top searches and product tabs">
+              <figcaption class="figure-cap" data-zh="首頁下段：熱搜與商品頁籤" data-en="Home, lower: top searches and product tabs">首頁下段：熱搜與商品頁籤</figcaption>
+            </figure>
+          </div>
+
+          <ol class="p-observed" data-real="observation">
+            <li>
+              <div>
+                <p data-zh="首頁是一面互相競爭的廣告牆：約 20 張輪播 banner、銀行優惠、兩條折扣碼橫幅、一排折價券，再加上商品頁籤。" data-en="Home is a wall of competing promotions: a carousel of about 20 banners, bank offers, two coupon-code banners, a coupon rail and product tabs.">首頁是一面互相競爭的廣告牆：約 20 張輪播 banner、銀行優惠、兩條折扣碼橫幅、一排折價券，再加上商品頁籤。</p>
+                <p class="p-obs-where" data-zh="見截圖 02、06、07" data-en="See screenshots 02, 06, 07">見截圖 02、06、07</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <p data-zh="同一個目的地有四條路可以到（上方主題頁籤、圓形捷徑、「探索全新APP」圖示、底部分頁），沒有一條讀起來像主要入口。" data-en="The same destinations are reachable four ways — top theme tabs, round shortcuts, the “explore the new app” icons and the bottom tabs — so nothing reads as primary.">同一個目的地有四條路可以到（上方主題頁籤、圓形捷徑、「探索全新APP」圖示、底部分頁），沒有一條讀起來像主要入口。</p>
+                <p class="p-obs-where" data-zh="見截圖 02" data-en="See screenshot 02">見截圖 02</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <p data-zh="折價券要手動輸入代碼：橫幅上寫著「結帳輸入 W12」。" data-en="Coupons need codes typed by hand: the banner reads “enter W12 at checkout”.">折價券要手動輸入代碼：橫幅上寫著「結帳輸入 W12」。</p>
+                <p class="p-obs-where" data-zh="見截圖 06" data-en="See screenshot 06">見截圖 06</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <p data-zh="瀏覽從部門與品牌 logo 開始，沒有任何入口是從「我想解決什麼」出發。" data-en="Browsing starts from departments and brand logos; nothing starts from what the shopper wants to fix.">瀏覽從部門與品牌 logo 開始，沒有任何入口是從「我想解決什麼」出發。</p>
+                <p class="p-obs-where" data-zh="見截圖 03" data-en="See screenshot 03">見截圖 03</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <p data-zh="登入提示和「Top」按鈕浮在內容上；購物袋金額要切到購物袋分頁才看得到。" data-en="A login prompt and a “Top” button float over the content, and the bag total is invisible until the bag tab is opened.">登入提示和「Top」按鈕浮在內容上；購物袋金額要切到購物袋分頁才看得到。</p>
+                <p class="p-obs-where" data-zh="見截圖 02、07" data-en="See screenshots 02, 07">見截圖 02、07</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <p data-zh="「發現」分頁大半是尚未開始的直播版位；美肌檔案則埋在會員中心裡。" data-en="The Discover tab is mostly an empty live-stream placeholder, and the skin profile is buried in the member centre.">「發現」分頁大半是尚未開始的直播版位；美肌檔案則埋在會員中心裡。</p>
+                <p class="p-obs-where" data-zh="見截圖 04、05" data-en="See screenshots 04, 05">見截圖 04、05</p>
+              </div>
+            </li>
+          </ol>
+          <p class="figure-src" data-zh="來源：docs/concepts/README.md「Observed problems in the current app」；截圖拍攝於現行台灣屈臣氏 App。" data-en="Source: docs/concepts/README.md, “Observed problems in the current app”; screenshots taken from the current Watsons Taiwan app.">來源：docs/concepts/README.md「Observed problems in the current app」；截圖拍攝於現行台灣屈臣氏 App。</p>
+        </div>
+      </section>
+
+      <!-- ═══════════════ 01 EMPATHIZE ═══════════════ -->
+      <section class="stage p-anchor" id="stage-01" aria-labelledby="t01">
+        <div class="stage-num" aria-hidden="true">01</div>
+        <div class="stage-main">
+          <p class="stage-en">Empathize</p>
+          <h2 class="stage-title" id="t01" data-zh="同理" data-en="Empathize">同理</h2>
+          <p class="stage-req" data-zh="課程要求：蒐集既有評論，並進行訪談與問卷。" data-en="Course requirement: gather existing reviews, and run interviews and questionnaires.">課程要求：蒐集既有評論，並進行訪談與問卷。</p>
+          <p class="l-zh">這個階段要聽使用者怎麼說。現成可得的是商店上公開的評論：兩位編碼者依同一本編碼簿分別編碼，再對不一致的地方逐條討論、取得共識。這是<strong>二手資料</strong>，能看出抱怨集中在哪裡，但無法代表所有使用者。</p>
+          <p class="l-en">This stage listens to users. What is available without recruiting anyone is the reviews the app stores publish: two coders coded them against one shared codebook and reconciled every disagreement. This is <strong>second-hand material</strong>. It shows where complaints cluster; it cannot speak for all users.</p>
+
+          <div id="research-01" class="research-mount"><p class="muted" data-zh="桌面研究內容載入中；若未顯示，請重新整理。" data-en="Desk research is loading; refresh if it does not appear.">桌面研究內容載入中；若未顯示，請重新整理。</p></div>
+
+          <h3 data-zh="小組自己要做的部分" data-en="What the team collects first-hand">小組自己要做的部分</h3>
+          <div class="slot">
+            <p class="slot-tag" data-zh="待填入 · 由小組填寫" data-en="To be filled in by the team">待填入 · 由小組填寫</p>
+            <h4 class="slot-title" data-zh="設計前的使用者訪談" data-en="User interviews, before the redesign">設計前的使用者訪談</h4>
+            <p class="slot-what" data-zh="需要：受訪人數與招募方式、每位受訪者的背景（性別、年齡、系所／職業、使用屈臣氏 App 的頻率）、訪綱題目，以及逐字稿整理後的主題。引用的句子必須是受訪者的原話，並註明是第幾位受訪者（代號，不寫姓名）。" data-en="Needed: how many people were interviewed and how they were recruited, each person’s background (gender, age, department or occupation, how often they use the Watsons app), the interview guide, and the themes drawn from the transcripts. Any quoted sentence must be the participant’s own words, attributed to a code (never a name).">需要：受訪人數與招募方式、每位受訪者的背景（性別、年齡、系所／職業、使用屈臣氏 App 的頻率）、訪綱題目，以及逐字稿整理後的主題。引用的句子必須是受訪者的原話，並註明是第幾位受訪者（代號，不寫姓名）。</p>
+            <p class="slot-how l-zh">如何加入：編輯 <code>site/index.html</code>，把這個 <code>.slot</code> 區塊換成實際內容（訪談題目用 <code>.ruled</code> 清單，引用用 <code>.quote</code>）。</p>
+            <p class="slot-how l-en">How to add it: edit <code>site/index.html</code> and replace this <code>.slot</code> with the real material (a <code>.ruled</code> list for the questions, <code>.quote</code> for quotations).</p>
+          </div>
+          <div class="slot mt-2">
+            <p class="slot-tag" data-zh="待填入 · 由小組填寫" data-en="To be filled in by the team">待填入 · 由小組填寫</p>
+            <h4 class="slot-title" data-zh="設計前的使用者問卷" data-en="A user questionnaire, before the redesign">設計前的使用者問卷</h4>
+            <p class="slot-what" data-zh="需要：問卷題目全文、發放方式與期間、回收份數、填答者背景分布，以及每一題的統計結果（含題數基數 n）。這份問卷問的是「現在怎麼買、哪裡不順」，和 05 的 SUS 問卷是兩回事。" data-en="Needed: the full set of questions, how and when it was distributed, how many responses came back, the respondents’ background mix, and the result for each item with its base (n). This questionnaire asks how people shop today and where it goes wrong; it is not the SUS questionnaire in stage 05.">需要：問卷題目全文、發放方式與期間、回收份數、填答者背景分布，以及每一題的統計結果（含題數基數 n）。這份問卷問的是「現在怎麼買、哪裡不順」，和 05 的 SUS 問卷是兩回事。</p>
+            <p class="slot-how l-zh">如何加入：編輯 <code>site/index.html</code>，把這個 <code>.slot</code> 換成題目與統計表（<code>.table</code>）。</p>
+            <p class="slot-how l-en">How to add it: edit <code>site/index.html</code> and replace this <code>.slot</code> with the questions and a results <code>.table</code>.</p>
+          </div>
+          <p class="p-note mt-2 l-zh">小組第一手取得的使用者證據，來自易用性測試本身（SUS 分數與測試後訪談），報告在<a href="#stage-05">階段 05</a>與<a href="results.html">測試報告</a>頁。</p>
+          <p class="p-note mt-2 l-en">The team’s own first-hand evidence comes from the usability test itself (SUS scores and the post-test interviews); it is reported in <a href="#stage-05">stage 05</a> and on the <a href="results.html">report</a> page.</p>
+        </div>
+      </section>
+
+      <!-- ═══════════════ 02 DEFINE ═══════════════ -->
+      <section class="stage p-anchor" id="stage-02" aria-labelledby="t02">
+        <div class="stage-num" aria-hidden="true">02</div>
+        <div class="stage-main">
+          <p class="stage-en">Define</p>
+          <h2 class="stage-title" id="t02" data-zh="定義" data-en="Define">定義</h2>
+          <p class="stage-req" data-zh="課程要求：定義問題與設計目標。" data-en="Course requirement: define the problems and the objectives.">課程要求：定義問題與設計目標。</p>
+          <p class="l-zh">把 00 的比較和 01 的評論收斂成幾句話：哪些問題值得處理、對應的設計目標是什麼，以及每一項要用測試裡的哪個數字來檢驗。下面的啟發式檢視是<strong>小組自己的專家檢視</strong>，不是使用者說的話。</p>
+          <p class="l-en">This stage narrows the comparison from 00 and the reviews from 01 into a few sentences: which problems are worth taking on, what the matching objective is, and which measurement in the test will check it. The heuristic review below is the <strong>team’s own expert review</strong>, not something users said.</p>
+
+          <div id="research-02" class="research-mount"><p class="muted" data-zh="桌面研究內容載入中；若未顯示，請重新整理。" data-en="Desk research is loading; refresh if it does not appear.">桌面研究內容載入中；若未顯示，請重新整理。</p></div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ 03 IDEATE ═══════════════ -->
+      <section class="stage p-anchor" id="stage-03" aria-labelledby="t03">
+        <div class="stage-num" aria-hidden="true">03</div>
+        <div class="stage-main">
+          <p class="stage-en">Ideate</p>
+          <h2 class="stage-title" id="t03" data-zh="發想" data-en="Ideate">發想</h2>
+          <p class="stage-req" data-zh="課程要求：畫出資訊架構／心智圖，提出 3–5 個概念，並選定其中一個。" data-en="Course requirement: draw the information architecture or a mind map, propose 3–5 concepts and select one.">課程要求：畫出資訊架構／心智圖，提出 3–5 個概念，並選定其中一個。</p>
+          <p class="l-zh">三個方向各自回答同一個問題：如果逛屈臣氏不是從「分類」開始，那要從哪裡開始？三個方向都做成了實際畫面，再用同一組條件比較。</p>
+          <p class="l-en">Three directions answer the same question: if shopping at Watsons does not start from a department list, where does it start? All three were drawn as real screens, then compared on one set of criteria.</p>
+
+          <figure class="figure figure--wide mt-3" data-real="concepts">
+            <img src="img/concept-all.jpg" width="1600" height="578" alt="三個概念方向的六張畫面並排：A 今日儀式、B 隨手屈臣氏、C 靈感牆" data-zh-alt="三個概念方向的六張畫面並排：A 今日儀式、B 隨手屈臣氏、C 靈感牆" data-en-alt="Six frames side by side from the three concept directions: A Daily ritual, B Watsons at hand, C Inspiration wall">
+            <figcaption class="figure-cap">
+              <span data-zh="三個方向的六張畫面，依 A、B、C 順序排列。" data-en="Six frames from the three directions, in the order A, B, C.">三個方向的六張畫面，依 A、B、C 順序排列。</span>
+              <span class="figure-src" data-zh="來源：docs/concepts/all.png，繪製尺寸 393 × 852。" data-en="Source: docs/concepts/all.png, drawn at 393 × 852.">來源：docs/concepts/all.png，繪製尺寸 393 × 852。</span>
+            </figcaption>
+          </figure>
+
+          <!-- direction A -->
+          <div class="p-concept mt-3">
+            <div class="p-concept-text">
+              <p class="p-concept-letter"><b class="num">A</b><span class="h3" data-zh="今日儀式" data-en="Daily ritual">今日儀式</span></p>
+              <p data-zh="從「課題 → 保養流程 → 購物袋」走：早安問候之後直接問今天想照顧什麼，選了課題就給一套依序的步驟。只有三個文字分頁。" data-en="Runs concern → routine → bag: after a morning greeting it asks what you want to look after today, and a chosen concern becomes an ordered routine. Only three text tabs.">從「課題 → 保養流程 → 購物袋」走：早安問候之後直接問今天想照顧什麼，選了課題就給一套依序的步驟。只有三個文字分頁。</p>
+              <p class="p-note" data-zh="強項：從需求出發的探索最自然。弱項：品牌辨識度低，搜尋與優惠不是主線。" data-en="Strength: concern-led discovery feels most natural. Weakness: low brand recognition, and search and offers are not the main line.">強項：從需求出發的探索最自然。弱項：品牌辨識度低，搜尋與優惠不是主線。</p>
+            </div>
+            <div class="p-concept-frames">
+              <figure class="phone"><img src="img/concept-a1.jpg" width="786" height="1704" alt="方向 A 首頁：早安，今天想照顧什麼" data-zh-alt="方向 A 首頁：早安，今天想照顧什麼" data-en-alt="Direction A, home: good morning, what do you want to look after today"></figure>
+              <figure class="phone"><img src="img/concept-a2.jpg" width="786" height="1704" alt="方向 A 課題頁：換季乾癢的三步驟流程" data-zh-alt="方向 A 課題頁：換季乾癢的三步驟流程" data-en-alt="Direction A, concern page: a three-step routine for seasonal dryness"></figure>
+            </div>
+          </div>
+
+          <!-- direction B -->
+          <div class="p-concept is-picked">
+            <div class="p-concept-text">
+              <p class="p-concept-letter"><b class="num">B</b><span class="h3" data-zh="隨手屈臣氏" data-en="Watsons at hand">隨手屈臣氏</span></p>
+              <p data-zh="浮動 dock 把三個分頁加搜尋放在拇指可及的位置，購物袋列常駐，商品以面板從下方升起、左右滑動就能比較同類商品。畫面以墨綠與米白為底，照片用 logo 稜形的「窗」遮罩。" data-en="A floating dock keeps three tabs and search within thumb reach, a bag bar stays in view, and products rise as a sheet you swipe sideways to compare. Ink-green and rice paper, with photography masked by the logo’s lozenge “window”.">浮動 dock 把三個分頁加搜尋放在拇指可及的位置，購物袋列常駐，商品以面板從下方升起、左右滑動就能比較同類商品。畫面以墨綠與米白為底，照片用 logo 稜形的「窗」遮罩。</p>
+              <p class="p-note" data-zh="強項：品牌辨識度與任務效率都最好，照片整合也最強。弱項：架構最複雜，要靠 dock 把層次壓平。" data-en="Strength: best on brand recognition, task efficiency and photography. Weakness: the richest structure, which the dock has to flatten.">強項：品牌辨識度與任務效率都最好，照片整合也最強。弱項：架構最複雜，要靠 dock 把層次壓平。</p>
+              <p><span class="p-concept-pick" data-zh="選定方向" data-en="Selected">選定方向</span></p>
+            </div>
+            <div class="p-concept-frames">
+              <figure class="phone"><img src="img/concept-b1.jpg" width="786" height="1704" alt="方向 B 今日頁：冬季保濕週主題與浮動 dock" data-zh-alt="方向 B 今日頁：冬季保濕週主題與浮動 dock" data-en-alt="Direction B, Today: a winter moisture theme and the floating dock"></figure>
+              <figure class="phone"><img src="img/concept-b2.jpg" width="786" height="1704" alt="方向 B 商品面板：可左右滑動比較的商品頁" data-zh-alt="方向 B 商品面板：可左右滑動比較的商品頁" data-en-alt="Direction B, product sheet: swipe sideways to compare"></figure>
+            </div>
+          </div>
+
+          <!-- direction C -->
+          <div class="p-concept">
+            <div class="p-concept-text">
+              <p class="p-concept-letter"><b class="num">C</b><span class="h3" data-zh="靈感牆" data-en="Inspiration wall">靈感牆</span></p>
+              <p data-zh="整頁的垂直影像故事，畫面上的圓點就是商品熱點，點一下看這個妝容用到什麼。" data-en="Full-screen vertical stories where dots on the image are shoppable hotspots: tap one to see what the look is made of.">整頁的垂直影像故事，畫面上的圓點就是商品熱點，點一下看這個妝容用到什麼。</p>
+              <p class="p-note" data-zh="強項：視覺最有力。弱項：搜尋、比價與結帳都不好做，不適合用來做任務比較測試。" data-en="Strength: the strongest imagery. Weakness: search, price comparison and checkout all become awkward, which makes it a poor base for a task-based comparison.">強項：視覺最有力。弱項：搜尋、比價與結帳都不好做，不適合用來做任務比較測試。</p>
+            </div>
+            <div class="p-concept-frames">
+              <figure class="phone"><img src="img/concept-c1.jpg" width="786" height="1704" alt="方向 C 影像故事：畫面上的商品熱點" data-zh-alt="方向 C 影像故事：畫面上的商品熱點" data-en-alt="Direction C, image story with shoppable hotspots"></figure>
+              <figure class="phone"><img src="img/concept-c2.jpg" width="786" height="1704" alt="方向 C：這個妝容用到的三樣商品" data-zh-alt="方向 C：這個妝容用到的三樣商品" data-en-alt="Direction C: the three products used in this look"></figure>
+            </div>
+          </div>
+
+          <h3 data-zh="三個方向的比較" data-en="The three directions compared">三個方向的比較</h3>
+          <div class="table-wrap">
+            <table class="table table--compact">
+              <caption class="sr-only" data-zh="三個概念方向在八項條件上的比較" data-en="The three concept directions compared on eight criteria">三個概念方向在八項條件上的比較</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="條件" data-en="Criterion">條件</th>
+                  <th scope="col" data-zh="A 今日儀式" data-en="A Daily ritual">A 今日儀式</th>
+                  <th scope="col" data-zh="B 隨手屈臣氏" data-en="B Watsons at hand">B 隨手屈臣氏</th>
+                  <th scope="col" data-zh="C 靈感牆" data-en="C Inspiration wall">C 靈感牆</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="架構" data-en="Architecture">架構</th>
+                  <td data-zh="課題 → 流程 → 購物袋；三個文字分頁" data-en="Concern → routine → bag; three text tabs">課題 → 流程 → 購物袋；三個文字分頁</td>
+                  <td data-zh="浮動 dock（三個分頁＋搜尋）、常駐購物袋列，商品以面板開啟" data-en="Floating dock (three tabs plus search), persistent bag bar, products open as sheets">浮動 dock（三個分頁＋搜尋）、常駐購物袋列，商品以面板開啟</td>
+                  <td data-zh="整頁垂直故事，商品為畫面熱點" data-en="Full-screen vertical stories with shoppable hotspots">整頁垂直故事，商品為畫面熱點</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="探索方式" data-en="Discovery">探索方式</th>
+                  <td data-zh="依課題" data-en="By concern">依課題</td>
+                  <td data-zh="搜尋優先，加上課題窗；左右滑動比較商品" data-en="Search-first plus concern windows; swipe between product sheets to compare">搜尋優先，加上課題窗；左右滑動比較商品</td>
+                  <td data-zh="視覺，點熱點" data-en="Visual, tap hotspots">視覺，點熱點</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="視覺" data-en="Visual">視覺</th>
+                  <td data-zh="米紙底色、通透的明體標題" data-en="Rice paper, airy Ming headlines">米紙底色、通透的明體標題</td>
+                  <td data-zh="墨綠與米紙，照片以 logo 稜形窗遮罩，去背商品疊在上面" data-en="Ink-green and rice paper, photography masked by the logo lozenge, cutouts layered over it">墨綠與米紙，照片以 logo 稜形窗遮罩，去背商品疊在上面</td>
+                  <td data-zh="電影感滿版，厚重無襯線字" data-en="Cinematic full-bleed, heavy sans">電影感滿版，厚重無襯線字</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="原創性" data-en="Originality">原創性</th>
+                  <td data-zh="中" data-en="Medium">中</td>
+                  <td data-zh="高" data-en="High">高</td>
+                  <td data-zh="高" data-en="High">高</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="照片整合" data-en="Photography integration">照片整合</th>
+                  <td data-zh="好" data-en="Good">好</td>
+                  <td data-zh="最強" data-en="Strongest">最強</td>
+                  <td data-zh="強，但只有一種調子" data-en="Strong, one-note">強，但只有一種調子</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="品牌辨識度" data-en="Brand recognition">品牌辨識度</th>
+                  <td data-zh="低" data-en="Low">低</td>
+                  <td data-zh="高" data-en="High">高</td>
+                  <td data-zh="低" data-en="Low">低</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="任務效率（搜尋、優惠、結帳）" data-en="Task efficiency (search, deals, cart)">任務效率（搜尋、優惠、結帳）</th>
+                  <td data-zh="對「什麼適合我」很好" data-en="Good for “what suits me”">對「什麼適合我」很好</td>
+                  <td data-zh="整體最好" data-en="Best overall">整體最好</td>
+                  <td data-zh="弱" data-en="Weak">弱</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="適合做對照測試" data-en="Fit for comparative testing">適合做對照測試</th>
+                  <td data-zh="好" data-en="Good">好</td>
+                  <td data-zh="最適合" data-en="Best">最適合</td>
+                  <td data-zh="不適合" data-en="Poor">不適合</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-zh="來源：docs/concepts/README.md。評語是設計者在繪製後的判斷，不是測試結果。" data-en="Source: docs/concepts/README.md. The judgements are the designers’ own after drawing the frames; they are not test results.">來源：docs/concepts/README.md。評語是設計者在繪製後的判斷，不是測試結果。</p>
+
+          <div class="callout mt-3">
+            <h4 class="h4" data-zh="選定：B，並嫁接 A 與 C 的長處" data-en="Selected: B, with grafts from A and C">選定：B，並嫁接 A 與 C 的長處</h4>
+            <p class="l-zh">B 是架構主體。A 從課題出發的探索方式成為「<strong>課題</strong>」分頁與它底下的保養流程頁；C 可點選的影像故事成為「今日」頁上的一個模組。原本要手動輸入的折價券代碼，改成在購物袋裡<strong>自動挑選最划算的折價券</strong>。</p>
+            <p class="l-en">B provides the architecture. A’s concern-led discovery becomes the <strong>課題 (Concerns)</strong> tab and its routine pages; C’s shoppable imagery becomes a module on the Today page. The typed coupon code is replaced by <strong>automatic best-offer selection</strong> in the bag.</p>
+          </div>
+
+          <h3 data-zh="資訊架構：現行 App 與新版" data-en="Information architecture: the current app and the new one">資訊架構：現行 App 與新版</h3>
+          <p class="l-zh">同樣的商品、同樣的任務，兩種放法。左邊是現行 App 的五個底部分頁；右邊是新版的浮動 dock 與覆蓋式面板。</p>
+          <p class="l-en">The same products and the same tasks, arranged two ways. On the left, the current app’s five bottom tabs; on the right, the new version’s floating dock and overlay sheets.</p>
+
+          <div class="p-diagrams mt-3" data-real="ia">
+            <!-- ── OLD IA ── -->
+            <figure class="p-diagram">
+              <div class="p-diagram-head">
+                <span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span>
+                <h4 data-zh="現行 App 的架構" data-en="The current app’s architecture">現行 App 的架構</h4>
+              </div>
+              <svg viewBox="0 0 340 592" role="img" aria-labelledby="ia-old-t ia-old-d">
+                <title id="ia-old-t" data-zh="現行屈臣氏 App 的資訊架構圖" data-en="Information architecture of the current Watsons app">現行屈臣氏 App 的資訊架構圖</title>
+                <desc id="ia-old-d" data-zh="五個底部分頁：首頁、分類、發現、購物袋、會員中心，各自列出底下的內容。" data-en="Five bottom tabs — home, categories, discover, bag and member centre — each with what sits under it.">五個底部分頁：首頁、分類、發現、購物袋、會員中心，各自列出底下的內容。</desc>
+
+                <rect class="ia-root" x="6" y="6" width="190" height="26" rx="3"/>
+                <text class="ia-root-t" x="18" y="23" data-zh="屈臣氏 App（現行）" data-en="Watsons app (current)">屈臣氏 App（現行）</text>
+                <path class="ia-spine" d="M24 32 V 460"/>
+
+                <!-- 首頁 -->
+                <path class="ia-spine" d="M24 60 H 38"/>
+                <rect class="ia-tabbox" x="38" y="48" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="64" data-zh="首頁" data-en="Home">首頁</text>
+                <path class="ia-line" d="M48 76 V 178.5"/>
+                <path class="ia-line" d="M48 82.5 H 56 M48 98.5 H 56 M48 114.5 H 56 M48 130.5 H 56 M48 146.5 H 56 M48 162.5 H 56 M48 178.5 H 56"/>
+                <text class="ia-child-t" x="60" y="86" data-zh="搜尋（右上角圖示）" data-en="Search (icon, top right)">搜尋（右上角圖示）</text>
+                <text class="ia-child-t" x="60" y="102" data-zh="輪播 banner 約 20 張" data-en="Banner carousel, ~20 slides">輪播 banner 約 20 張</text>
+                <text class="ia-child-t" x="60" y="118" data-zh="圓形捷徑 ×10" data-en="Round shortcuts ×10">圓形捷徑 ×10</text>
+                <text class="ia-child-t" x="60" y="134" data-zh="「探索全新APP」捷徑 ×10" data-en="“Explore the new app” shortcuts ×10">「探索全新APP」捷徑 ×10</text>
+                <text class="ia-child-t" x="60" y="150" data-zh="折價神券專區・銀行優惠" data-en="Coupon rail, bank offers">折價神券專區・銀行優惠</text>
+                <text class="ia-child-t" x="60" y="166" data-zh="主題頁籤 ×8 → 商品列表" data-en="Theme tabs ×8 → product list">主題頁籤 ×8 → 商品列表</text>
+                <text class="ia-child-t" x="60" y="182" data-zh="熱搜排行・商品頁籤" data-en="Top searches, product tabs">熱搜排行・商品頁籤</text>
+
+                <!-- 分類 -->
+                <path class="ia-spine" d="M24 212 H 38"/>
+                <rect class="ia-tabbox" x="38" y="200" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="216" data-zh="分類" data-en="Categories">分類</text>
+                <path class="ia-line" d="M48 228 V 266.5"/>
+                <path class="ia-line" d="M48 234.5 H 56 M48 250.5 H 56 M48 266.5 H 56"/>
+                <text class="ia-child-t" x="60" y="238" data-zh="「分類」「品牌」兩個頁籤" data-en="Two tabs: departments, brands">「分類」「品牌」兩個頁籤</text>
+                <text class="ia-child-t" x="60" y="254" data-zh="左側部門 → 子分類 → 商品列表" data-en="Departments → sub-category → list">左側部門 → 子分類 → 商品列表</text>
+                <text class="ia-child-t" x="60" y="270" data-zh="品牌 A–Z 索引 → 品牌頁" data-en="Brand A–Z index → brand page">品牌 A–Z 索引 → 品牌頁</text>
+
+                <!-- 發現 -->
+                <path class="ia-spine" d="M24 300 H 38"/>
+                <rect class="ia-tabbox" x="38" y="288" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="304" data-zh="發現" data-en="Discover">發現</text>
+                <path class="ia-line" d="M48 316 V 338.5"/>
+                <path class="ia-line" d="M48 322.5 H 56 M48 338.5 H 56"/>
+                <text class="ia-child-t" x="60" y="326" data-zh="WATSLive 直播（僅節目預告）" data-en="WATSLive streams (schedule only)">WATSLive 直播（僅節目預告）</text>
+                <text class="ia-child-t" x="60" y="342" data-zh="好文推薦" data-en="Recommended articles">好文推薦</text>
+
+                <!-- 購物袋 -->
+                <path class="ia-spine" d="M24 372 H 38"/>
+                <rect class="ia-tabbox" x="38" y="360" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="376" data-zh="購物袋" data-en="Bag">購物袋</text>
+                <path class="ia-line" d="M48 388 V 426.5"/>
+                <path class="ia-line" d="M48 394.5 H 56 M48 410.5 H 56 M48 426.5 H 56"/>
+                <text class="ia-child-t" x="60" y="398" data-zh="商品清單（金額藏在分頁裡）" data-en="Item list (total hidden in the tab)">商品清單（金額藏在分頁裡）</text>
+                <text class="ia-child-t" x="60" y="414" data-zh="結帳：折價券需輸入代碼" data-en="Checkout: coupon code typed by hand">結帳：折價券需輸入代碼</text>
+                <text class="ia-child-t" x="60" y="430" data-zh="訂單完成" data-en="Order placed">訂單完成</text>
+
+                <!-- 會員中心 -->
+                <path class="ia-spine" d="M24 460 H 38"/>
+                <rect class="ia-tabbox" x="38" y="448" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="464" data-zh="會員中心" data-en="Member centre">會員中心</text>
+                <path class="ia-line" d="M48 476 V 562.5"/>
+                <path class="ia-line" d="M48 482.5 H 56 M48 498.5 H 56 M48 514.5 H 56 M48 530.5 H 56 M48 546.5 H 56 M48 562.5 H 56"/>
+                <text class="ia-child-t" x="60" y="486" data-zh="寵i會員卡・條碼" data-en="Member card and barcode">寵i會員卡・條碼</text>
+                <text class="ia-child-t" x="60" y="502" data-zh="美肌檔案" data-en="Skin profile">美肌檔案</text>
+                <text class="ia-child-t" x="60" y="518" data-zh="我的訂單" data-en="My orders">我的訂單</text>
+                <text class="ia-child-t" x="60" y="534" data-zh="電子錢包：點數・折價券・票券" data-en="Wallet: points, coupons, vouchers">電子錢包：點數・折價券・票券</text>
+                <text class="ia-child-t" x="60" y="550" data-zh="工具：查詢門市・好文・型錄・客服" data-en="Tools: stores, articles, catalogue, help">工具：查詢門市・好文・型錄・客服</text>
+                <text class="ia-child-t" x="60" y="566" data-zh="更多：常見問題・會員權益" data-en="More: FAQ, member benefits">更多：常見問題・會員權益</text>
+              </svg>
+              <figcaption class="figure-cap" data-zh="讀自現行 App 的七張截圖與舊版原型 site/old/。" data-en="Read from the seven screenshots of the current app and from the old prototype, site/old/.">讀自現行 App 的七張截圖與舊版原型 site/old/。</figcaption>
+            </figure>
+
+            <!-- ── NEW IA ── -->
+            <figure class="p-diagram">
+              <div class="p-diagram-head">
+                <span class="tag tag--new" data-zh="新版" data-en="New">新版</span>
+                <h4 data-zh="新版「屈臣氏之窗」的架構" data-en="The new “Watsons Window” architecture">新版「屈臣氏之窗」的架構</h4>
+              </div>
+              <svg viewBox="0 0 340 736" role="img" aria-labelledby="ia-new-t ia-new-d">
+                <title id="ia-new-t" data-zh="新版「屈臣氏之窗」的資訊架構圖" data-en="Information architecture of the new “Watsons Window”">新版「屈臣氏之窗」的資訊架構圖</title>
+                <desc id="ia-new-d" data-zh="浮動 dock 的三個分頁加搜尋，以及不離開目前畫面的三組覆蓋式面板。" data-en="Three dock tabs plus search, and three overlay sheets that never leave the current screen.">浮動 dock 的三個分頁加搜尋，以及不離開目前畫面的三組覆蓋式面板。</desc>
+
+                <rect class="ia-root" x="6" y="6" width="214" height="26" rx="3"/>
+                <text class="ia-root-t" x="18" y="23" data-zh="浮動 dock（拇指可及）" data-en="Floating dock (within thumb reach)">浮動 dock（拇指可及）</text>
+                <path class="ia-spine" d="M24 32 V 340"/>
+
+                <!-- 今日 -->
+                <path class="ia-spine" d="M24 60 H 38"/>
+                <rect class="ia-tabbox" x="38" y="48" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="64" data-zh="今日" data-en="Today">今日</text>
+                <path class="ia-line" d="M48 76 V 130.5"/>
+                <path class="ia-line" d="M48 82.5 H 56 M48 98.5 H 56 M48 114.5 H 56 M48 130.5 H 56"/>
+                <text class="ia-child-t" x="60" y="86">/</text>
+                <text class="ia-child-t" x="60" y="102" data-zh="本季主題 → 故事 /story/[id]" data-en="Seasonal theme → story /story/[id]">本季主題 → 故事 /story/[id]</text>
+                <text class="ia-child-t" x="60" y="118" data-zh="今天想照顧什麼 → 課題" data-en="“What today?” → concerns">今天想照顧什麼 → 課題</text>
+                <text class="ia-child-t" x="60" y="134" data-zh="推薦商品 → 商品面板" data-en="Picks → product sheet">推薦商品 → 商品面板</text>
+
+                <!-- 課題 -->
+                <path class="ia-spine" d="M24 164 H 38"/>
+                <rect class="ia-tabbox" x="38" y="152" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="168" data-zh="課題" data-en="Concerns">課題</text>
+                <path class="ia-line" d="M48 180 V 218.5"/>
+                <path class="ia-line" d="M48 186.5 H 56 M48 202.5 H 56 M48 218.5 H 56"/>
+                <text class="ia-child-t" x="60" y="190">/needs</text>
+                <text class="ia-child-t" x="60" y="206" data-zh="課題頁 /need/[id]：三步驟流程" data-en="Concern /need/[id]: a three-step routine">課題頁 /need/[id]：三步驟流程</text>
+                <text class="ia-child-t" x="60" y="222" data-zh="整套加入購物袋" data-en="Add the whole routine to the bag">整套加入購物袋</text>
+
+                <!-- 優惠 -->
+                <path class="ia-spine" d="M24 252 H 38"/>
+                <rect class="ia-tabbox" x="38" y="240" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="256" data-zh="優惠" data-en="Offers">優惠</text>
+                <path class="ia-line" d="M48 268 V 306.5"/>
+                <path class="ia-line" d="M48 274.5 H 56 M48 290.5 H 56 M48 306.5 H 56"/>
+                <text class="ia-child-t" x="60" y="278">/offers</text>
+                <text class="ia-child-t" x="60" y="294" data-zh="活動頁 /promotion/[id]" data-en="Campaign /promotion/[id]">活動頁 /promotion/[id]</text>
+                <text class="ia-child-t" x="60" y="310" data-zh="我的折價券 /coupons" data-en="My coupons /coupons">我的折價券 /coupons</text>
+
+                <!-- 搜尋 -->
+                <path class="ia-spine" d="M24 340 H 38"/>
+                <rect class="ia-tabbox" x="38" y="328" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="344" data-zh="搜尋" data-en="Search">搜尋</text>
+                <path class="ia-line" d="M48 356 V 394.5"/>
+                <path class="ia-line" d="M48 362.5 H 56 M48 378.5 H 56 M48 394.5 H 56"/>
+                <text class="ia-child-t" x="60" y="366">/search?q=</text>
+                <text class="ia-child-t" x="60" y="382" data-zh="分類索引 /category/[id]" data-en="Category index /category/[id]">分類索引 /category/[id]</text>
+                <text class="ia-child-t" x="60" y="398" data-zh="品牌 /brands → /brand/[id]" data-en="Brands /brands → /brand/[id]">品牌 /brands → /brand/[id]</text>
+
+                <path class="ia-dash" d="M6 420 H 334"/>
+                <text class="ia-note" x="6" y="436" data-zh="覆蓋式面板：升起在目前畫面之上，不離開原本的位置" data-en="Overlay sheets: they rise over the current screen and never navigate away">覆蓋式面板：升起在目前畫面之上，不離開原本的位置</text>
+                <path class="ia-spine" d="M24 444 V 636"/>
+
+                <!-- 商品面板 -->
+                <path class="ia-spine" d="M24 460 H 38"/>
+                <rect class="ia-tabbox" x="38" y="448" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="464" data-zh="商品面板" data-en="Product sheet">商品面板</text>
+                <path class="ia-line" d="M48 476 V 514.5"/>
+                <path class="ia-line" d="M48 482.5 H 56 M48 498.5 H 56 M48 514.5 H 56"/>
+                <text class="ia-child-t" x="60" y="486">/product/[id]</text>
+                <text class="ia-child-t" x="60" y="502" data-zh="左右滑動比較同類商品" data-en="Swipe sideways to compare neighbours">左右滑動比較同類商品</text>
+                <text class="ia-child-t" x="60" y="518" data-zh="優惠試算（第 2 件 5 折等）" data-en="Offer arithmetic (e.g. second item half price)">優惠試算（第 2 件 5 折等）</text>
+
+                <!-- 購物袋 -->
+                <path class="ia-spine" d="M24 548 H 38"/>
+                <rect class="ia-tabbox" x="38" y="536" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="552" data-zh="購物袋" data-en="Bag">購物袋</text>
+                <path class="ia-line" d="M48 564 V 602.5"/>
+                <path class="ia-line" d="M48 570.5 H 56 M48 586.5 H 56 M48 602.5 H 56"/>
+                <text class="ia-child-t" x="60" y="574" data-zh="/bag：常駐購物袋列" data-en="/bag: with a persistent bag bar">/bag：常駐購物袋列</text>
+                <text class="ia-child-t" x="60" y="590" data-zh="自動套用最划算的折價券" data-en="Best eligible coupon applied automatically">自動套用最划算的折價券</text>
+                <text class="ia-child-t" x="60" y="606" data-zh="/checkout → /order/[id]" data-en="/checkout → /order/[id]">/checkout → /order/[id]</text>
+
+                <!-- pass -->
+                <path class="ia-spine" d="M24 636 H 38"/>
+                <rect class="ia-tabbox" x="38" y="624" width="96" height="24" rx="3"/>
+                <text class="ia-tab-t" x="50" y="640" data-zh="寵i pass" data-en="Member pass">寵i pass</text>
+                <path class="ia-line" d="M48 652 V 706.5"/>
+                <path class="ia-line" d="M48 658.5 H 56 M48 674.5 H 56 M48 690.5 H 56 M48 706.5 H 56"/>
+                <text class="ia-child-t" x="60" y="662" data-zh="/pass：條碼，今日頁一鍵開啟" data-en="/pass: barcode, one tap from Today">/pass：條碼，今日頁一鍵開啟</text>
+                <text class="ia-child-t" x="60" y="678" data-zh="/points・/coupons・/orders" data-en="/points, /coupons, /orders">/points・/coupons・/orders</text>
+                <text class="ia-child-t" x="60" y="694" data-zh="/wishlist・/stores" data-en="/wishlist, /stores">/wishlist・/stores</text>
+                <text class="ia-child-t" x="60" y="710" data-zh="/beauty-profile 美肌檔案" data-en="/beauty-profile">/beauty-profile 美肌檔案</text>
+              </svg>
+              <figcaption class="figure-cap" data-zh="路由取自 docs/DESIGN_SYSTEM.md 與 src/app/。" data-en="Routes taken from docs/DESIGN_SYSTEM.md and src/app/.">路由取自 docs/DESIGN_SYSTEM.md 與 src/app/。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ 04 PROTOTYPE ═══════════════ -->
+      <section class="stage p-anchor" id="stage-04" aria-labelledby="t04">
+        <div class="stage-num" aria-hidden="true">04</div>
+        <div class="stage-main">
+          <p class="stage-en">Prototype</p>
+          <h2 class="stage-title" id="t04" data-zh="原型" data-en="Prototype">原型</h2>
+          <p class="stage-req" data-zh="課程要求：線框稿、資訊架構、視覺介面與互動原型，舊版與新版都要。" data-en="Course requirement: wireframes, information architecture, visual interfaces and interactive prototypes, for both versions.">課程要求：線框稿、資訊架構、視覺介面與互動原型，舊版與新版都要。</p>
+          <p class="l-zh">為了能做對照測試，這個階段做了<strong>兩個</strong>可操作的原型：一個把現行 App 重現出來當基準，一個是重新設計。兩邊用同一份商品、價格、折價券與門市資料，所以同一個任務在兩邊只有一個正確答案。</p>
+          <p class="l-en">To make a comparison possible, this stage produced <strong>two</strong> working prototypes: one that recreates the current app as a baseline, and the redesign. Both carry the same products, prices, coupons and stores, so a task has one right answer on either side.</p>
+
+          <!-- (a) wireframes -->
+          <h3 data-zh="（a）線框稿：三個關鍵畫面的結構" data-en="(a) Wireframes: the structure of three key screens">（a）線框稿：三個關鍵畫面的結構</h3>
+          <p class="p-note" data-zh="以下只畫版面結構與區塊順序，不畫內容、不畫顏色，也不是最終視覺。每一組左邊是舊版、右邊是新版。" data-en="These show only layout structure and the order of the blocks — no content, no colour, and no final visual design. In each pair the old version is on the left and the new one on the right.">以下只畫版面結構與區塊順序，不畫內容、不畫顏色，也不是最終視覺。每一組左邊是舊版、右邊是新版。</p>
+
+          <div data-real="wireframes">
+          <!-- wireframe: home -->
+          <div class="p-wf-screen">
+            <div class="p-wf-head">
+              <h4 data-zh="首頁" data-en="Home">首頁</h4>
+              <p class="p-note mt-0" data-zh="從「有多少東西在爭取注意」變成「今天只講一件事」。" data-en="From “how many things compete for attention” to “one thing today”.">從「有多少東西在爭取注意」變成「今天只講一件事」。</p>
+            </div>
+            <div class="p-wf-pair">
+              <div class="p-wf-cell">
+                <p><span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span></p>
+                <svg viewBox="0 0 160 330" role="img" aria-labelledby="wf-oh-t">
+                  <title id="wf-oh-t" data-zh="舊版首頁線框稿：八個堆疊的區塊，底部五個分頁" data-en="Old home wireframe: eight stacked blocks and five bottom tabs">舊版首頁線框稿：八個堆疊的區塊，底部五個分頁</title>
+                  <rect class="wf-frame" x="1.5" y="1.5" width="157" height="327" rx="14"/>
+                  <rect class="wf-box" x="10" y="12" width="140" height="18"/><text class="wf-t" x="80" y="24" data-zh="問候・搜尋・閃電送" data-en="Greeting · search · express">問候・搜尋・閃電送</text>
+                  <rect class="wf-box" x="10" y="34" width="140" height="14"/><text class="wf-t" x="80" y="44" data-zh="主題頁籤 ×8" data-en="Theme tabs ×8">主題頁籤 ×8</text>
+                  <rect class="wf-fill" x="10" y="52" width="140" height="58"/><text class="wf-t wf-t--key" x="80" y="78" data-zh="輪播 banner ×20" data-en="Carousel ×20">輪播 banner ×20</text>
+                  <circle class="wf-mark" cx="74" cy="100" r="1.6"/><circle class="wf-mark" cx="80" cy="100" r="1.6" opacity="0.4"/><circle class="wf-mark" cx="86" cy="100" r="1.6" opacity="0.4"/>
+                  <rect class="wf-box" x="10" y="114" width="140" height="30"/><text class="wf-t" x="80" y="132" data-zh="圓形捷徑 ×10" data-en="Round shortcuts ×10">圓形捷徑 ×10</text>
+                  <rect class="wf-box" x="10" y="148" width="140" height="30"/><text class="wf-t" x="80" y="166" data-zh="探索全新APP ×10" data-en="“Explore app” ×10">探索全新APP ×10</text>
+                  <rect class="wf-box" x="10" y="182" width="140" height="26"/><text class="wf-t" x="80" y="198" data-zh="折價券・銀行優惠" data-en="Coupons · bank offers">折價券・銀行優惠</text>
+                  <rect class="wf-box" x="10" y="212" width="140" height="14"/><text class="wf-t" x="80" y="222" data-zh="商品頁籤" data-en="Product tabs">商品頁籤</text>
+                  <rect class="wf-box" x="10" y="230" width="140" height="52"/><text class="wf-t" x="80" y="259" data-zh="商品格" data-en="Product grid">商品格</text>
+                  <rect class="wf-ink" x="10" y="292" width="140" height="26" rx="2"/><text class="wf-ink-t" x="80" y="308" data-zh="首頁・分類・發現・袋・會員" data-en="Five bottom tabs">首頁・分類・發現・袋・會員</text>
+                </svg>
+                <p class="p-wf-cap" data-zh="八個區塊互相競爭；購物袋金額不在畫面上。" data-en="Eight blocks compete for attention, and the bag total is not on screen.">八個區塊互相競爭；購物袋金額不在畫面上。</p>
+              </div>
+              <div class="p-wf-cell">
+                <p><span class="tag tag--new" data-zh="新版" data-en="New">新版</span></p>
+                <svg viewBox="0 0 160 330" role="img" aria-labelledby="wf-nh-t">
+                  <title id="wf-nh-t" data-zh="新版首頁線框稿：一個主題影像、課題列、購物袋列與浮動 dock" data-en="New home wireframe: one theme image, a concern row, a bag bar and the floating dock">新版首頁線框稿：一個主題影像、課題列、購物袋列與浮動 dock</title>
+                  <rect class="wf-frame" x="1.5" y="1.5" width="157" height="327" rx="14"/>
+                  <rect class="wf-box" x="10" y="12" width="140" height="16"/><text class="wf-t" x="80" y="23" data-zh="logo・寵i 點數" data-en="Logo · points">logo・寵i 點數</text>
+                  <rect class="wf-fill" x="10" y="32" width="140" height="98"/><text class="wf-t wf-t--key" x="80" y="78" data-zh="本季主題（全幅影像）" data-en="Seasonal theme (full-bleed)">本季主題（全幅影像）</text>
+                  <rect class="wf-box" x="10" y="134" width="140" height="16"/><text class="wf-t" x="80" y="145" data-zh="今天想照顧什麼？" data-en="What today?">今天想照顧什麼？</text>
+                  <rect class="wf-box" x="10" y="154" width="140" height="44"/><text class="wf-t" x="80" y="179" data-zh="課題縮圖列" data-en="Concern thumbnails">課題縮圖列</text>
+                  <rect class="wf-box" x="10" y="202" width="140" height="48"/><text class="wf-t" x="80" y="229" data-zh="推薦商品 → 面板" data-en="Picks → sheet">推薦商品 → 面板</text>
+                  <rect class="wf-box" x="10" y="256" width="140" height="20"/><text class="wf-t wf-t--key" x="80" y="269" data-zh="購物袋列：件數・金額" data-en="Bag bar: count · total">購物袋列：件數・金額</text>
+                  <rect class="wf-ink" x="14" y="288" width="132" height="26" rx="13"/><text class="wf-ink-t" x="80" y="304" data-zh="今日・課題・優惠・搜尋" data-en="Today · Concerns · Offers · Search">今日・課題・優惠・搜尋</text>
+                </svg>
+                <p class="p-wf-cap" data-zh="一個主題、一列課題、一列推薦；金額常駐，導覽收進浮動 dock。" data-en="One theme, one row of concerns, one row of picks; the total stays in view and navigation collapses into the dock.">一個主題、一列課題、一列推薦；金額常駐，導覽收進浮動 dock。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- wireframe: product -->
+          <div class="p-wf-screen">
+            <div class="p-wf-head">
+              <h4 data-zh="商品頁" data-en="Product">商品頁</h4>
+              <p class="p-note mt-0" data-zh="從「離開列表、進到另一頁」變成「面板升起、原本的位置還在」。" data-en="From “leave the list for another page” to “a sheet rises and the list stays behind it”.">從「離開列表、進到另一頁」變成「面板升起、原本的位置還在」。</p>
+            </div>
+            <div class="p-wf-pair">
+              <div class="p-wf-cell">
+                <p><span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span></p>
+                <svg viewBox="0 0 160 330" role="img" aria-labelledby="wf-op-t">
+                  <title id="wf-op-t" data-zh="舊版商品頁線框稿：整頁取代列表，底部兩個按鈕" data-en="Old product wireframe: a full page replacing the list, with two bottom buttons">舊版商品頁線框稿：整頁取代列表，底部兩個按鈕</title>
+                  <rect class="wf-frame" x="1.5" y="1.5" width="157" height="327" rx="14"/>
+                  <rect class="wf-box" x="10" y="12" width="140" height="18"/><text class="wf-t" x="80" y="24" data-zh="返回・搜尋・購物袋" data-en="Back · search · bag">返回・搜尋・購物袋</text>
+                  <rect class="wf-fill" x="10" y="36" width="140" height="72"/><text class="wf-t" x="80" y="75" data-zh="商品大圖" data-en="Product image">商品大圖</text>
+                  <rect class="wf-box" x="10" y="114" width="140" height="22"/><text class="wf-t" x="80" y="128" data-zh="名稱・價格" data-en="Name · price">名稱・價格</text>
+                  <rect class="wf-box" x="10" y="140" width="140" height="20"/><text class="wf-t" x="80" y="153" data-zh="規格選擇" data-en="Size options">規格選擇</text>
+                  <rect class="wf-box" x="10" y="164" width="140" height="30"/><text class="wf-t" x="80" y="182" data-zh="促銷活動（文字）" data-en="Offer rules (text)">促銷活動（文字）</text>
+                  <rect class="wf-box" x="10" y="198" width="140" height="56"/><text class="wf-t" x="80" y="229" data-zh="商品介紹（需捲動）" data-en="Description (scroll)">商品介紹（需捲動）</text>
+                  <rect class="wf-box" x="10" y="258" width="140" height="22"/><text class="wf-t" x="80" y="272" data-zh="推薦商品" data-en="Related items">推薦商品</text>
+                  <rect class="wf-box" x="10" y="288" width="64" height="26" rx="13"/><text class="wf-t" x="42" y="304" data-zh="加入購物袋" data-en="Add to bag">加入購物袋</text>
+                  <rect class="wf-ink" x="86" y="288" width="64" height="26" rx="13"/><text class="wf-ink-t" x="118" y="304" data-zh="立即購買" data-en="Buy now">立即購買</text>
+                </svg>
+                <p class="p-wf-cap" data-zh="要比較兩個商品，得退回列表再點下一個。" data-en="Comparing two products means going back to the list and opening the next one.">要比較兩個商品，得退回列表再點下一個。</p>
+              </div>
+              <div class="p-wf-cell">
+                <p><span class="tag tag--new" data-zh="新版" data-en="New">新版</span></p>
+                <svg viewBox="0 0 160 330" role="img" aria-labelledby="wf-np-t">
+                  <title id="wf-np-t" data-zh="新版商品面板線框稿：面板升起在目前畫面之上，可左右滑動比較" data-en="New product sheet wireframe: a sheet rising over the current screen, swipeable sideways">新版商品面板線框稿：面板升起在目前畫面之上，可左右滑動比較</title>
+                  <rect class="wf-frame" x="1.5" y="1.5" width="157" height="327" rx="14"/>
+                  <rect class="wf-box" x="10" y="12" width="140" height="38" stroke-dasharray="3 3"/><text class="wf-t" x="80" y="35" data-zh="目前畫面（仍在背景）" data-en="Current screen (still there)">目前畫面（仍在背景）</text>
+                  <rect class="wf-frame" x="6" y="58" width="148" height="265" rx="12"/>
+                  <rect class="wf-fill" x="70" y="64" width="20" height="3" rx="1.5"/>
+                  <text class="wf-t wf-t--key" x="80" y="84" data-zh="1 / 2 左右滑動比較" data-en="1 / 2 · swipe to compare">1 / 2 左右滑動比較</text>
+                  <rect class="wf-fill" x="16" y="90" width="128" height="70"/><text class="wf-t" x="80" y="128" data-zh="去背商品圖" data-en="Cut-out product">去背商品圖</text>
+                  <rect class="wf-box" x="16" y="166" width="128" height="22"/><text class="wf-t" x="80" y="180" data-zh="名稱・價格・省下" data-en="Name · price · saving">名稱・價格・省下</text>
+                  <rect class="wf-box" x="16" y="192" width="128" height="18"/><text class="wf-t" x="80" y="204" data-zh="容量選擇" data-en="Size options">容量選擇</text>
+                  <rect class="wf-box" x="16" y="214" width="128" height="22"/><circle class="wf-mark" cx="22" cy="225" r="2"/><text class="wf-t wf-t--key" x="82" y="229" data-zh="第 2 件 5 折（已算好）" data-en="2nd item 50% (done for you)">第 2 件 5 折（已算好）</text>
+                  <rect class="wf-box" x="16" y="240" width="128" height="18"/><text class="wf-t" x="80" y="252" data-zh="數量" data-en="Quantity">數量</text>
+                  <rect class="wf-ink" x="16" y="266" width="128" height="26" rx="13"/><text class="wf-ink-t" x="80" y="282" data-zh="放入購物袋" data-en="Add to bag">放入購物袋</text>
+                  <text class="wf-t" x="80" y="308" data-zh="關閉後回到原本的位置" data-en="Close and you are back where you were">關閉後回到原本的位置</text>
+                </svg>
+                <p class="p-wf-cap" data-zh="同類商品是同一疊面板的鄰居，左右滑動就能比。" data-en="Neighbouring products are in the same stack of sheets: swipe sideways to compare.">同類商品是同一疊面板的鄰居，左右滑動就能比。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- wireframe: checkout -->
+          <div class="p-wf-screen">
+            <div class="p-wf-head">
+              <h4 data-zh="結帳" data-en="Checkout">結帳</h4>
+              <p class="p-note mt-0" data-zh="從「自己記代碼、自己算」變成「系統先算好，再請你確認」。" data-en="From “remember the code and do the maths” to “the total is worked out, please confirm”.">從「自己記代碼、自己算」變成「系統先算好，再請你確認」。</p>
+            </div>
+            <div class="p-wf-pair">
+              <div class="p-wf-cell">
+                <p><span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span></p>
+                <svg viewBox="0 0 160 330" role="img" aria-labelledby="wf-oc-t">
+                  <title id="wf-oc-t" data-zh="舊版結帳線框稿：折價券需要手動輸入代碼" data-en="Old checkout wireframe: the coupon code has to be typed in">舊版結帳線框稿：折價券需要手動輸入代碼</title>
+                  <rect class="wf-frame" x="1.5" y="1.5" width="157" height="327" rx="14"/>
+                  <rect class="wf-box" x="10" y="12" width="140" height="18"/><text class="wf-t" x="80" y="24" data-zh="結帳" data-en="Checkout">結帳</text>
+                  <rect class="wf-box" x="10" y="36" width="140" height="28"/><text class="wf-t" x="80" y="53" data-zh="取貨方式" data-en="Delivery method">取貨方式</text>
+                  <rect class="wf-box" x="10" y="68" width="140" height="38"/><text class="wf-t" x="80" y="90" data-zh="收件資料" data-en="Recipient details">收件資料</text>
+                  <rect class="wf-box" x="10" y="110" width="140" height="36"/>
+                  <rect class="wf-red" x="16" y="117" width="86" height="20" rx="2"/>
+                  <text class="wf-t wf-t--key" x="59" y="131" data-zh="輸入折價券代碼" data-en="Type coupon code">輸入折價券代碼</text>
+                  <text class="wf-t" x="126" y="131" data-zh="套用" data-en="Apply">套用</text>
+                  <rect class="wf-box" x="10" y="150" width="140" height="30"/><text class="wf-t" x="80" y="169" data-zh="小計・運費" data-en="Subtotal · delivery">小計・運費</text>
+                  <rect class="wf-box" x="10" y="184" width="140" height="34"/><text class="wf-t" x="80" y="205" data-zh="付款方式" data-en="Payment">付款方式</text>
+                  <rect class="wf-box" x="10" y="222" width="140" height="28"/><text class="wf-t" x="80" y="240" data-zh="發票" data-en="E-invoice">發票</text>
+                  <rect class="wf-ink" x="10" y="288" width="140" height="26" rx="13"/><text class="wf-ink-t" x="80" y="304" data-zh="確認付款" data-en="Confirm payment">確認付款</text>
+                </svg>
+                <p class="p-wf-cap" data-zh="哪一張券最划算，要自己記、自己比。" data-en="Which coupon is the best deal is left to the shopper to remember and work out.">哪一張券最划算，要自己記、自己比。</p>
+              </div>
+              <div class="p-wf-cell">
+                <p><span class="tag tag--new" data-zh="新版" data-en="New">新版</span></p>
+                <svg viewBox="0 0 160 330" role="img" aria-labelledby="wf-nc-t">
+                  <title id="wf-nc-t" data-zh="新版結帳線框稿：三個編號步驟，折價券自動套用" data-en="New checkout wireframe: three numbered steps, with the coupon applied automatically">新版結帳線框稿：三個編號步驟，折價券自動套用</title>
+                  <rect class="wf-frame" x="1.5" y="1.5" width="157" height="327" rx="14"/>
+                  <rect class="wf-box" x="10" y="12" width="140" height="18"/><text class="wf-t" x="80" y="24" data-zh="結帳" data-en="Checkout">結帳</text>
+                  <rect class="wf-fill" x="10" y="36" width="140" height="34"/><text class="wf-t wf-t--key" x="80" y="57" data-zh="優惠都幫你算好了" data-en="The discounts are worked out">優惠都幫你算好了</text>
+                  <rect class="wf-box" x="10" y="76" width="140" height="48"/><text class="wf-t" x="80" y="96" data-zh="01 怎麼拿" data-en="01 How to get it">01 怎麼拿</text><text class="wf-t" x="80" y="110" data-zh="門市取貨・免運" data-en="Store pickup · free">門市取貨・免運</text>
+                  <rect class="wf-box" x="10" y="130" width="140" height="44"/><text class="wf-t" x="80" y="156" data-zh="02 送給誰" data-en="02 Who receives it">02 送給誰</text>
+                  <rect class="wf-box" x="10" y="180" width="140" height="48"/><circle class="wf-mark" cx="17" cy="194" r="2"/><text class="wf-t" x="82" y="198" data-zh="03 付款・發票" data-en="03 Payment · invoice">03 付款・發票</text><text class="wf-t wf-t--key" x="80" y="214" data-zh="已自動套用最划算的券" data-en="Best coupon applied for you">已自動套用最划算的券</text>
+                  <rect class="wf-box" x="10" y="234" width="140" height="26"/><text class="wf-t" x="80" y="250" data-zh="應付金額" data-en="Total to pay">應付金額</text>
+                  <rect class="wf-ink" x="10" y="288" width="140" height="26" rx="13"/><text class="wf-ink-t" x="80" y="304" data-zh="確認付款" data-en="Confirm payment">確認付款</text>
+                </svg>
+                <p class="p-wf-cap" data-zh="三個編號步驟；券與運費由系統挑好，並說明挑了哪一張。" data-en="Three numbered steps; the coupon and the delivery cost are chosen for you, and the screen says which coupon it used.">三個編號步驟；券與運費由系統挑好，並說明挑了哪一張。</p>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- (b) the old version -->
+          <h3 data-zh="（b）舊版：現行 App 的重現，也是實驗基準" data-en="(b) The old version: the current app, recreated as the baseline">（b）舊版：現行 App 的重現，也是實驗基準</h3>
+          <div class="p-version-head">
+            <span class="tag tag--old" data-zh="舊版" data-en="Old">舊版</span>
+            <span class="tag" data-zh="可實際操作" data-en="Live and clickable">可實際操作</span>
+          </div>
+          <p class="l-zh">舊版是依照現行台灣屈臣氏 App 的七張截圖重做出來的可點按原型，<strong>刻意不加以改良</strong>：廣告牆、四種重複的入口、要手動輸入的折價券代碼都保留原樣，因為它要當對照組。它和新版共用同一份商品、價格、折價券與門市資料。</p>
+          <p class="l-en">The old version is a clickable prototype rebuilt from the seven screenshots of the current Watsons Taiwan app, and it is <strong>deliberately not improved</strong>: the wall of promotions, the four overlapping entry points and the typed coupon code are all kept, because it is the control condition. It shares the same products, prices, coupons and stores as the new version.</p>
+          <p class="p-note" data-zh="截圖沒有拍到的畫面（搜尋、商品頁、購物袋、結帳、門市）依同樣的樣式補上，和現行 App 的實際畫面可能不同。" data-en="Screens the screenshots do not show — search, product page, bag, checkout, stores — were filled in with the same styling and may differ from the real app.">截圖沒有拍到的畫面（搜尋、商品頁、購物袋、結帳、門市）依同樣的樣式補上，和現行 App 的實際畫面可能不同。</p>
+
+          <div class="phone-row mt-2" data-real="old-prototype">
+            <figure class="phone phone--sm">
+              <img src="img/process-old-home.jpg" width="786" height="1704" alt="舊版原型首頁" data-zh-alt="舊版原型首頁" data-en-alt="Old prototype, home">
+              <figcaption class="figure-cap" data-zh="首頁" data-en="Home">首頁</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <img src="img/process-old-categories.jpg" width="786" height="1704" alt="舊版原型分類頁" data-zh-alt="舊版原型分類頁" data-en-alt="Old prototype, categories">
+              <figcaption class="figure-cap" data-zh="分類（部門與品牌）" data-en="Categories (departments and brands)">分類（部門與品牌）</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <img src="img/process-old-product.jpg" width="786" height="1704" alt="舊版原型商品頁" data-zh-alt="舊版原型商品頁" data-en-alt="Old prototype, product page">
+              <figcaption class="figure-cap" data-zh="商品頁" data-en="Product page">商品頁</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <img src="img/process-old-bag.jpg" width="786" height="1704" alt="舊版原型購物袋" data-zh-alt="舊版原型購物袋" data-en-alt="Old prototype, bag">
+              <figcaption class="figure-cap" data-zh="購物袋" data-en="Bag">購物袋</figcaption>
+            </figure>
+            <figure class="phone phone--sm">
+              <img src="img/process-old-stores.jpg" width="786" height="1704" alt="舊版原型門市查詢" data-zh-alt="舊版原型門市查詢" data-en-alt="Old prototype, store finder">
+              <figcaption class="figure-cap" data-zh="查詢門市" data-en="Store finder">查詢門市</figcaption>
+            </figure>
+          </div>
+          <div class="btn-row mt-2">
+            <a class="btn" href="old/index.html" data-zh="開啟舊版原型" data-en="Open the old prototype">開啟舊版原型</a>
+          </div>
+
+          <!-- (c) the new version -->
+          <h3 data-zh="（c）新版：「屈臣氏之窗」" data-en="(c) The new version: “Watsons Window”">（c）新版：「屈臣氏之窗」</h3>
+          <div class="dark" data-real="new-prototype">
+            <div class="p-version-head">
+              <span class="tag tag--new" data-zh="新版" data-en="New">新版</span>
+              <span class="tag" data-zh="可實際操作" data-en="Live and clickable">可實際操作</span>
+            </div>
+            <h4 class="h3 mt-2" data-zh="一次只打開一扇窗" data-en="One window open at a time">一次只打開一扇窗</h4>
+            <p class="lede" data-zh="以 logo 稜形的「窗」為核心意象：墨綠的沉浸段落、米白的購物介面，浮動 dock 把導覽收到拇指可及的地方，商品以面板升起而不離開原本的位置。" data-en="The logo’s lozenge becomes a window: ink-green for immersive moments, rice paper for shopping, a floating dock that puts navigation within thumb reach, and products that rise as a sheet instead of taking you away.">以 logo 稜形的「窗」為核心意象：墨綠的沉浸段落、米白的購物介面，浮動 dock 把導覽收到拇指可及的地方，商品以面板升起而不離開原本的位置。</p>
+
+            <div class="phone-row mt-3">
+              <figure class="phone">
+                <img src="img/process-new-today.jpg" width="786" height="1704" alt="新版原型「今日」頁" data-zh-alt="新版原型「今日」頁" data-en-alt="New prototype, Today">
+                <figcaption class="figure-cap" data-zh="今日：一個季節主題" data-en="Today: one seasonal theme">今日：一個季節主題</figcaption>
+              </figure>
+              <figure class="phone">
+                <img src="img/process-new-needs.jpg" width="786" height="1704" alt="新版原型「課題」頁" data-zh-alt="新版原型「課題」頁" data-en-alt="New prototype, Concerns">
+                <figcaption class="figure-cap" data-zh="課題：從困擾開始" data-en="Concerns: start from the problem">課題：從困擾開始</figcaption>
+              </figure>
+              <figure class="phone">
+                <img src="img/process-new-sheet.jpg" width="786" height="1704" alt="新版原型商品面板" data-zh-alt="新版原型商品面板" data-en-alt="New prototype, product sheet">
+                <figcaption class="figure-cap" data-zh="商品面板：左右滑動比較" data-en="Product sheet: swipe to compare">商品面板：左右滑動比較</figcaption>
+              </figure>
+              <figure class="phone">
+                <img src="img/process-new-offers.jpg" width="786" height="1704" alt="新版原型「優惠」頁" data-zh-alt="新版原型「優惠」頁" data-en-alt="New prototype, Offers">
+                <figcaption class="figure-cap" data-zh="優惠：不用記代碼" data-en="Offers: no codes to remember">優惠：不用記代碼</figcaption>
+              </figure>
+              <figure class="phone">
+                <img src="img/process-new-bag.jpg" width="786" height="1704" alt="新版原型購物袋" data-zh-alt="新版原型購物袋" data-en-alt="New prototype, bag">
+                <figcaption class="figure-cap" data-zh="購物袋：自動套用最划算的券" data-en="Bag: the best coupon, applied">購物袋：自動套用最划算的券</figcaption>
+              </figure>
+              <figure class="phone">
+                <img src="img/process-new-checkout.jpg" width="786" height="1704" alt="新版原型結帳頁" data-zh-alt="新版原型結帳頁" data-en-alt="New prototype, checkout">
+                <figcaption class="figure-cap" data-zh="結帳：三個編號步驟" data-en="Checkout: three numbered steps">結帳：三個編號步驟</figcaption>
+              </figure>
+              <figure class="phone">
+                <img src="img/process-new-pass.jpg" width="786" height="1704" alt="新版原型寵i pass 會員條碼" data-zh-alt="新版原型寵i pass 會員條碼" data-en-alt="New prototype, member pass">
+                <figcaption class="figure-cap" data-zh="寵i pass：一鍵到條碼" data-en="Member pass: one tap to the barcode">寵i pass：一鍵到條碼</figcaption>
+              </figure>
+            </div>
+
+            <h4 class="h4 mt-3" data-zh="設計系統摘要" data-en="The design system in brief">設計系統摘要</h4>
+            <dl class="kv p-sysgrid">
+              <div>
+                <dt data-zh="架構" data-en="Architecture">架構</dt>
+                <dd data-zh="浮動 dock（今日／課題／優惠＋搜尋）與常駐購物袋列；商品、購物袋與寵i pass 都是覆蓋式面板；折價券自動套用，沒有代碼要記。" data-en="A floating dock (Today / Concerns / Offers plus search) and a persistent bag bar; products, the bag and the member pass are all overlay sheets; coupons apply automatically, with no codes to remember.">浮動 dock（今日／課題／優惠＋搜尋）與常駐購物袋列；商品、購物袋與寵i pass 都是覆蓋式面板；折價券自動套用，沒有代碼要記。</dd>
+              </div>
+              <div>
+                <dt data-zh="兩種底色" data-en="Two grounds">兩種底色</dt>
+                <dd data-zh="墨綠用於沉浸式段落（主視覺、宣言、主要按鈕、dock），米白與瓷白用於購物介面；深色上用米白、灰綠與金色。" data-en="Ink-green for immersive moments (heroes, statements, primary buttons, the dock); rice paper and porcelain for shopping surfaces; on dark, rice paper, muted green and gold.">墨綠用於沉浸式段落（主視覺、宣言、主要按鈕、dock），米白與瓷白用於購物介面；深色上用米白、灰綠與金色。</dd>
+              </div>
+              <div>
+                <dt data-zh="窗" data-en="The window">窗</dt>
+                <dd data-zh="照片與商品舞台用 logo 稜形的轉角節奏遮罩；主視覺區塊用大而不對稱的圓角。" data-en="Photography and product stages are masked with the corner rhythm of the logo lozenge; hero blocks take large asymmetric radii.">照片與商品舞台用 logo 稜形的轉角節奏遮罩；主視覺區塊用大而不對稱的圓角。</dd>
+              </div>
+              <div>
+                <dt data-zh="色彩紀律" data-en="Colour discipline">色彩紀律</dt>
+                <dd data-zh="品牌 teal 只當小訊號（2px 標記、圓點、進度），深 teal 當文字連結；logo 紅只做關鍵數字下的細底線；紅字只給真正的折扣價。" data-en="Logo teal only as small signals (2px marks, dots, progress), deep teal for text links, logo red only as the thin underline under a key number, and red type only for genuinely discounted prices.">品牌 teal 只當小訊號（2px 標記、圓點、進度），深 teal 當文字連結；logo 紅只做關鍵數字下的細底線；紅字只給真正的折扣價。</dd>
+              </div>
+              <div>
+                <dt data-zh="字體" data-en="Type">字體</dt>
+                <dd data-zh="標題用明體，數字用 Outfit Light（金額、步驟編號），功能文字用 Noto Sans TC，小標籤加寬字距。" data-en="Ming serif for headlines, Outfit Light for numerals (amounts, step numbers), Noto Sans TC for functional text, and tracked small labels.">標題用明體，數字用 Outfit Light（金額、步驟編號），功能文字用 Noto Sans TC，小標籤加寬字距。</dd>
+              </div>
+              <div>
+                <dt data-zh="商品與版面" data-en="Products and composition">商品與版面</dt>
+                <dd data-zh="去背商品放在灰底舞台上、加接觸陰影，顯示單位價與優惠試算；照片優先、細線分隔、編輯式條列取代卡片格；不用重複卡片、彩色圖示方塊、重陰影、漸層與 emoji。" data-en="Cut-out products on a neutral stage with a contact shadow, unit prices and offer arithmetic; photography first, hairline rules and ruled editorial lists instead of card grids; no repeated cards, coloured icon squares, heavy shadows, gradients or emoji.">去背商品放在灰底舞台上、加接觸陰影，顯示單位價與優惠試算；照片優先、細線分隔、編輯式條列取代卡片格；不用重複卡片、彩色圖示方塊、重陰影、漸層與 emoji。</dd>
+              </div>
+            </dl>
+            <p class="p-note mt-2" data-zh="完整版本：docs/DESIGN_SYSTEM.md。" data-en="In full: docs/DESIGN_SYSTEM.md.">完整版本：docs/DESIGN_SYSTEM.md。</p>
+
+            <div class="btn-row mt-3">
+              <a class="btn btn--primary" href="new/" data-zh="開啟新版原型" data-en="Open the new prototype">開啟新版原型</a>
+              <a class="btn" href="prototype.html" data-zh="兩版並排比較" data-en="Compare side by side">兩版並排比較</a>
+            </div>
+          </div>
+
+          <h3 data-zh="對照現行 App，改了什麼" data-en="What changed, compared with the current app">對照現行 App，改了什麼</h3>
+          <div class="callout callout--warn">
+            <p class="l-zh"><strong>這張表寫的是設計意圖，不是測試結果。</strong>左欄是設計者從截圖觀察到的現況，右欄是新版的做法。這些改動有沒有幫助，正是易用性測試要回答的問題。</p>
+            <p class="l-en"><strong>This table states intent, not measured results.</strong> The left column is what the designers observed in the screenshots; the right is what the new version does instead. Whether these changes help is exactly what the usability test is there to measure.</p>
+          </div>
+          <div class="table-wrap mt-2">
+            <table class="table">
+              <caption class="sr-only" data-zh="現行 App 觀察到的現象與新版的對應做法" data-en="What was observed in the current app and what the new version does instead">現行 App 觀察到的現象與新版的對應做法</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="現行 App 觀察到的" data-en="Observed in the current app">現行 App 觀察到的</th>
+                  <th scope="col" data-zh="新版的做法" data-en="In the new version">新版的做法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-zh="首頁是一面互相競爭的廣告牆" data-en="Home is a wall of competing promotions">首頁是一面互相競爭的廣告牆</td>
+                  <td data-zh="今日：一個經過編排的主題，接著是今天可能需要的東西" data-en="Today: one art-directed theme, then what you might need today">今日：一個經過編排的主題，接著是今天可能需要的東西</td>
+                </tr>
+                <tr>
+                  <td data-zh="瀏覽從部門與品牌 logo 開始" data-en="Browsing starts from departments and brand logos">瀏覽從部門與品牌 logo 開始</td>
+                  <td data-zh="課題：從困擾開始，得到一套有順序的流程；部門與品牌保留為索引" data-en="Concerns: start from the problem and get an ordered routine; departments and brands remain as an index">課題：從困擾開始，得到一套有順序的流程；部門與品牌保留為索引</td>
+                </tr>
+                <tr>
+                  <td data-zh="打開商品就離開了原本的列表" data-en="Opening a product leaves the list">打開商品就離開了原本的列表</td>
+                  <td data-zh="商品以面板升起在目前畫面之上，左右滑動比較鄰近商品" data-en="Products rise as a sheet over the current screen; swipe sideways to compare neighbours">商品以面板升起在目前畫面之上，左右滑動比較鄰近商品</td>
+                </tr>
+                <tr>
+                  <td data-zh="折價券代碼要在結帳時手動輸入" data-en="Coupon codes are typed at checkout">折價券代碼要在結帳時手動輸入</td>
+                  <td data-zh="購物袋自動挑出最划算的折價券，並說明套用了哪一張" data-en="The bag picks the best eligible coupon automatically and says what it applied">購物袋自動挑出最划算的折價券，並說明套用了哪一張</td>
+                </tr>
+                <tr>
+                  <td data-zh="購物袋金額藏在分頁後面" data-en="The bag total is hidden behind a tab">購物袋金額藏在分頁後面</td>
+                  <td data-zh="常駐的購物袋列，隨時看得到件數、金額與離免運還差多少" data-en="A bag bar is always in view with count, total and progress to free delivery">常駐的購物袋列，隨時看得到件數、金額與離免運還差多少</td>
+                </tr>
+                <tr>
+                  <td data-zh="五個分頁，再加上三層捷徑" data-en="Five tabs plus three more layers of shortcuts">五個分頁，再加上三層捷徑</td>
+                  <td data-zh="一條浮動 dock：今日／課題／優惠，搜尋就在拇指停的地方" data-en="A floating dock: Today / Concerns / Offers, with search where the thumb rests">一條浮動 dock：今日／課題／優惠，搜尋就在拇指停的地方</td>
+                </tr>
+                <tr>
+                  <td data-zh="會員條碼要點好幾下才找得到" data-en="The member barcode is several taps away">會員條碼要點好幾下才找得到</td>
+                  <td data-zh="寵i pass：從今日頁一鍵就到條碼" data-en="Member pass: one tap from Today to the barcode">寵i pass：從今日頁一鍵就到條碼</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-zh="來源：README.md「The redesign in brief」。" data-en="Source: README.md, “The redesign in brief”.">來源：README.md「The redesign in brief」。</p>
+        </div>
+      </section>
+
+      <!-- ═══════════════ 05 TEST ═══════════════ -->
+      <section class="stage p-anchor" id="stage-05" aria-labelledby="t05">
+        <div class="stage-num" aria-hidden="true">05</div>
+        <div class="stage-main">
+          <p class="stage-en">Test</p>
+          <h2 class="stage-title" id="t05" data-zh="測試" data-en="Test">測試</h2>
+          <p class="stage-req" data-zh="課程要求：10–30 位受測者；記錄性別、年齡、系所、職業與 App 使用頻率；每人先做舊版再做新版；以秒計時；填 SUS 問卷；SUS 低於 70 邀請受訪、低於 50 必須受訪；3–5 題訪談並錄音謄寫；一場最多 30 分鐘；每人只參加一次。" data-en="Course requirement: 10–30 participants; record gender, age, department, occupation and app usage frequency; each person does the tasks on the old version first, then the new; times measured in seconds; a SUS questionnaire; under 70 invite to interview, under 50 interview is mandatory; 3–5 interview questions, recorded and transcribed; a session lasts at most 30 minutes; each participant takes part only once.">課程要求：10–30 位受測者；記錄性別、年齡、系所、職業與 App 使用頻率；每人先做舊版再做新版；以秒計時；填 SUS 問卷；SUS 低於 70 邀請受訪、低於 50 必須受訪；3–5 題訪談並錄音謄寫；一場最多 30 分鐘；每人只參加一次。</p>
+          <p class="l-zh">測試要回答的只有一個問題：同樣四個任務，受測者在舊版和新版上各自表現如何。<strong>結果還不存在</strong>——下面寫的是怎麼做，不是做出了什麼。</p>
+          <p class="l-en">The test answers one question: how participants do on the same four tasks in each version. <strong>No results exist yet</strong> — what follows is how a session runs, not what it found.</p>
+
+          <div class="dark mt-3" data-real="protocol">
+            <p class="eyebrow" data-zh="一場測試的六個步驟" data-en="The six steps of one session">一場測試的六個步驟</p>
+            <h3 class="h3 mt-1" data-zh="每位受測者都走同一條路，而且一定是先舊版" data-en="Every participant follows the same path, and always the old version first">每位受測者都走同一條路，而且一定是先舊版</h3>
+            <ol class="steps mt-3">
+              <li>
+                <h4 class="h4" data-zh="開始：說明與基本資料" data-en="Start: briefing and participant information">開始：說明與基本資料</h4>
+                <p data-zh="說明研究目的、口頭取得同意、確認是否可以錄音，並記錄性別、年齡、系所、職業與使用屈臣氏 App 的頻率。受測者只以代號（P01、P02…）記錄，不留姓名或學號。" data-en="Explain the purpose, take consent verbally, confirm whether recording is allowed, and record gender, age, department, occupation and how often the person uses the Watsons app. Participants are recorded by code (P01, P02 …) — never by name or student number.">說明研究目的、口頭取得同意、確認是否可以錄音，並記錄性別、年齡、系所、職業與使用屈臣氏 App 的頻率。受測者只以代號（P01、P02…）記錄，不留姓名或學號。</p>
+              </li>
+              <li>
+                <h4 class="h4" data-zh="舊版：四項任務" data-en="Old version: the four tasks">舊版：四項任務</h4>
+                <p data-zh="依序完成下面四項任務，研究者以秒為單位記錄每一項的完成時間與是否完成。放棄或答錯都記為未完成，時間照樣記錄。" data-en="The four tasks below, in order. The researcher records each task’s time in seconds and whether it was completed. Giving up or answering wrongly counts as not completed, and the time is still recorded.">依序完成下面四項任務，研究者以秒為單位記錄每一項的完成時間與是否完成。放棄或答錯都記為未完成，時間照樣記錄。</p>
+              </li>
+              <li>
+                <h4 class="h4" data-zh="舊版：SUS 問卷" data-en="Old version: the SUS questionnaire">舊版：SUS 問卷</h4>
+                <p data-zh="針對剛才用的舊版填 10 題系統易用性量表（SUS，Brooke, 1996），1 到 5 分。" data-en="Ten items of the System Usability Scale (SUS; Brooke, 1996) about the version just used, each scored 1 to 5.">針對剛才用的舊版填 10 題系統易用性量表（SUS，Brooke, 1996），1 到 5 分。</p>
+              </li>
+              <li>
+                <h4 class="h4" data-zh="新版：同樣四項任務" data-en="New version: the same four tasks">新版：同樣四項任務</h4>
+                <p data-zh="換到新版，做完全相同的四項任務，計時方式也完全相同。" data-en="The same four tasks on the new version, timed in exactly the same way.">換到新版，做完全相同的四項任務，計時方式也完全相同。</p>
+              </li>
+              <li>
+                <h4 class="h4" data-zh="新版：SUS 問卷" data-en="New version: the SUS questionnaire">新版：SUS 問卷</h4>
+                <p data-zh="同樣 10 題，針對新版再填一次，因此每位受測者會有兩個 SUS 分數。" data-en="The same ten items again, about the new version, so every participant ends with two SUS scores.">同樣 10 題，針對新版再填一次，因此每位受測者會有兩個 SUS 分數。</p>
+              </li>
+              <li>
+                <h4 class="h4" data-zh="結束：訪談與紀錄" data-en="End: interview and records">結束：訪談與紀錄</h4>
+                <p data-zh="SUS 低於 70 就邀請受訪，低於 50 則一定要訪談。訪綱 3–5 題，涵蓋易用性、效率、視覺設計與整體使用經驗；全程錄音並謄成逐字稿。整場不超過 30 分鐘，每位受測者只參加一次。" data-en="A SUS score under 70 means the participant is invited to an interview; under 50 the interview is mandatory. Three to five questions covering usability, efficiency, visual design and the overall experience, recorded and transcribed. A session lasts at most 30 minutes, and each participant takes part only once.">SUS 低於 70 就邀請受訪，低於 50 則一定要訪談。訪綱 3–5 題，涵蓋易用性、效率、視覺設計與整體使用經驗；全程錄音並謄成逐字稿。整場不超過 30 分鐘，每位受測者只參加一次。</p>
+              </li>
+            </ol>
+            <p class="p-note mt-3" data-zh="受測者人數：10–30 位。先舊版後新版的順序是課程規定，固定不做對調。" data-en="Participants: 10 to 30. Old version before new is required by the course; the order is fixed and never counterbalanced.">受測者人數：10–30 位。先舊版後新版的順序是課程規定，固定不做對調。</p>
+          </div>
+
+          <h3 data-zh="四項任務" data-en="The four tasks">四項任務</h3>
+          <p class="p-note" data-zh="任務內容與成功條件如下，兩個版本完全一樣。正確答案不列在這一頁，因為受測者可能看得到；答案存在測試工具裡，只有研究者在停錶之後看得到。" data-en="The task wording and the success criterion, identical on both versions. The expected answers are not printed here, because participants may see this page; they live in the testing kit and are shown to the researcher only after the timer stops.">任務內容與成功條件如下，兩個版本完全一樣。正確答案不列在這一頁，因為受測者可能看得到；答案存在測試工具裡，只有研究者在停錶之後看得到。</p>
+          <ol class="p-tasks mt-2" id="task-list" data-real="tasks">
+            <li><span class="p-task-n num">—</span><p class="p-task-title" data-zh="任務內容載入中。" data-en="Loading the tasks.">任務內容載入中。</p></li>
+          </ol>
+
+          <h3 data-zh="測量什麼" data-en="What is measured">測量什麼</h3>
+          <ul class="ruled ruled--tight">
+            <li>
+              <h4 class="h4" data-zh="任務完成時間（秒）" data-en="Task time, in seconds">任務完成時間（秒）</h4>
+              <p class="small muted" data-zh="每位受測者 × 每個版本 × 四項任務，取到小數一位。" data-en="Per participant, per version, per task, to one decimal place.">每位受測者 × 每個版本 × 四項任務，取到小數一位。</p>
+            </li>
+            <li>
+              <h4 class="h4" data-zh="任務是否完成" data-en="Task completion">任務是否完成</h4>
+              <p class="small muted" data-zh="是或否。放棄或說出錯誤答案都記為否，時間仍然記錄。" data-en="Yes or no. Giving up or giving a wrong answer counts as no, and the time is still recorded.">是或否。放棄或說出錯誤答案都記為否，時間仍然記錄。</p>
+            </li>
+            <li>
+              <h4 class="h4" data-zh="SUS 分數（0–100）" data-en="SUS score (0–100)">SUS 分數（0–100）</h4>
+              <p class="small muted" data-zh="每位受測者兩個分數，舊版與新版各一。" data-en="Two scores per participant: one for the old version, one for the new.">每位受測者兩個分數，舊版與新版各一。</p>
+            </li>
+            <li>
+              <h4 class="h4" data-zh="訪談回答" data-en="Interview answers">訪談回答</h4>
+              <p class="small muted" data-zh="依 SUS 規則觸發，錄音並謄成逐字稿，依主題整理。" data-en="Triggered by the SUS rule, recorded, transcribed and grouped by theme.">依 SUS 規則觸發，錄音並謄成逐字稿，依主題整理。</p>
+            </li>
+            <li>
+              <h4 class="h4" data-zh="受測者背景" data-en="Participant background">受測者背景</h4>
+              <p class="small muted" data-zh="性別、年齡、系所、職業、使用 App 的頻率。" data-en="Gender, age, department, occupation and app usage frequency.">性別、年齡、系所、職業、使用 App 的頻率。</p>
+            </li>
+          </ul>
+
+          <div class="slot mt-3">
+            <p class="slot-tag" data-zh="待填入 · 由小組填寫" data-en="To be filled in by the team">待填入 · 由小組填寫</p>
+            <h4 class="slot-title" data-zh="受測者資料與測試結果" data-en="Participant data and test results">受測者資料與測試結果</h4>
+            <p class="slot-what" data-zh="還沒有任何一場測試的資料。小組用測試工具跑完 10–30 場之後，秒數、SUS 分數與訪談逐字稿會自動進到測試報告頁並計算統計結果；這一頁不會自行填入任何數字。" data-en="No session data exists yet. Once the team has run 10–30 sessions with the testing kit, the times, SUS scores and interview transcripts flow into the report page and are analysed there. No number on this page is ever filled in by guesswork.">還沒有任何一場測試的資料。小組用測試工具跑完 10–30 場之後，秒數、SUS 分數與訪談逐字稿會自動進到測試報告頁並計算統計結果；這一頁不會自行填入任何數字。</p>
+            <p class="slot-how l-zh">如何進行：用<a href="test.html">測試工具</a>跑一場測試 → 結果看<a href="results.html">測試報告</a> → 要和組員共用資料，先在<a href="sheets.html">資料收集設定</a>接上小組自己的 Google 試算表。</p>
+            <p class="slot-how l-en">How to do it: run a session with the <a href="test.html">testing kit</a> → read the <a href="results.html">report</a> → to share data across the team, connect your own Google Sheet on the <a href="sheets.html">data collection</a> page.</p>
+          </div>
+
+          <div class="btn-row mt-3">
+            <a class="btn btn--primary" href="test.html" data-zh="開始一場測試" data-en="Run a session">開始一場測試</a>
+            <a class="btn" href="results.html" data-zh="測試報告" data-en="Report">測試報告</a>
+            <a class="btn" href="sheets.html" data-zh="資料收集設定" data-en="Data collection setup">資料收集設定</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══ FOOTER (identical on every page) ═══ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="img/watsons-logotype.svg" width="506" height="111" alt="Watsons">
+          <p class="footer-title" data-zh="「屈臣氏之窗」設計報告" data-en="“Watsons Window” design report">「屈臣氏之窗」設計報告</p>
+          <p>非官方學術專題 · Unofficial academic project</p>
+          <p class="l-zh">使用者經驗設計（B）課程專題。與屈臣氏無任何關聯；商標屬於其所有人，購物、付款與會員功能皆為模擬。</p>
+          <p class="l-en">Course project for User Experience Design (B). Not affiliated with Watsons; trademarks belong to their owner, and shopping, payment and membership are simulated.</p>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="網站" data-en="Site">網站</p>
+          <ul class="footer-links">
+            <li><a href="index.html" data-zh="設計流程 00–05" data-en="Process 00–05">設計流程 00–05</a></li>
+            <li><a href="prototype.html" data-zh="舊版與新版原型" data-en="Old and new prototypes">舊版與新版原型</a></li>
+            <li><a href="test.html" data-zh="測試工具" data-en="Testing kit">測試工具</a></li>
+            <li><a href="results.html" data-zh="測試報告" data-en="Report">測試報告</a></li>
+            <li><a href="submit.html" data-zh="繳交清單" data-en="Submission checklist">繳交清單</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" data-zh="原型與資料" data-en="Prototypes and data">原型與資料</p>
+          <ul class="footer-links">
+            <li><a href="old/index.html" data-zh="開啟舊版原型" data-en="Open the old prototype">開啟舊版原型</a></li>
+            <li><a href="new/" data-zh="開啟新版原型" data-en="Open the new prototype">開啟新版原型</a></li>
+            <li><a href="sheets.html" data-zh="資料收集設定" data-en="Data collection setup">資料收集設定</a></li>
+            <li><a href="data-template.csv" download data-zh="下載資料範本 CSV" data-en="Download the data template (CSV)">下載資料範本 CSV</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note l-zh">本網站只呈現小組實際取得的資料；尚未取得的內容一律標示為「待填入」，不以虛構內容替代。</p>
+      <p class="footer-note l-en">This site shows only material the team actually has; anything not yet collected is marked “To be filled in” and is never replaced with invented content.</p>
+    </div>
+  </footer>
+
+  <!-- config first, then the desk-research data and renderer (both may not exist yet:
+       the page must keep working, so nothing below is required for the page to read) -->
+  <script src="assets/config.js"></script>
+  <script src="assets/research-data.js"></script>
+  <script src="assets/research.js"></script>
+  <script src="assets/process.js"></script>
+</body>
+</html>

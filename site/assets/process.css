@@ -17,6 +17,12 @@
   .p-hero-phones { margin-top: 0.5rem; }
 }
 
+/* site.css gives .tag its light-background colours; on ink-green the old/new dots and borders
+   fall below contrast, so this page restates them for tags inside .hero and .dark. */
+:is(.hero, .dark) :is(.tag--old, .tag--new) { color: var(--on-dark); border-color: #5E7A75; }
+:is(.hero, .dark) .tag--new::before { background: var(--on-dark); }
+:is(.hero, .dark) .tag--old::before { background: var(--on-dark-2); opacity: 0.55; }
+
 /* ── “what is on this site”: the professor’s checklist, mapped ─────────── */
 .p-onsite { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 72px); border-top: 1px solid var(--ink); }
 .p-onsite > li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 2px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }

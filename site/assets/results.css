@@ -45,6 +45,7 @@ html[data-fixture="1"] .fixture-mark { display: block; }
 .rep-paste .textarea { min-height: 140px; font-family: var(--font-mono); font-size: 0.75rem; }
 
 /* ── empty state explanation ─────────────────────────────────────────── */
+#empty-notice:empty { display: none; }
 .rep-empty { border-left: 2px solid var(--teal); padding-left: 18px; }
 .rep-empty ol { padding-left: 1.2em; }
 

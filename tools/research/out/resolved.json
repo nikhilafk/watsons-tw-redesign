@@ -1,0 +1,125 @@
+{
+ "method": "Every review on which coder A and coder B differed was re-read in full and decided against the codebook definition. The decision names the code set that is kept and the words in the review that settle it. 24 of 147 reviews needed reconciliation.",
+ "resolved": [
+  {
+   "rid": "watsons-ios-02",
+   "codes": { "delivery-stock": "neg", "login-checkout-flow": "neg" },
+   "reason": "B kept: besides the courier and the packing, the reviewer asks the ordering system itself to limit the quantity (「應該從系統限制數量」), which is order-form design."
+  },
+  {
+   "rid": "watsons-ios-04",
+   "codes": { "cancel-return-refund": "neg", "delivery-stock": "neg" },
+   "reason": "delivery-stock added (express delivery was unavailable), but coupon-handling dropped: 「重新下訂也沒辦法有折扣」 does not say whether the lost discount was an in-app coupon or an expired campaign."
+  },
+  {
+   "rid": "watsons-ios-05",
+   "codes": { "interface-design": "pos", "delivery-stock": "neg", "store-experience": "neg", "customer-service": "neg" },
+   "reason": "B kept: the branch is named twice as unable to help (「去門市還說跟網路不一樣無法處理」、「門市同仁還無能為力」), which is the physical store, separate from the hotline."
+  },
+  {
+   "rid": "watsons-ios-08",
+   "codes": { "navigation-search": "pos", "interface-design": "pos", "login-checkout-flow": "pos", "coupon-handling": "pos", "delivery-stock": "pos" },
+   "reason": "B kept: 「交易方式多樣」 praises the choice of payment methods, which the codebook places in login-checkout-flow."
+  },
+  {
+   "rid": "watsons-play-04",
+   "codes": { "performance-stability": "mixed", "interface-design": "pos" },
+   "reason": "A kept: 「微鈍，但不影響購物」 names the sluggishness and in the same breath says it does not get in the way, so the valence is mixed, not negative."
+  },
+  {
+   "rid": "watsons-play-07",
+   "codes": { "other": "neg" },
+   "reason": "B kept: the app icon leaving a home-screen folder is phone-launcher behaviour, not in-app speed or an in-app function failing, so it must not be counted as a stability complaint."
+  },
+  {
+   "rid": "watsons-play-09",
+   "codes": { "delivery-stock": "mixed", "price-promo": "pos" },
+   "reason": "A kept: the only judgement on the offer itself is 「折扣總的來說還可以…算可以接受」; the criticism in the review is about the gift not being deliverable, already coded delivery-stock."
+  },
+  {
+   "rid": "watsons-play-13",
+   "codes": { "login-checkout-flow": "neg" },
+   "reason": "A kept: 「重設密碼及驗證部分搞了很久，很麻煩」 complains that the steps are cumbersome, not that the code never arrived, and the codebook sends cumbersome steps to login-checkout-flow."
+  },
+  {
+   "rid": "watsons-play-19",
+   "codes": { "delivery-stock": "neg", "cancel-return-refund": "neg", "coupon-handling": "neg", "customer-service": "neg" },
+   "reason": "B kept: 「優惠券也不會還我」 is a coupon spent on an order the retailer changed and never returned, which the codebook treats as in-app coupon handling."
+  },
+  {
+   "rid": "watsons-play-20",
+   "codes": { "coupon-handling": "neg", "delivery-stock": "neg" },
+   "reason": "B kept: 「購物車有商品剛好被買走缺貨」 names stock explicitly, and it is what triggers the coupon being marked as used."
+  },
+  {
+   "rid": "cosmed-ios-05",
+   "codes": { "customer-service": "pos", "coupon-handling": "mixed" },
+   "reason": "B kept: 「買一送一的商品應該選兩瓶，我只有選一瓶」 describes how the offer has to be applied in the app; the reviewer passes no judgement on it, so the valence is mixed."
+  },
+  {
+   "rid": "cosmed-ios-06",
+   "codes": { "other": "pos", "price-promo": "mixed" },
+   "reason": "B kept: 「折扣如果更好，會ㄧ直想線上買」 makes coming back conditional on better discounts rather than praising the present ones."
+  },
+  {
+   "rid": "cosmed-play-20",
+   "codes": { "price-promo": "neg", "product-range-quality": "pos", "store-experience": "pos" },
+   "reason": "A kept: both price remarks are negative (「同樣商品卻比較貴」、「希望網路價比實體店面優惠再多一些」); nothing in the text praises the price."
+  },
+  {
+   "rid": "poya-ios-01",
+   "codes": { "coupon-handling": "neg", "customer-service": "neg", "cancel-return-refund": "neg" },
+   "reason": "B kept: 「還要客人把走退貨流程」 is the handling of a return, which the reviewer names as the remedy they were pushed into."
+  },
+  {
+   "rid": "poya-ios-05",
+   "codes": { "other": "neg", "account-orders": "neg" },
+   "reason": "B kept: the first request is about the detail slip printed after the carrier is scanned, which the codebook routes to other as a question of how invoices are issued."
+  },
+  {
+   "rid": "poya-ios-07",
+   "codes": { "price-promo": "neg", "coupon-handling": "neg", "performance-stability": "neg" },
+   "reason": "B kept: the review names the undisclosed quota (price-promo), the app never showing the remaining count (coupon-handling) and a system fault admitted by the hotline (performance-stability)."
+  },
+  {
+   "rid": "poya-play-06",
+   "codes": { "account-orders": "neg" },
+   "reason": "A kept: the reviewer expressly declines to repeat the birthday-gift complaint (「我就不再多提」), so that is another person's grievance and not this review's."
+  },
+  {
+   "rid": "poya-play-08",
+   "codes": { "login-verification": "neg", "performance-stability": "neg" },
+   "reason": "B kept: 「跑版」 and 「顯示網路不穩，伺服器發生錯誤」 are app faults named in the text, over and above the code never getting entered."
+  },
+  {
+   "rid": "momo-ios-04",
+   "codes": { "product-range-quality": "pos", "price-promo": "pos", "delivery-stock": "mixed", "customer-service": "pos" },
+   "reason": "B kept: the review names both 「到貨迅速」 and 「物流公司有點小狀況」, so delivery carries praise and criticism together."
+  },
+  {
+   "rid": "momo-ios-05",
+   "codes": { "navigation-search": "pos", "interface-design": "pos" },
+   "reason": "B kept: 「商品檢索介面清楚」 names the interface and calls it clear, which is exactly what interface-design requires."
+  },
+  {
+   "rid": "momo-play-05",
+   "codes": { "account-orders": "neg", "cancel-return-refund": "neg" },
+   "reason": "B kept: the point of the review is that a stale delivery status eats the 「退貨期限10天內」 window, so the return rule is part of the complaint."
+  },
+  {
+   "rid": "momo-play-07",
+   "codes": { "login-checkout-flow": "neg", "other": "neg" },
+   "reason": "B kept: the claim that cards, ATM and mobile payment are 「很不安全會被駭客攻擊盜刷」 is a security worry, which the codebook routes to other."
+  },
+  {
+   "rid": "momo-play-17",
+   "codes": { "cancel-return-refund": "pos", "price-promo": "mixed", "product-range-quality": "neg" },
+   "reason": "A kept: 「有些物品價格的確優惠」 sits beside the complaints about coupon limits and mo-coin expiry, so the price code carries both."
+  },
+  {
+   "rid": "momo-play-20",
+   "codes": { "cancel-return-refund": "neg", "delivery-stock": "neg" },
+   "reason": "B kept: 「收到有缺件的商品」 and waiting for 「配送進度更新」 are about the shipment itself, not only the exchange rule."
+  }
+ ]
+}

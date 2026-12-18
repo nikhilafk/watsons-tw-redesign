@@ -1,5 +1,6 @@
 // Final coding = coder A where both coders agreed, otherwise the reconciled decision in out/resolved.json.
-// Writes out/coding.json and out/frequencies.json. Exits 1 when a disagreement is left unresolved.
+// Writes out/coded.json and out/frequencies.json. Exits 1 when a disagreement is left unresolved.
+// Every count published on the site comes from this file; nothing here is typed by hand.
 import { loadBase, checkCoding, inOut, readJson, writeJson, VALENCES } from './lib.mjs';
 
 const { reviews, rids, ids } = loadBase();
@@ -23,15 +24,46 @@ if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors
 
 const final = reviews.map((r) => ({ rid: r.rid, app: r.app, store: r.store, rating: r.rating, date: r.date, codes: rmap.has(r.rid) ? rmap.get(r.rid).codes : A.map.get(r.rid), reconciled: rmap.has(r.rid) }));
 const apps = [...new Set(reviews.map((r) => r.app))];
+
 const blank = () => Object.fromEntries(ids.map((id) => [id, { neg: 0, pos: 0, mixed: 0, total: 0 }]));
-const freq = {};
-for (const app of apps) {
-  const rows = final.filter((f) => f.app === app);
+/** Tally a set of final rows into { reviews, ios, play, stars[1..5], byCode }. */
+const tally = (rows) => {
   const byCode = blank();
   for (const f of rows) for (const [k, v] of Object.entries(f.codes)) { byCode[k][v]++; byCode[k].total++; }
-  freq[app] = { reviews: rows.length, ios: rows.filter((f) => f.store === 'ios').length, play: rows.filter((f) => f.store === 'play').length, stars: [1, 2, 3, 4, 5].map((s) => rows.filter((f) => f.rating === s).length), byCode };
+  return {
+    reviews: rows.length,
+    ios: rows.filter((f) => f.store === 'ios').length,
+    play: rows.filter((f) => f.store === 'play').length,
+    stars: [1, 2, 3, 4, 5].map((s) => rows.filter((f) => f.rating === s).length),
+    byCode,
+  };
+};
+const BANDS = [
+  { id: 'low', zh: '1–2 星', en: '1-2 stars', test: (r) => r.rating <= 2 },
+  { id: 'mid', zh: '3 星', en: '3 stars', test: (r) => r.rating === 3 },
+  { id: 'high', zh: '4–5 星', en: '4-5 stars', test: (r) => r.rating >= 4 },
+];
+
+const frequencies = {
+  codes: ids,
+  overall: tally(final),
+  byApp: Object.fromEntries(apps.map((app) => [app, tally(final.filter((f) => f.app === app))])),
+  byBand: BANDS.map((b) => ({ id: b.id, zh: b.zh, en: b.en, ...tally(final.filter(b.test)) })),
+  byStore: Object.fromEntries(['ios', 'play'].map((s) => [s, tally(final.filter((f) => f.store === s))])),
+};
+// Sanity: the per-code totals of the parts must add up to the whole.
+for (const id of ids) {
+  const whole = frequencies.overall.byCode[id].total;
+  for (const [part, sum] of [
+    ['byApp', apps.reduce((n, a) => n + frequencies.byApp[a].byCode[id].total, 0)],
+    ['byBand', frequencies.byBand.reduce((n, b) => n + b.byCode[id].total, 0)],
+    ['byStore', ['ios', 'play'].reduce((n, s) => n + frequencies.byStore[s].byCode[id].total, 0)],
+  ]) if (sum !== whole) { console.error(`internal: ${part} totals for ${id} are ${sum}, overall says ${whole}`); process.exit(1); }
 }
-writeJson(inOut('coding.json'), { reviews: final.length, reconciledReviews: rmap.size, final, resolutions: [...rmap.values()].map(({ rid, codes, reason }) => ({ rid, codes, reason })) });
-writeJson(inOut('frequencies.json'), freq);
-console.log(`final coding for ${final.length} reviews (${rmap.size} reconciled) -> out/coding.json, out/frequencies.json`);
-for (const app of apps) console.log(app, Object.entries(freq[app].byCode).filter(([, v]) => v.total).sort((x, y) => y[1].total - x[1].total).map(([k, v]) => `${k}:${v.neg}-/${v.pos}+/${v.mixed}~`).join('  '));
+
+writeJson(inOut('coded.json'), { reviews: final.length, reconciledReviews: rmap.size, final, resolutions: [...rmap.values()].map(({ rid, codes, reason }) => ({ rid, codes, reason })) });
+writeJson(inOut('frequencies.json'), frequencies);
+console.log(`final coding for ${final.length} reviews (${rmap.size} reconciled) -> out/coded.json, out/frequencies.json`);
+const top = Object.entries(frequencies.overall.byCode).filter(([, v]) => v.total).sort((x, y) => y[1].total - x[1].total);
+console.log('overall:', top.map(([k, v]) => `${k}=${v.total}(${v.neg}-/${v.pos}+/${v.mixed}~)`).join(' '));
+for (const app of apps) console.log(app.padEnd(11), Object.entries(frequencies.byApp[app].byCode).filter(([, v]) => v.total).sort((x, y) => y[1].total - x[1].total).map(([k, v]) => `${k}:${v.total}`).join('  '));
